@@ -250,14 +250,12 @@ export const Header: React.FC = () => {
       onTouchStart={handleHeaderTouchStart}
       onTouchEnd={handleHeaderTouchEnd}
     >
-      {/* Official Gold & White Vector Brand Logo */}
+      {/* Official Gold Brand Logo */}
       <Link className="logo" to="/" onClick={closeMenu} aria-label="Mitjen Interiors Home">
         <img
-          src="/assets/img/logo2.svg"
+          src="/assets/img/mitjen-logo.png"
           alt="Mitjen Interiors"
           className="header-logo-img"
-          width="124"
-          height="28"
         />
       </Link>
 

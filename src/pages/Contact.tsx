@@ -1,19 +1,320 @@
-import { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
+import "../styles/Contact.css";
 
 const pageTitle = "Contact Us";
+const WEB3FORMS_ACCESS_KEY = "cd98b256-0db3-478c-ab28-1ec94f80447c";
+
+type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
 export default function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const [botcheck, setBotcheck] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus>("idle");
+  const [statusMessage, setStatusMessage] = useState("");
+
   useEffect(() => {
     document.title = `${pageTitle} | Mitjen Interiors`;
   }, []);
 
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "submitting" || botcheck) return;
+
+    setStatus("submitting");
+    setStatusMessage("Sending your inquiry...");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name,
+          email,
+          phone,
+          subject,
+          message,
+          botcheck,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        success?: boolean;
+        message?: string;
+      };
+
+      if (response.ok && data.success !== false) {
+        setStatus("success");
+        setStatusMessage(
+          data.message || "Thank you! Our design team will get back to you within 24 hours."
+        );
+        setName("");
+        setEmail("");
+        setPhone("");
+        setSubject("");
+        setMessage("");
+      } else {
+        setStatus("error");
+        setStatusMessage(
+          data.message || "Something went wrong. Please call or WhatsApp +91 89405 55526."
+        );
+      }
+    } catch {
+      setStatus("error");
+      setStatusMessage(
+        "Unable to send right now. Please call or WhatsApp +91 89405 55526."
+      );
+    }
+  };
+
   return (
-    <main>  <div className={"cs_horizontal_slider cs_type_1 cs_accent_bg cs_primary_font"}> <div className={"cs_slider_inner"}> <div className={"cs_sliding_content cs_fs_24 cs_bold cs_white_color"}> <span>RESIDENTIAL DESIGN</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>COMMERCIAL SPACES</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>CORPORATE WORKSPACES</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>MODULAR KITCHEN</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>CUSTOM JOINERY</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>LIGHTING & AMBIENCE</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>TURNKEY EXECUTION</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> </div> <div className={"cs_sliding_content cs_fs_24 cs_bold cs_white_color"}> <span>RESIDENTIAL DESIGN</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>COMMERCIAL SPACES</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>CORPORATE WORKSPACES</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>MODULAR KITCHEN</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>CUSTOM JOINERY</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>LIGHTING & AMBIENCE</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>TURNKEY EXECUTION</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> </div> </div> </div>   <section> <div className={"cs_height_120 cs_height_lg_80"}></div> <div className={"container"}> <div className={"cs_section_heading_style_1 cs_center_column text-center"}> <p className={"cs_section_subtitle cs_bold cs_accent_color cs_mb_20 text-uppercase"}>GET IN TOUCH</p> <h1 className={"cs_section_title cs_fs_53 cs_semibold mb-0 text-uppercase"}>Our Contact Information</h1> </div> <div className={"cs_height_60 cs_height_lg_50"}></div> <div className={"row cs_gap_y_24"} role={"list"} aria-label={"Contact information cards"}>  <div className={"col-lg-4"} role={"listitem"}> <div className={"cs_iconbox_style_7 cs_gray_bg cs_radius_10 h-100 p-4 d-flex flex-column"}> <span className={"cs_iconbox_icon cs_center cs_accent_bg cs_white_color cs_radius_100 cs_mb_20"} aria-hidden={"true"}> <img src={"/assets/img/icons/location.svg"} alt={"Location icon"} aria-hidden={"true"} /> </span> <div className={"cs_iconbox_info d-flex flex-column flex-grow-1"}> <h3 className={"cs_iconbox_title cs_fs_24 cs_semibold cs_mb_12"}>Our Address</h3> <p className={"cs_iconbox_subtitle cs_mb_16"}> <strong className={"d-block"}>Craft Interior Studio</strong><span className={"d-block"}>Alamelu Nagar, Coimbatore</span><span className={"d-block"}>Tamil Nadu — 641015</span> </p> <div className={"mt-auto"}> <a href={"https://www.google.com/maps/place/craft+interior+studio/@11.0221026,77.021977,19z"} target={"_blank"} rel={"noopener noreferrer"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color"}> <span>VIEW ON GOOGLE MAPS</span> <span aria-hidden={"true"}> <svg width={"13"} height={"13"} viewBox={"0 0 14 14"} fill={"none"} xmlns={"http://www.w3.org/2000/svg"}> <path d={"M1 7H13M13 7L7.5 1.5M13 7L7.5 12.5"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"}></path> </svg> </span> </a> </div> </div> </div> </div>  <div className={"col-lg-4"} role={"listitem"}> <div className={"cs_iconbox_style_7 cs_gray_bg cs_radius_10 h-100 p-4 d-flex flex-column"}> <span className={"cs_iconbox_icon cs_center cs_accent_bg cs_white_color cs_radius_100 cs_mb_20"} aria-hidden={"true"}> <img src={"/assets/img/icons/cell.svg"} alt={"Phone icon"} aria-hidden={"true"} /> </span> <div className={"cs_iconbox_info d-flex flex-column flex-grow-1"}> <h3 className={"cs_iconbox_title cs_fs_24 cs_semibold cs_mb_12"}>Phone Number</h3> <p className={"cs_iconbox_subtitle cs_mb_12"}> <a href={"tel:+918940555526"} className={"cs_fs_24 cs_bold cs_accent_color"} aria-label={"Call 89405 55526"}>89405 55526</a> </p> <p className={"cs_iconbox_subtitle mb-0 text-muted"}>
-                  Call or WhatsApp our design team for appointments and project discussions.
-                </p> </div> </div> </div>  <div className={"col-lg-4"} role={"listitem"}> <div className={"cs_iconbox_style_7 cs_gray_bg cs_radius_10 h-100 p-4 d-flex flex-column"}> <span className={"cs_iconbox_icon cs_center cs_accent_bg cs_white_color cs_radius_100 cs_mb_20"} aria-hidden={"true"}> <img src={"/assets/img/icons/envelop.svg"} alt={"Studio hours icon"} aria-hidden={"true"} /> </span> <div className={"cs_iconbox_info d-flex flex-column flex-grow-1"}> <h3 className={"cs_iconbox_title cs_fs_24 cs_semibold cs_mb_12"}>Studio Hours</h3> <p className={"cs_iconbox_subtitle cs_mb_10"}> <strong>Monday – Saturday:</strong><br />
-                  9:30 AM – 7:00 PM
-                </p> <p className={"cs_iconbox_subtitle mb-0"}> <strong>Sunday:</strong><br />
-                  By Prior Appointment
-                </p> </div> </div> </div> </div> </div> <div className={"cs_height_120 cs_height_lg_80"}></div> </section>   <section className={"cs_gray_bg"}> <div className={"container"}> <div className={"row"}> <div className={"col-lg-5"}> <div className={"cs_contact_form_container"}> <h2 className={"cs_contact_heading cs_fs_53 cs_semibold cs_mb_30"}>Get In Touch</h2> <form action={"https://api.web3forms.com/submit"} method={"POST"} className={"cs_contact_form row cs_gap_y_30"} id={"cs_form"}> <input type={"hidden"} name={"access_key"} value={"cd98b256-0db3-478c-ab28-1ec94f80447c"} /> <div className={"col-12"}> <div className={"cs_input_wrapper"}> <input type={"text"} name={"name"} placeholder={"Enter Your Name"} className={"cs_form_field cs_radius_50"} aria-label={"Name"} required={true} /> </div> </div> <div className={"col-12"}> <div className={"cs_input_wrapper"}> <input type={"email"} name={"email"} placeholder={"Enter Your Email"} className={"cs_form_field cs_radius_50"} aria-label={"Email address"} required={true} /> </div> </div> <div className={"col-12"}> <div className={"cs_input_wrapper"}> <input type={"tel"} name={"phone"} placeholder={"Enter Phone Number"} className={"cs_form_field cs_radius_50"} aria-label={"Phone number"} /> </div> </div> <div className={"col-12"}> <div className={"cs_input_wrapper"}> <input type={"text"} name={"subject"} placeholder={"Project Type (Residential, Commercial, Corporate)"} className={"cs_form_field cs_radius_50"} aria-label={"Subject"} /> </div> </div> <div className={"col-12"}> <div className={"cs_input_wrapper"}> <textarea name={"message"} rows={5} placeholder={"Tell us about your requirements"} className={"cs_form_field cs_radius_20"} aria-label={"Message"} required={true}></textarea> </div> </div> <div className={"col-12"}> <button type={"submit"} aria-label={"Submit contact form"} className={"cs_btn_style_1 cs_fs_14 cs_bold cs_primary_font cs_radius_50 text-uppercase"}> <span>Contact US</span> <span className={"cs_btn_icon cs_radius_100 cs_center"} aria-hidden={"true"}> <svg width={"13"} height={"13"} viewBox={"0 0 14 14"} fill={"none"} xmlns={"http://www.w3.org/2000/svg"}> <path d={"M1 7H13M13 7L7.5 1.5M13 7L7.5 12.5"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} strokeLinejoin={"round"}></path> </svg> </span> </button> <div className={"mt-1"} id={"cs_result"} role={"status"} aria-live={"polite"}></div> </div> </form> </div> </div> <div className={"col-lg-7"}> <div className={"cs_contact_map"}> <iframe src={"https://maps.google.com/maps?q=11.0221026,77.021977&hl=en&z=17&output=embed"} loading={"lazy"} title={"Google Maps showing Craft Interior Studio in Coimbatore"} aria-label={"Map of Craft Interior Studio, Coimbatore"}></iframe> </div> </div> </div> </div> </section>  </main>
+    <main className="mitjen-contact-page">
+      <div className="mitjen-contact-container">
+        {/* 1. Split Editorial Header */}
+        <header className="mitjen-contact-header">
+          <div>
+            <span className="mitjen-contact-pill">
+              <span className="mitjen-contact-pill-dot" aria-hidden="true" />
+              Get In Touch
+            </span>
+            <h1 className="mitjen-contact-title">Contact Us</h1>
+          </div>
+          <p className="mitjen-contact-lead">
+            Tell us about your residential, commercial, or corporate space—our
+            design team in Coimbatore &amp; Bangalore will respond within 24 hours.
+          </p>
+        </header>
+
+        {/* 2. Split Main Card: 2-Col Form + Portrait Interior Photo */}
+        <section className="mitjen-contact-split" aria-label="Project inquiry form">
+          <div className="mitjen-contact-form-card">
+            <form className="mitjen-contact-form" onSubmit={handleSubmit} noValidate={false}>
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={botcheck}
+                onChange={(e) => setBotcheck(e.target.checked)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ display: "none" }}
+              />
+
+              <div className="mitjen-contact-form-grid">
+                <div className="mitjen-contact-field">
+                  <label htmlFor="contact-name" className="mitjen-contact-label">
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter Your Name"
+                    className="mitjen-contact-input"
+                    required
+                  />
+                </div>
+
+                <div className="mitjen-contact-field">
+                  <label htmlFor="contact-email" className="mitjen-contact-label">
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter Your Email"
+                    className="mitjen-contact-input"
+                    required
+                  />
+                </div>
+
+                <div className="mitjen-contact-field">
+                  <label htmlFor="contact-phone" className="mitjen-contact-label">
+                    Phone Number
+                  </label>
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    name="phone"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="Enter Phone Number"
+                    className="mitjen-contact-input"
+                  />
+                </div>
+
+                <div className="mitjen-contact-field">
+                  <label htmlFor="contact-subject" className="mitjen-contact-label">
+                    Project Type
+                  </label>
+                  <input
+                    id="contact-subject"
+                    type="text"
+                    name="subject"
+                    value={subject}
+                    onChange={(e) => setSubject(e.target.value)}
+                    placeholder="Residential, Commercial, Corporate"
+                    className="mitjen-contact-input"
+                  />
+                </div>
+
+                <div className="mitjen-contact-field is-full">
+                  <label htmlFor="contact-message" className="mitjen-contact-label">
+                    Tell Us About Your Requirements
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={5}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Tell us about your space, location, and timeline"
+                    className="mitjen-contact-textarea"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="mitjen-contact-submit-row">
+                <button
+                  type="submit"
+                  className="mitjen-contact-submit-btn"
+                  disabled={status === "submitting"}
+                  aria-label="Submit contact form"
+                >
+                  <span>
+                    {status === "submitting" ? "Sending..." : "Book a Consultation"}
+                  </span>
+                </button>
+                <button
+                  type="submit"
+                  className="mitjen-contact-submit-arrow"
+                  disabled={status === "submitting"}
+                  aria-label="Send inquiry"
+                >
+                  <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
+                </button>
+              </div>
+
+              {status !== "idle" && statusMessage && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`mitjen-contact-status ${
+                    status === "error" ? "is-error" : "is-success"
+                  }`}
+                >
+                  {statusMessage}
+                </div>
+              )}
+            </form>
+          </div>
+
+          <aside className="mitjen-contact-photo-card" aria-label="Mitjen Studio showcase">
+            <img
+              src="/assets/img/contact-studio.jpg"
+              alt="Mitjen Interiors consultation studio with material samples and architectural plans"
+              className="mitjen-contact-photo-img"
+            />
+            <div className="mitjen-contact-photo-scrim" aria-hidden="true" />
+            <span className="mitjen-contact-photo-badge">Your Space</span>
+            <div className="mitjen-contact-photo-caption">
+              <strong>Mitjen Interior</strong>
+              <span>Coimbatore</span>
+            </div>
+          </aside>
+        </section>
+
+        {/* 3. Minimal 3-Column Contact Strip */}
+        <section
+          className="mitjen-contact-info-strip"
+          aria-label="Studio contact details"
+        >
+          <div className="mitjen-contact-info-item">
+            <span className="mitjen-contact-info-icon" aria-hidden="true">
+              <MapPin size={19} strokeWidth={1.8} />
+            </span>
+            <h2 className="mitjen-contact-info-heading">Our Address</h2>
+            <p className="mitjen-contact-info-text">
+              <span style={{ display: "block" }}>Mitjen Interior</span>
+              <span style={{ display: "block" }}>Alamelu Nagar, Coimbatore</span>
+              <span style={{ display: "block" }}>Tamil Nadu — 641015</span>
+            </p>
+          </div>
+
+          <div className="mitjen-contact-info-item">
+            <span className="mitjen-contact-info-icon" aria-hidden="true">
+              <Phone size={19} strokeWidth={1.8} />
+            </span>
+            <h2 className="mitjen-contact-info-heading">Call &amp; WhatsApp</h2>
+            <p className="mitjen-contact-info-text">
+              <a
+                href="tel:+918940555526"
+                className="mitjen-contact-info-link"
+                aria-label="Call 89405 55526"
+              >
+                +91 89405 55526
+              </a>
+              <span style={{ display: "block", marginTop: "4px" }}>
+                Appointments &amp; project discussions
+              </span>
+            </p>
+          </div>
+
+          <div className="mitjen-contact-info-item">
+            <span className="mitjen-contact-info-icon" aria-hidden="true">
+              <Clock size={19} strokeWidth={1.8} />
+            </span>
+            <h2 className="mitjen-contact-info-heading">Studio Hours</h2>
+            <p className="mitjen-contact-info-text">
+              <span style={{ display: "block" }}>Mon – Sat: 9:30 AM – 7:00 PM</span>
+              <span style={{ display: "block" }}>Sunday: By Prior Appointment</span>
+            </p>
+          </div>
+        </section>
+
+        {/* 4. Coimbatore Studio Google Map */}
+        <section
+          className="mitjen-contact-map-section"
+          aria-label="Studio location map"
+        >
+          <div className="mitjen-contact-map-head">
+            <h2 className="mitjen-contact-map-title">
+              Visit Mitjen Interior, Coimbatore
+            </h2>
+            <a
+              href="https://www.google.com/maps/place/craft+interior+studio/@11.0221026,77.021977,19z"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mitjen-contact-info-link"
+            >
+              Open in Google Maps
+              <ArrowUpRight size={15} style={{ marginLeft: "4px" }} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="mitjen-contact-map-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=11.0221026,77.021977&hl=en&z=17&output=embed"
+              loading="lazy"
+              title="Google Maps showing Mitjen Interior in Coimbatore"
+              aria-label="Map of Mitjen Interior, Coimbatore"
+            />
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }

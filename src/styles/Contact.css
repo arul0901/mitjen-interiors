@@ -1,0 +1,485 @@
+/* ==========================================================================
+   MITIJEN INTERIORS — REVAMPED CONTACT PAGE
+   Scoped .mitjen-contact-* namespace avoiding legacy cs_* & Bootstrap .row
+   conflicts. Uses Mitjen ivory/charcoal/gold palette and editorial fonts.
+   ========================================================================== */
+
+.mitjen-contact-page {
+  background-color: #faf8f5;
+  color: #121311;
+  font-family: var(--font-subheading, 'Manrope', sans-serif);
+  padding-top: clamp(104px, 11vw, 136px);
+  padding-bottom: clamp(56px, 7vw, 96px);
+  min-height: 100vh;
+}
+
+.mitjen-contact-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 40px);
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   1. Top Split Header (Reference: Pill + Large Heading + Right Intro Copy)
+   -------------------------------------------------------------------------- */
+.mitjen-contact-header {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: end;
+  gap: 24px 48px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.mitjen-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(18, 19, 17, 0.06);
+  border: 1px solid rgba(18, 19, 17, 0.12);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #121311;
+  margin-bottom: 14px;
+}
+
+.mitjen-contact-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #caa05c;
+}
+
+.mitjen-contact-title {
+  margin: 0;
+  font-family: var(--font-heading, 'Cormorant Garamond', serif) !important;
+  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #121311 !important;
+}
+
+.mitjen-contact-lead {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #4a453f;
+  max-width: 380px;
+  justify-self: end;
+}
+
+/* --------------------------------------------------------------------------
+   2. Split Main Card (Left Form Panel + Right Portrait Studio Card)
+   -------------------------------------------------------------------------- */
+.mitjen-contact-split {
+  display: grid;
+  grid-template-columns: 1.22fr 0.78fr;
+  gap: clamp(20px, 2.5vw, 32px);
+  align-items: stretch;
+  margin-bottom: clamp(44px, 6vw, 68px);
+}
+
+.mitjen-contact-form-card {
+  background: #ffffff;
+  border: 1px solid rgba(18, 19, 17, 0.09);
+  border-radius: 20px;
+  padding: clamp(22px, 3vw, 36px);
+  box-shadow: 0 12px 36px rgba(18, 19, 17, 0.04);
+}
+
+.mitjen-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mitjen-contact-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+}
+
+.mitjen-contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mitjen-contact-field.is-full {
+  grid-column: 1 / -1;
+}
+
+.mitjen-contact-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #121311;
+  letter-spacing: 0.02em;
+  text-transform: none !important;
+}
+
+.mitjen-contact-input,
+.mitjen-contact-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #f5f2ec;
+  border: 1px solid rgba(18, 19, 17, 0.12);
+  border-radius: 12px;
+  padding: 12px 15px;
+  min-height: 46px;
+  font-family: var(--font-subheading, 'Manrope', sans-serif);
+  font-size: 0.9375rem;
+  color: #121311;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mitjen-contact-textarea {
+  min-height: 124px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.mitjen-contact-input::placeholder,
+.mitjen-contact-textarea::placeholder {
+  color: #6b645c;
+}
+
+.mitjen-contact-input:focus-visible,
+.mitjen-contact-textarea:focus-visible {
+  outline: none;
+  background: #ffffff;
+  border-color: #caa05c;
+  box-shadow: 0 0 0 3px rgba(202, 160, 92, 0.22);
+}
+
+/* Submit Pill CTA + Circular Arrow (Reference Style) */
+.mitjen-contact-submit-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.mitjen-contact-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #121311;
+  color: #faf8f5;
+  border: 1px solid #121311;
+  border-radius: 999px;
+  padding: 0 26px;
+  min-height: 48px;
+  font-family: var(--font-subheading, 'Manrope', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.mitjen-contact-submit-btn:hover:not(:disabled) {
+  background: #272924;
+  transform: translateY(-1px);
+}
+
+.mitjen-contact-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.mitjen-contact-submit-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #121311;
+  color: #caa05c;
+  border: 1px solid #121311;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.mitjen-contact-submit-row:hover .mitjen-contact-submit-arrow {
+  transform: translate(2px, -2px);
+  background: #272924;
+}
+
+.mitjen-contact-submit-btn:focus-visible,
+.mitjen-contact-submit-arrow:focus-visible {
+  outline: 2px solid #caa05c;
+  outline-offset: 2px;
+}
+
+.mitjen-contact-status {
+  margin-top: 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.mitjen-contact-status.is-success {
+  background: rgba(34, 139, 84, 0.1);
+  border: 1px solid rgba(34, 139, 84, 0.28);
+  color: #14532d;
+}
+
+.mitjen-contact-status.is-error {
+  background: rgba(185, 28, 28, 0.08);
+  border: 1px solid rgba(185, 28, 28, 0.26);
+  color: #7f1d1d;
+}
+
+/* Portrait Interior Photo Card */
+.mitjen-contact-photo-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 420px;
+  background: #121311;
+  box-shadow: 0 16px 40px rgba(18, 19, 17, 0.1);
+}
+
+.mitjen-contact-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.mitjen-contact-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 19, 17, 0.35) 0%,
+    transparent 35%,
+    rgba(18, 19, 17, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+.mitjen-contact-photo-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(18, 19, 17, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #faf8f5;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mitjen-contact-photo-caption {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  color: #faf8f5;
+}
+
+.mitjen-contact-photo-caption strong {
+  display: block;
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.mitjen-contact-photo-caption span {
+  font-size: 0.8125rem;
+  color: rgba(250, 248, 245, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   3. Minimal 3-Column Contact Strip (Reference Middle Strip)
+   -------------------------------------------------------------------------- */
+.mitjen-contact-info-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: clamp(28px, 4vw, 44px) 0;
+  border-top: 1px solid rgba(18, 19, 17, 0.1);
+  border-bottom: 1px solid rgba(18, 19, 17, 0.1);
+  margin-bottom: clamp(40px, 5vw, 60px);
+}
+
+.mitjen-contact-info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 16px;
+}
+
+.mitjen-contact-info-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(18, 19, 17, 0.1);
+  color: #121311;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 12px rgba(18, 19, 17, 0.04);
+}
+
+.mitjen-contact-info-heading {
+  margin: 0 0 8px 0;
+  font-family: var(--font-heading, 'Cormorant Garamond', serif) !important;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #121311 !important;
+}
+
+.mitjen-contact-info-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #4a453f;
+}
+
+.mitjen-contact-info-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: #121311;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(202, 160, 92, 0.65);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.mitjen-contact-info-link:hover {
+  color: #8f6b32;
+  border-color: #8f6b32;
+}
+
+/* --------------------------------------------------------------------------
+   4. Coimbatore Studio Google Map Section
+   -------------------------------------------------------------------------- */
+.mitjen-contact-map-section {
+  background: #ffffff;
+  border: 1px solid rgba(18, 19, 17, 0.09);
+  border-radius: 20px;
+  padding: clamp(16px, 2vw, 24px);
+  box-shadow: 0 12px 36px rgba(18, 19, 17, 0.04);
+}
+
+.mitjen-contact-map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.mitjen-contact-map-title {
+  margin: 0;
+  font-family: var(--font-heading, 'Cormorant Garamond', serif) !important;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #121311 !important;
+}
+
+.mitjen-contact-map-wrap {
+  width: 100%;
+  height: 380px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e9e4da;
+}
+
+.mitjen-contact-map-wrap iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (Mobile-First Polish <= 991px / <= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 991px) {
+  .mitjen-contact-header {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .mitjen-contact-lead {
+    justify-self: start;
+    max-width: 100%;
+  }
+
+  .mitjen-contact-split {
+    grid-template-columns: 1fr;
+  }
+
+  .mitjen-contact-photo-card {
+    min-height: 280px;
+    max-height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mitjen-contact-page {
+    padding-top: 96px;
+    padding-bottom: 52px;
+  }
+
+  .mitjen-contact-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .mitjen-contact-input,
+  .mitjen-contact-textarea {
+    font-size: 16px !important; /* Prevent iOS Safari zoom on focus */
+  }
+
+  .mitjen-contact-submit-row {
+    width: 100%;
+  }
+
+  .mitjen-contact-submit-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .mitjen-contact-photo-card {
+    order: 2;
+    min-height: 220px;
+    max-height: 240px;
+    border-radius: 16px;
+  }
+
+  .mitjen-contact-info-strip {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 0;
+  }
+
+  .mitjen-contact-map-wrap {
+    height: 300px;
+  }
+}

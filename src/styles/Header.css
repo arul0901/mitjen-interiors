@@ -48,9 +48,10 @@ header#hd.solid {
 }
 
 .header-logo-img {
-  height: 28px;
+  height: 40px;
   width: auto;
   display: block;
+  object-fit: contain;
 }
 
 /* Header Right Actions */
@@ -398,7 +399,7 @@ nav#nav .nav-desktop-link.on::after {
   }
 
   .header-logo-img {
-    height: 24px;
+    height: 36px;
   }
 
   .header-desktop-cta {
@@ -756,7 +757,7 @@ nav#nav .nav-desktop-link.on::after {
 
 @media (max-width: 440px) {
   .header-logo-img {
-    height: 22px;
+    height: 34px;
   }
 
   .burger {

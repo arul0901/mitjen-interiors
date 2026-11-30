@@ -34,7 +34,7 @@ export default function Footer() {
                 START YOUR PROJECT
               </span>
               <h2 className="mitjen-footer-cta-heading">
-                Crafting timeless spaces across <em>Coimbatore &amp; Bangalore.</em>
+                Crafting timeless spaces across <em>India</em>
               </h2>
             </div>
 
@@ -60,8 +60,11 @@ export default function Footer() {
             {/* Brand & Live Studio Status */}
             <div className="mitjen-footer-col-brand">
               <Link to="/" className="mitjen-footer-brand-mark" aria-label="Mitjen Interiors Home">
-                <span className="mitjen-footer-monogram" aria-hidden="true">M</span>
-                <span className="mitjen-footer-brand-name">Mitjen</span>
+                <img
+                  src="/assets/img/mitjen-logo.png"
+                  alt="Mitjen Interiors"
+                  style={{ height: "40px", width: "auto", display: "block", objectFit: "contain" }}
+                />
               </Link>
 
               <p className="mitjen-footer-brand-desc">
@@ -183,12 +186,7 @@ export default function Footer() {
                     <ArrowRight size={13} className="mitjen-footer-link-arrow" aria-hidden="true" />
                   </Link>
                 </li>
-                <li>
-                  <Link to="/services" className="mitjen-footer-link">
-                    <span>All Services</span>
-                    <ArrowRight size={13} className="mitjen-footer-link-arrow" aria-hidden="true" />
-                  </Link>
-                </li>
+                
               </ul>
             </div>
 
@@ -276,7 +274,6 @@ export default function Footer() {
 
             <div className="mitjen-footer-bottom-links">
               <Link to="/contact" className="mitjen-footer-bottom-link">Inquiries</Link>
-              <Link to="/pricing" className="mitjen-footer-bottom-link">Packages</Link>
               <button
                 type="button"
                 onClick={scrollToTop}

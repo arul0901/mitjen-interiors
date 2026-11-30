@@ -105,15 +105,7 @@
                     commercial.</p>
                 </div>
               </div>
-              <a href="services.html" aria-label="View all services"
-                class="cs_btn_style_1 cs_fs_14 cs_bold cs_primary_font cs_radius_50 text-uppercase">
-                <span>EXPLORE SOLUTIONS</span>
-                <span class="cs_btn_icon cs_radius_100 cs_center">
-                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M1 7H13M13 7L7.5 1.5M13 7L7.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-              </a>
+              
             </div>
           </div>
         </div>

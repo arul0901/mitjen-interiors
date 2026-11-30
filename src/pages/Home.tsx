@@ -1,7 +1,5 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import BeforeAfterTransformation from "../components/BeforeAfterTransformation";
-import PanoramaViewer from "../components/PanoramaViewer";
 import AboutSection from "../components/sections/About";
 import ServiceCards from "../components/sections/ServiceCards";
 import ApproachSection from "../components/sections/ApproachSection";

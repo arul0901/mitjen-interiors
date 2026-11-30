@@ -1,5 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Component, type ErrorInfo, type ReactNode, useEffect } from "react";
 import { InquiryProvider } from "./context/InquiryContext";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -11,8 +11,6 @@ import CommercialInteriorDesign from "./pages/CommercialInteriorDesign";
 import CorporateInteriorDesign from "./pages/CorporateInteriorDesign";
 import ResidentialInteriorDesign from "./pages/ResidentialInteriorDesign";
 import Projects from "./pages/Projects";
-import Portfolio from "./pages/Portfolio";
-import PortfolioDetails from "./pages/PortfolioDetails";
 import ProjectDetails from "./pages/ProjectDetails";
 import Team from "./pages/Team";
 import TeamDetails from "./pages/TeamDetails";
@@ -82,6 +80,41 @@ function NotFound() {
   );
 }
 
+class RouteErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("Route render error:", error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <main className="container py-5" style={{ minHeight: "60vh", paddingTop: "120px" }}>
+          <p className="cs_section_subtitle cs_bold cs_accent_color text-uppercase">Unexpected Error</p>
+          <h1 className="cs_section_title cs_fs_53 cs_semibold text-uppercase">SOMETHING WENT WRONG.</h1>
+          <p>Please reload the page to restore the latest application view.</p>
+          <button
+            type="button"
+            className="cs_btn_style_1 cs_fs_14 cs_bold cs_primary_font cs_radius_50"
+            onClick={() => window.location.reload()}
+          >
+            <span>RELOAD PAGE</span>
+          </button>
+        </main>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 /**
  * The legacy template is kept for its original visual interactions, but its
  * DOM initializers are bridged to React route commits in LegacyPageEffects.
@@ -92,7 +125,8 @@ export default function App() {
       <BrowserRouter>
         <LegacyPageEffects />
         <Header />
-        <Routes>
+        <RouteErrorBoundary>
+          <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
@@ -142,7 +176,8 @@ export default function App() {
           <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
           <Route path="/contact-us.html" element={<Navigate to="/contact" replace />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
+          </Routes>
+        </RouteErrorBoundary>
         <Footer />
       </BrowserRouter>
     </InquiryProvider>

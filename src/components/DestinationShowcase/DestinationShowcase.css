@@ -1,5 +1,4 @@
 /* Destination Showcase Bento Hero Section (Compact Architectural Layout) */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 .destination-showcase-section {
   position: relative;
@@ -11,7 +10,7 @@
   justify-content: center;
   overflow: hidden;
   background-color: var(--theme-bg, #0f0e0d);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-subheading, 'Manrope', sans-serif);
   color: var(--theme-text, #f5f3ef);
   transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s ease;
   box-sizing: border-box;
@@ -266,14 +265,20 @@ button.bento-tile:focus-visible,
 }
 
 .destination-showcase-section,
-.destination-showcase-section h1,
-.destination-showcase-section h2,
-.destination-showcase-section h3,
 .destination-showcase-section h4,
 .destination-showcase-section p,
 .destination-showcase-section span,
 .destination-showcase-section button {
-  font-family: 'Outfit', sans-serif !important;
+  font-family: var(--font-subheading, 'Manrope', sans-serif) !important;
+}
+
+.destination-showcase-section h1,
+.destination-showcase-section h2,
+.destination-showcase-section h3,
+.destination-showcase-section .bento-hero-title,
+.destination-showcase-section .bento-intro-headline,
+.destination-showcase-section .expanded-title {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif) !important;
 }
 
 /* Accent Text Tiles */
@@ -308,7 +313,7 @@ button.bento-tile:focus-visible,
 
 .bento-accent-title {
   margin: 0;
-  font-family: 'Outfit', sans-serif !important;
+  font-family: var(--font-subheading, 'Manrope', sans-serif) !important;
   font-size: clamp(12px, 1.05vw, 14px);
   font-weight: 600;
   color: #ffffff;
@@ -318,7 +323,7 @@ button.bento-tile:focus-visible,
 
 .bento-accent-desc {
   margin: 3px 0 0 12px;
-  font-family: 'Outfit', sans-serif !important;
+  font-family: var(--font-subheading, 'Manrope', sans-serif) !important;
   font-size: clamp(9.5px, 0.78vw, 11px);
   line-height: 1.35;
   color: rgba(255, 255, 255, 0.85);

@@ -105,7 +105,11 @@ export function useScrollScrubVideo({
     const win = window as Window & {
       ScrollTrigger?: typeof ScrollTrigger;
       gsap?: typeof gsap;
-      lenisInstance?: { on: (event: string, cb: () => void) => void; raf: (time: number) => void };
+      lenisInstance?: {
+        on: (event: string, cb: () => void) => void;
+        off?: (event: string, cb: () => void) => void;
+        raf: (time: number) => void;
+      };
     };
 
     const activeScrollTrigger = win.ScrollTrigger || ScrollTrigger;
@@ -126,10 +130,11 @@ export function useScrollScrubVideo({
     const endDistance = isMobile ? "+=300%" : "+=600%";
 
     // Connect with Lenis if already present
+    const onLenisScroll = () => {
+      activeScrollTrigger.update();
+    };
     if (win.lenisInstance) {
-      win.lenisInstance.on("scroll", () => {
-        activeScrollTrigger.update();
-      });
+      win.lenisInstance.on("scroll", onLenisScroll);
     }
 
     // Initialize ScrollTrigger
@@ -264,6 +269,9 @@ export function useScrollScrubVideo({
 
     return () => {
       window.removeEventListener("mitjen:page-ready", handlePageReady);
+      if (win.lenisInstance && typeof win.lenisInstance.off === "function") {
+        win.lenisInstance.off("scroll", onLenisScroll);
+      }
       if (rafId) cancelAnimationFrame(rafId);
       io.disconnect();
       document.removeEventListener("visibilitychange", handleVisibilityChange);

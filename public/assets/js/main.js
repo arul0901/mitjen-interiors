@@ -517,11 +517,11 @@
     06. Search Modal Toggle
   ==============================================================*/
   function modalToggle() {
-    $(".cs_open_modal").on("click", function () {
+    $(".cs_open_modal").off(".mitjenModal").on("click.mitjenModal", function () {
       $(".cs_advanced_search_modal").addClass("active");
       $("body").addClass("scroll_off");
     });
-    $(".cs_close_modal").on("click", function () {
+    $(".cs_close_modal").off(".mitjenModal").on("click.mitjenModal", function () {
       $(".cs_advanced_search_modal").removeClass("active");
       $("body").removeClass("scroll_off");
     });
@@ -595,23 +595,25 @@
   ==============================================================*/
   function modalVideo() {
     if ($.exists(".cs_video_open")) {
-      $("body").append(`
-        <div class="cs_video_popup">
-          <div class="cs_video_popup-overlay"></div>
-          <div class="cs_video_popup-content">
-            <div class="cs_video_popup-layer"></div>
-            <div class="cs_video_popup_container">
-              <div class="cs_video_popup-align">
-                <div class="embed-responsive embed-responsive-16by9">
-                  <iframe class="embed-responsive-item" src="about:blank"></iframe>
+      if (!$(".cs_video_popup").length) {
+        $("body").append(`
+          <div class="cs_video_popup">
+            <div class="cs_video_popup-overlay"></div>
+            <div class="cs_video_popup-content">
+              <div class="cs_video_popup-layer"></div>
+              <div class="cs_video_popup_container">
+                <div class="cs_video_popup-align">
+                  <div class="embed-responsive embed-responsive-16by9">
+                    <iframe class="embed-responsive-item" src="about:blank"></iframe>
+                  </div>
                 </div>
+                <div class="cs_video_popup_close"></div>
               </div>
-              <div class="cs_video_popup_close"></div>
             </div>
           </div>
-        </div>
-      `);
-      $(document).on("click", ".cs_video_open", function (e) {
+        `);
+      }
+      $(document).off("click.mitjenVideo", ".cs_video_open").on("click.mitjenVideo", ".cs_video_open", function (e) {
         e.preventDefault();
         var video = $(this).attr("href");
 
@@ -619,15 +621,14 @@
 
         $(".cs_video_popup").addClass("active");
       });
-      $(".cs_video_popup_close, .cs_video_popup-layer").on(
-        "click",
-        function (e) {
+      $(".cs_video_popup_close, .cs_video_popup-layer")
+        .off("click.mitjenVideo")
+        .on("click.mitjenVideo", function (e) {
           $(".cs_video_popup").removeClass("active");
           $("html").removeClass("overflow-hidden");
           $(".cs_video_popup_container iframe").attr("src", "about:blank");
           e.preventDefault();
-        },
-      );
+        });
     }
   }
   /*============================================================
@@ -1308,7 +1309,7 @@
       let resizeTimer;
       let lastRecordedWidth = window.innerWidth;
 
-      $(window).on("resize", function () {
+      $(window).off("resize.mitjenStResize").on("resize.mitjenStResize", function () {
         if (window.innerWidth === lastRecordedWidth) return;
         lastRecordedWidth = window.innerWidth;
         clearTimeout(resizeTimer);
@@ -1328,6 +1329,7 @@
       //Remove event handlers
       $(".cs_team_style_1").off(".socialAnimation");
       $(".cs_text_btn_style_2").off(".buttonAnimation");
+      $(window).off("resize.mitjenStResize");
 
       //Kill all legacy ScrollTriggers (preserve React component triggers like hero-walkthrough and vane banners)
       if (typeof ScrollTrigger !== "undefined") {
