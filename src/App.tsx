@@ -3,6 +3,7 @@ import { Component, type ErrorInfo, type ReactNode, useEffect } from "react";
 import { InquiryProvider } from "./context/InquiryContext";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import ConsultationModal from "./components/ConsultationModal";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
@@ -179,6 +180,7 @@ export default function App() {
           </Routes>
         </RouteErrorBoundary>
         <Footer />
+        <ConsultationModal />
       </BrowserRouter>
     </InquiryProvider>
   );

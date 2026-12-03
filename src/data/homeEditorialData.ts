@@ -41,6 +41,18 @@ import projectMahesh480 from "../assets/home/project-mahesh-detail-480.webp";
 import projectMahesh768 from "../assets/home/project-mahesh-detail-768.webp";
 import projectMahesh1280 from "../assets/home/project-mahesh-detail-1280.webp";
 
+import spaceFoyer480 from "../assets/home/space-foyer-480.webp";
+import spaceFoyer768 from "../assets/home/space-foyer-768.webp";
+import spaceFoyer1280 from "../assets/home/space-foyer-1280.webp";
+
+import spaceMedia480 from "../assets/home/space-media-480.webp";
+import spaceMedia768 from "../assets/home/space-media-768.webp";
+import spaceMedia1280 from "../assets/home/space-media-1280.webp";
+
+import spacePowder480 from "../assets/home/space-powder-480.webp";
+import spacePowder768 from "../assets/home/space-powder-768.webp";
+import spacePowder1280 from "../assets/home/space-powder-1280.webp";
+
 export interface GridPhotoCard {
   id: string;
   title: string;
@@ -87,10 +99,30 @@ export const PROPERTY_CITIES = [
 ];
 
 export const WHY_CHOOSE_ITEMS = [
-  { id: "guarantee", title: "45-Day Move-in Guarantee" },
-  { id: "warranty", title: "Flat 10-Year Warranty" },
-  { id: "pricing", title: "No Hidden Costs" },
-  { id: "quality", title: "100% Custom Joinery" },
+  {
+    id: "guarantee",
+    title: "45-Day Move-in Guarantee",
+    src: roomDining480,
+    alt: "Completed move-in ready dining interior",
+  },
+  {
+    id: "warranty",
+    title: "Flat 10-Year Warranty",
+    src: roomKitchen480,
+    alt: "Factory-finished modular kitchen cabinetry",
+  },
+  {
+    id: "pricing",
+    title: "No Hidden Costs",
+    src: roomLiving480,
+    alt: "Contemporary living room interior",
+  },
+  {
+    id: "quality",
+    title: "100% Custom Joinery",
+    src: roomWardrobe480,
+    alt: "Custom walk-in wardrobe joinery",
+  },
 ];
 
 export const CATEGORY_GRIDS: CategoryGridSection[] = [
@@ -179,40 +211,49 @@ export const CATEGORY_GRIDS: CategoryGridSection[] = [
     seeAllHref: "/projects",
     items: [
       {
-        id: "space-teak-island",
-        title: "Teak & Stone Island Kitchen",
-        tag: "Breakfast counter + brass tap",
-        src: roomKitchen768,
-        srcSet: `${roomKitchen480} 480w, ${roomKitchen768} 768w, ${roomKitchen1280} 1280w`,
-        alt: "Island kitchen with matte sand uppers and teak base drawers",
-        href: "/contact",
-      },
-      {
-        id: "space-lounge",
-        title: "Daylit Living Lounge",
-        tag: "Slatted wood media wall",
-        src: projectSampath768,
-        srcSet: `${projectSampath480} 480w, ${projectSampath768} 768w, ${projectSampath1280} 1280w`,
-        alt: "Custom living room with warm lighting and timber panelling",
+        id: "space-study",
+        title: "Home Office & Study",
+        tag: "Built-in timber shelving & desk",
+        src: roomStudy768,
+        srcSet: `${roomStudy480} 480w, ${roomStudy768} 768w, ${roomStudy1280} 1280w`,
+        alt: "Quiet home office study with floor-to-ceiling timber shelving",
         href: "/projects",
       },
       {
-        id: "space-suite",
-        title: "Minimalist Storage Suite",
-        tag: "Flush matte cabinetry",
-        src: projectPrithvi768,
-        srcSet: `${projectPrithvi480} 480w, ${projectPrithvi768} 768w, ${projectPrithvi1280} 1280w`,
-        alt: "Custom residential storage cabinetry and neutral walls",
+        id: "space-foyer",
+        title: "Sculptural Foyer",
+        tag: "Fluted teak console & travertine bench",
+        src: spaceFoyer768,
+        srcSet: `${spaceFoyer480} 480w, ${spaceFoyer768} 768w, ${spaceFoyer1280} 1280w`,
+        alt: "Contemporary residence foyer with fluted teak console and travertine bench",
         href: "/projects",
       },
       {
-        id: "space-dining",
-        title: "Garden-View Dining Room",
-        tag: "Cane chairs & linear pendant",
-        src: roomDining768,
-        srcSet: `${roomDining480} 480w, ${roomDining768} 768w, ${roomDining1280} 1280w`,
-        alt: "Dining room overlooking greenery with cane and teak chairs",
-        href: "/contact",
+        id: "space-open-living",
+        title: "Open Living–Dining",
+        tag: "Teak screen & travertine lounge",
+        src: heroDesktop768,
+        srcSet: `${heroDesktop480} 480w, ${heroDesktop768} 768w, ${heroDesktop1280} 1280w`,
+        alt: "Open living-dining interior framed by fluted teak partition",
+        href: "/projects",
+      },
+      {
+        id: "space-media",
+        title: "Bespoke Media Lounge",
+        tag: "Vertical walnut slats & floating console",
+        src: spaceMedia768,
+        srcSet: `${spaceMedia480} 480w, ${spaceMedia768} 768w, ${spaceMedia1280} 1280w`,
+        alt: "Luxury living lounge with vertical walnut slat wall and recessed LED lighting",
+        href: "/projects",
+      },
+      {
+        id: "space-powder",
+        title: "Monolithic Stone Bath",
+        tag: "Carved travertine basin & backlit mirror",
+        src: spacePowder768,
+        srcSet: `${spacePowder480} 480w, ${spacePowder768} 768w, ${spacePowder1280} 1280w`,
+        alt: "Monolithic travertine vanity with fluted teak cabinetry and arched backlit mirror",
+        href: "/projects",
       },
     ],
   },

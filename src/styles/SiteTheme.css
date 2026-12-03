@@ -7,8 +7,8 @@
    ========================================================================== */
 
 :root {
-  --accent: #e71c24;
-  --accent-hover: #c9141b;
+  --accent: #B59833;
+  --accent-hover: #9c822a;
   --secondary: #B59833;
   --secondary-hover: #9c822a;
   --secondary-soft: rgba(181, 152, 51, 0.12);
@@ -70,14 +70,14 @@ body,
 }
 
 .mitjen-footer-btn-primary {
-  background: #e71c24 !important;
+  background: #B59833 !important;
   color: #ffffff !important;
   border-radius: 6px !important;
-  box-shadow: 0 6px 18px rgba(231, 28, 36, 0.2) !important;
+  box-shadow: 0 6px 18px rgba(181, 152, 51, 0.24) !important;
 }
 
 .mitjen-footer-btn-primary:hover {
-  background: #c9141b !important;
+  background: #9c822a !important;
 }
 
 .mitjen-footer-btn-secondary {
@@ -157,14 +157,14 @@ body,
 }
 
 .mitjen-contact-submit {
-  background-color: #e71c24 !important;
+  background-color: #B59833 !important;
   color: #ffffff !important;
-  border-color: #e71c24 !important;
+  border-color: #B59833 !important;
   border-radius: 6px !important;
 }
 
 .mitjen-contact-submit:hover {
-  background-color: #c9141b !important;
+  background-color: #9c822a !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -177,14 +177,14 @@ body,
 
 .arch-serv-btn-primary,
 .arch-serv-cta-btn {
-  background-color: #e71c24 !important;
+  background-color: #B59833 !important;
   color: #ffffff !important;
-  border-color: #e71c24 !important;
+  border-color: #B59833 !important;
 }
 
 .arch-serv-btn-primary:hover,
 .arch-serv-cta-btn:hover {
-  background-color: #c9141b !important;
+  background-color: #9c822a !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -201,9 +201,9 @@ body,
 .photo-deck-badge,
 .lp-filter-btn.is-active,
 .ed-filter-btn.is-active {
-  background-color: #e71c24 !important;
+  background-color: #B59833 !important;
   color: #ffffff !important;
-  border-color: #e71c24 !important;
+  border-color: #B59833 !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -214,19 +214,19 @@ body,
 }
 
 .cs_accent_color {
-  color: #e71c24 !important;
+  color: #B59833 !important;
 }
 
 .cs_accent_bg {
-  background-color: #e71c24 !important;
+  background-color: #B59833 !important;
 }
 
 .cs_btn_style_1 {
-  background-color: #e71c24 !important;
+  background-color: #B59833 !important;
   color: #ffffff !important;
-  border-color: #e71c24 !important;
+  border-color: #B59833 !important;
 }
 
 .cs_btn_style_1:hover {
-  background-color: #c9141b !important;
+  background-color: #9c822a !important;
 }

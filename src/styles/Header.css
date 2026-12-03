@@ -91,7 +91,7 @@ header#hd.solid {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background-color: #e71c24;
+  background-color: #B59833;
   color: #ffffff;
   font-family: var(--font-subheading, 'Manrope', sans-serif);
   font-size: 0.78rem;
@@ -100,19 +100,19 @@ header#hd.solid {
   text-transform: uppercase;
   padding: 11px 22px;
   border-radius: 6px;
-  border: 1px solid #e71c24;
+  border: 1px solid #B59833;
   cursor: pointer;
   text-decoration: none;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 14px rgba(231, 28, 36, 0.2);
+  box-shadow: 0 4px 14px rgba(181, 152, 51, 0.24);
 }
 
 .header-desktop-cta:hover {
-  background-color: #c9141b;
-  border-color: #c9141b;
+  background-color: #9c822a;
+  border-color: #9c822a;
   color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(231, 28, 36, 0.28);
+  box-shadow: 0 6px 20px rgba(181, 152, 51, 0.32);
 }
 
 .cta-arrow-circle {
@@ -159,7 +159,7 @@ nav#nav .nav-desktop-link {
 
 nav#nav .nav-desktop-link:hover,
 nav#nav .nav-desktop-link.on {
-  color: #e71c24;
+  color: #B59833;
 }
 
 nav#nav .nav-desktop-link::after {
@@ -169,7 +169,7 @@ nav#nav .nav-desktop-link::after {
   right: 0;
   bottom: 0;
   height: 2px;
-  background: #e71c24;
+  background: #B59833;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
