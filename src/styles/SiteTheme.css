@@ -1,0 +1,232 @@
+/* ==========================================================================
+   MITIJEN INTERIORS — UNIFIED SITE-WIDE LIGHT THEME
+   Matches the HomeLane-inspired Homepage:
+   Surfaces: #ffffff | #fafafa | #f7f7f7
+   Text:     #222222 | #555555
+   Accent:   #e71c24 (hover #c9141b)
+   ========================================================================== */
+
+:root {
+  --accent: #e71c24;
+  --accent-hover: #c9141b;
+  --secondary: #B59833;
+  --secondary-hover: #9c822a;
+  --secondary-soft: rgba(181, 152, 51, 0.12);
+  --ivory: #ffffff;
+  --ink: #222222;
+}
+
+html,
+body,
+#root {
+  background-color: #ffffff;
+  color: #222222;
+}
+
+/* --------------------------------------------------------------------------
+   Global Scroll-to-Top Button
+   -------------------------------------------------------------------------- */
+.cs_scrollup {
+  background-color: #B59833 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(181, 152, 51, 0.3) !important;
+}
+
+.cs_scrollup:hover {
+  background-color: #9c822a !important;
+}
+
+/* --------------------------------------------------------------------------
+   Site-Wide Light Footer (.mitjen-footer)
+   -------------------------------------------------------------------------- */
+.mitjen-footer {
+  background-color: #f7f7f7 !important;
+  color: #222222 !important;
+  border-top: 1px solid #e6e6e6 !important;
+}
+
+.mitjen-footer-glow {
+  display: none !important;
+}
+
+.mitjen-footer-cta-band {
+  border-bottom: 1px solid #e6e6e6 !important;
+}
+
+.mitjen-footer-eyebrow {
+  color: #B59833 !important;
+}
+
+.mitjen-footer-eyebrow-line {
+  background: linear-gradient(90deg, #B59833, transparent) !important;
+}
+
+.mitjen-footer-cta-heading {
+  color: #1f1f1f !important;
+}
+
+.mitjen-footer-cta-heading em {
+  color: #B59833 !important;
+}
+
+.mitjen-footer-btn-primary {
+  background: #e71c24 !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  box-shadow: 0 6px 18px rgba(231, 28, 36, 0.2) !important;
+}
+
+.mitjen-footer-btn-primary:hover {
+  background: #c9141b !important;
+}
+
+.mitjen-footer-btn-secondary {
+  background: #ffffff !important;
+  color: #222222 !important;
+  border: 1px solid #dcdcdc !important;
+  border-radius: 6px !important;
+}
+
+.mitjen-footer-btn-secondary:hover {
+  border-color: #B59833 !important;
+  color: #B59833 !important;
+}
+
+.mitjen-footer-grid {
+  border-bottom: 1px solid #e6e6e6 !important;
+}
+
+.mitjen-footer-logo-img {
+  filter: brightness(0.68) contrast(1.2);
+}
+
+.mitjen-footer-tagline,
+.mitjen-footer-nav a,
+.mitjen-footer-address,
+.mitjen-footer-contact-link,
+.mitjen-footer-copyright,
+.mitjen-footer-legal a {
+  color: #555555 !important;
+}
+
+.mitjen-footer-col-title,
+.mitjen-footer-city-label {
+  color: #1f1f1f !important;
+}
+
+.mitjen-footer-nav a:hover,
+.mitjen-footer-contact-link:hover,
+.mitjen-footer-legal a:hover {
+  color: #e71c24 !important;
+}
+
+.mitjen-footer-social-btn {
+  background: #ffffff !important;
+  border: 1px solid #e0e0e0 !important;
+  color: #222222 !important;
+}
+
+.mitjen-footer-social-btn:hover {
+  border-color: #B59833 !important;
+  color: #B59833 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Contact Page (.mitjen-contact-*)
+   -------------------------------------------------------------------------- */
+.mitjen-contact-page {
+  background-color: #ffffff !important;
+  color: #222222 !important;
+}
+
+.mitjen-contact-pill {
+  background: rgba(181, 152, 51, 0.1) !important;
+  border-color: rgba(181, 152, 51, 0.3) !important;
+  color: #222222 !important;
+}
+
+.mitjen-contact-pill-dot {
+  background-color: #B59833 !important;
+}
+
+.mitjen-contact-card,
+.mitjen-contact-info-card,
+.mitjen-contact-map-wrap {
+  background-color: #fafafa !important;
+  border-color: #e6e6e6 !important;
+}
+
+.mitjen-contact-submit {
+  background-color: #e71c24 !important;
+  color: #ffffff !important;
+  border-color: #e71c24 !important;
+  border-radius: 6px !important;
+}
+
+.mitjen-contact-submit:hover {
+  background-color: #c9141b !important;
+}
+
+/* --------------------------------------------------------------------------
+   Services & Service Details (.arch-service-page)
+   -------------------------------------------------------------------------- */
+.arch-service-page {
+  background-color: #ffffff !important;
+  color: #222222 !important;
+}
+
+.arch-serv-btn-primary,
+.arch-serv-cta-btn {
+  background-color: #e71c24 !important;
+  color: #ffffff !important;
+  border-color: #e71c24 !important;
+}
+
+.arch-serv-btn-primary:hover,
+.arch-serv-cta-btn:hover {
+  background-color: #c9141b !important;
+}
+
+/* --------------------------------------------------------------------------
+   Projects & Portfolio (.photo-deck-root, .lp-root, .ed-work-page)
+   -------------------------------------------------------------------------- */
+.photo-deck-root,
+.lp-root,
+.ed-work-page,
+.project-details-page {
+  background-color: #ffffff !important;
+  color: #222222 !important;
+}
+
+.photo-deck-badge,
+.lp-filter-btn.is-active,
+.ed-filter-btn.is-active {
+  background-color: #e71c24 !important;
+  color: #ffffff !important;
+  border-color: #e71c24 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Legacy & Inner Pages (About, Team, Blog, Pricing, FAQ)
+   -------------------------------------------------------------------------- */
+.cs_gray_bg {
+  background-color: #f7f7f7 !important;
+}
+
+.cs_accent_color {
+  color: #e71c24 !important;
+}
+
+.cs_accent_bg {
+  background-color: #e71c24 !important;
+}
+
+.cs_btn_style_1 {
+  background-color: #e71c24 !important;
+  color: #ffffff !important;
+  border-color: #e71c24 !important;
+}
+
+.cs_btn_style_1:hover {
+  background-color: #c9141b !important;
+}

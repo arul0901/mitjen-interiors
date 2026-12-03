@@ -213,9 +213,8 @@ export default function Contact() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className={`mitjen-contact-status ${
-                    status === "error" ? "is-error" : "is-success"
-                  }`}
+                  className={`mitjen-contact-status ${status === "error" ? "is-error" : "is-success"
+                    }`}
                 >
                   {statusMessage}
                 </div>
