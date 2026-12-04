@@ -64,15 +64,15 @@ export default function DesignSessionFormCard({
         },
         body: JSON.stringify({
           access_key: "4b7f8d38-2f73-4f16-a01e-2fa6d462335b",
-          subject: `Mitijen ${formState.scope} Consultation — ${
-            resolvedCity === "Not specified" ? "Coimbatore" : resolvedCity
+          subject: `Mitjen ${formState.scope} Consultation${
+            resolvedCity === "Not specified" ? "" : ` — ${resolvedCity}`
           }`,
-          from_name: "Mitijen Consultation Form",
+          from_name: "Mitjen Consultation Form",
           scope: formState.scope,
           name: formState.name.trim(),
           phone: formState.phone.trim(),
           city: resolvedCity,
-          message: `${formState.scope} 3D Design Session request from ${formState.name.trim()} (${formState.phone.trim()}) in ${resolvedCity}.`,
+          message: `${formState.scope} Design Session request from ${formState.name.trim()} (${formState.phone.trim()}) in ${resolvedCity}.`,
         }),
       });
 
@@ -99,7 +99,7 @@ export default function DesignSessionFormCard({
 
       setSubmitStatus({
         type: "success",
-        message: "Request received! A Mitijen designer will contact you shortly.",
+        message: "Request received! A Mitjen designer will contact you shortly.",
       });
       setFormState({
         scope: "Full Home",
@@ -132,11 +132,11 @@ export default function DesignSessionFormCard({
       <div className="hl-lead-header">
         <span className="hl-lead-badge">
           <span className="hl-lead-badge-dot" aria-hidden="true" />
-          Free 3D Consultation
+          Free Consultation
         </span>
         <h2 className="hl-lead-title">Book a Design Session</h2>
         <p className="hl-lead-sub">
-          Talk to a senior interior designer in Coimbatore or Bangalore.
+          Talk to a senior interior designer about your space.
         </p>
       </div>
 
@@ -245,7 +245,7 @@ export default function DesignSessionFormCard({
           <span>
             {submitStatus.type === "submitting"
               ? "Booking..."
-              : "Book Free 3D Session"}
+              : "Book Free Consultation"}
           </span>
           <ArrowRight size={16} aria-hidden="true" />
         </button>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MITIJEN INTERIORS — UNIFIED SITE-WIDE LIGHT THEME
+   Mitjen INTERIORS — UNIFIED SITE-WIDE LIGHT THEME
    Matches the HomeLane-inspired Homepage:
    Surfaces: #ffffff | #fafafa | #f7f7f7
    Text:     #222222 | #555555
@@ -97,16 +97,18 @@ body,
 }
 
 .mitjen-footer-logo-img {
-  filter: brightness(0.68) contrast(1.2);
+  filter: none;
 }
 
+.mitjen-footer-brand-desc,
 .mitjen-footer-tagline,
 .mitjen-footer-nav a,
+.mitjen-footer-link,
 .mitjen-footer-address,
 .mitjen-footer-contact-link,
 .mitjen-footer-copyright,
 .mitjen-footer-legal a {
-  color: #555555 !important;
+  color: #4a453f !important;
 }
 
 .mitjen-footer-col-title,
@@ -115,20 +117,132 @@ body,
 }
 
 .mitjen-footer-nav a:hover,
+.mitjen-footer-link:hover,
 .mitjen-footer-contact-link:hover,
 .mitjen-footer-legal a:hover {
-  color: #e71c24 !important;
+  color: #9c822a !important;
 }
 
+.mitjen-studio-status {
+  background: #ffffff !important;
+  border: 1px solid #e2ded6 !important;
+}
+
+.mitjen-status-text {
+  color: #3f3b36 !important;
+}
+
+.mitjen-social-btn,
 .mitjen-footer-social-btn {
   background: #ffffff !important;
-  border: 1px solid #e0e0e0 !important;
-  color: #222222 !important;
+  border: 1px solid #dcd7ce !important;
+  color: #2b2824 !important;
 }
 
+.mitjen-social-btn:hover,
 .mitjen-footer-social-btn:hover {
   border-color: #B59833 !important;
-  color: #B59833 !important;
+  background: rgba(181, 152, 51, 0.1) !important;
+  color: #9c822a !important;
+}
+
+.mitjen-studio-card {
+  background: #ffffff !important;
+  border: 1px solid #e2ded6 !important;
+  box-shadow: 0 8px 24px rgba(18, 16, 14, 0.04);
+}
+
+.mitjen-studio-card-label {
+  color: #9c822a !important;
+}
+
+.mitjen-studio-address {
+  color: #2b2824 !important;
+}
+
+.mitjen-studio-address:hover {
+  color: #9c822a !important;
+}
+
+.mitjen-studio-contact-row {
+  border-top: 1px solid #ece8e0 !important;
+}
+
+.mitjen-studio-phone {
+  color: #1f1f1f !important;
+}
+
+.mitjen-studio-phone:hover {
+  color: #9c822a !important;
+}
+
+.mitjen-studio-map-link {
+  color: #9c822a !important;
+}
+
+.mitjen-newsletter-label {
+  color: #4a453f !important;
+}
+
+.mitjen-newsletter-form {
+  background: #ffffff !important;
+  border: 1px solid #dcd7ce !important;
+}
+
+.mitjen-newsletter-form:focus-within {
+  border-color: #B59833 !important;
+  background: #ffffff !important;
+}
+
+.mitjen-newsletter-input {
+  color: #1f1f1f !important;
+}
+
+.mitjen-newsletter-input::placeholder {
+  color: #77716a !important;
+}
+
+.mitjen-newsletter-submit {
+  background: #B59833 !important;
+  color: #ffffff !important;
+}
+
+.mitjen-newsletter-success {
+  background: rgba(22, 163, 74, 0.08) !important;
+  border-color: rgba(22, 163, 74, 0.25) !important;
+  color: #166534 !important;
+}
+
+.mitjen-footer-wordmark-wrap {
+  border-bottom: 1px solid #e6e6e6 !important;
+}
+
+.mitjen-footer-wordmark {
+  background: linear-gradient(
+    180deg,
+    rgba(31, 31, 31, 0.1) 0%,
+    rgba(181, 152, 51, 0.22) 55%,
+    rgba(31, 31, 31, 0.03) 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+.mitjen-footer-bottom {
+  color: #555555 !important;
+}
+
+.mitjen-footer-coords {
+  color: #6b655e !important;
+}
+
+.mitjen-footer-bottom-link {
+  color: #4a453f !important;
+}
+
+.mitjen-footer-bottom-link:hover {
+  color: #9c822a !important;
 }
 
 /* --------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mitijen Interiors — HomeLane-Exact Homepage Layout
+   Mitjen Interiors — HomeLane-Exact Homepage Layout
    ========================================================================== */
 
 .hl-page {
@@ -85,12 +85,39 @@
   overflow: hidden;
 }
 
+.hl-hero-bg-stack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .hl-hero-picture {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.hl-hero-bg-slide {
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 1.6s ease, transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+  z-index: 0;
+}
+
+.hl-hero-bg-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.hl-hero-bg-slide.is-active .hl-hero-img {
+  animation: hlKenBurns 11s ease-out forwards;
 }
 
 .hl-hero-img {
@@ -104,12 +131,13 @@
 .hl-hero-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(16, 16, 16, 0.72) 0%,
-    rgba(16, 16, 16, 0.34) 48%,
-    rgba(16, 16, 16, 0.22) 100%
+    rgba(16, 16, 16, 0.58) 0%,
+    rgba(16, 16, 16, 0.22) 48%,
+    rgba(16, 16, 16, 0.06) 100%
   );
 }
 
@@ -629,7 +657,9 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  max-width: 960px;
+  /* Use the full page container so the two cards make productive use of
+     the wide desktop layout instead of leaving large empty side gutters. */
+  max-width: none;
   margin: 0 auto;
 }
 
@@ -793,7 +823,8 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  max-width: 960px;
+  /* The stepper belongs to the same wide content rail as the heading. */
+  max-width: none;
   margin: 0 auto;
 }
 
@@ -910,7 +941,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   7. Introducing Mitijen Luxe
+   7. Introducing Mitjen Luxe
    -------------------------------------------------------------------------- */
 .hl-luxe-section {
   position: relative;
@@ -1312,11 +1343,18 @@
     background-color: #ffffff;
   }
 
-  .hl-hero-picture {
+  .hl-hero-bg-stack {
     position: relative;
     inset: auto;
     width: 100%;
     height: 320px;
+  }
+
+  .hl-hero-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .hl-hero-overlay {
@@ -1787,6 +1825,191 @@
   color: #666666;
 }
 
+
+/* ==========================================================================
+   3c. Image-5 3-Column 5-Photo Bento Grid ("Interiors For Every Room")
+   ========================================================================== */
+.bento5-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr 0.96fr;
+  grid-template-rows: 270px 250px;
+  gap: 8px;
+}
+
+.bento5-tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #efefef;
+  text-decoration: none;
+}
+
+.bento5-tile.is-slot-1 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.bento5-tile.is-slot-2 {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.bento5-tile.is-slot-3 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.bento5-tile.is-slot-4 {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.bento5-tile.is-slot-5 {
+  grid-column: 3;
+  grid-row: 1 / 3;
+}
+
+.bento5-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento5-tile:hover .bento5-img {
+  transform: scale(1.04);
+}
+
+.bento5-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 16px 14px;
+  background: linear-gradient(
+    to top,
+    rgba(16, 16, 16, 0.82) 0%,
+    rgba(16, 16, 16, 0.38) 58%,
+    rgba(16, 16, 16, 0) 100%
+  );
+  color: #ffffff;
+}
+
+.bento5-num {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #e2c86b;
+  margin-bottom: 3px;
+}
+
+.bento5-title {
+  margin: 0 0 2px;
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.bento5-sub {
+  margin: 0;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+@media (max-width: 991px) {
+  .bento5-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .bento5-tile.is-slot-1,
+  .bento5-tile.is-slot-2,
+  .bento5-tile.is-slot-3,
+  .bento5-tile.is-slot-4 {
+    grid-column: span 1;
+    grid-row: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .bento5-tile.is-slot-5 {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 767px) {
+  .bento5-grid {
+    gap: 8px;
+  }
+
+  .bento5-overlay {
+    padding: 18px 10px 9px;
+  }
+
+  .bento5-title {
+    font-size: 0.92rem;
+    line-height: 1.16;
+  }
+
+  .bento5-sub {
+    font-size: 0.66rem;
+    line-height: 1.25;
+  }
+}
+.bento5-alt-grid {
+  grid-template-columns: 0.96fr 1.12fr 1fr;
+}
+
+.bento5-alt-grid .bento5-tile.is-slot-1 {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.bento5-alt-grid .bento5-tile.is-slot-2 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.bento5-alt-grid .bento5-tile.is-slot-3 {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.bento5-alt-grid .bento5-tile.is-slot-4 {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.bento5-alt-grid .bento5-tile.is-slot-5 {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+@media (max-width: 991px) {
+  .bento5-alt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento5-alt-grid .bento5-tile.is-slot-1 {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .bento5-alt-grid .bento5-tile.is-slot-2,
+  .bento5-alt-grid .bento5-tile.is-slot-3,
+  .bento5-alt-grid .bento5-tile.is-slot-4,
+  .bento5-alt-grid .bento5-tile.is-slot-5 {
+    grid-column: span 1;
+    grid-row: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
 /* --------------------------------------------------------------------------
    3b. Spaces We Craft — Hybrid Editorial Grid
    -------------------------------------------------------------------------- */
@@ -1914,189 +2137,6 @@
   }
 }
 
-/* ==========================================================================
-   3c. Image-5 3-Column 5-Photo Bento Grid ("Interiors For Every Room")
-   ========================================================================== */
-.bento5-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.12fr 0.96fr;
-  grid-template-rows: 270px 250px;
-  gap: 8px;
-}
-
-.bento5-tile {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: 6px;
-  background-color: #efefef;
-  text-decoration: none;
-}
-
-.bento5-tile.is-slot-1 {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.bento5-tile.is-slot-2 {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.bento5-tile.is-slot-3 {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.bento5-tile.is-slot-4 {
-  grid-column: 2;
-  grid-row: 2;
-}
-
-.bento5-tile.is-slot-5 {
-  grid-column: 3;
-  grid-row: 1 / 3;
-}
-
-.bento5-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.bento5-tile:hover .bento5-img {
-  transform: scale(1.04);
-}
-
-.bento5-overlay {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 28px 16px 14px;
-  background: linear-gradient(
-    to top,
-    rgba(16, 16, 16, 0.82) 0%,
-    rgba(16, 16, 16, 0.38) 58%,
-    rgba(16, 16, 16, 0) 100%
-  );
-  color: #ffffff;
-}
-
-.bento5-num {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #e2c86b;
-  margin-bottom: 3px;
-}
-
-.bento5-title {
-  margin: 0 0 2px;
-  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.15;
-  color: #ffffff;
-}
-
-.bento5-sub {
-  margin: 0;
-  font-size: 0.76rem;
-  color: rgba(255, 255, 255, 0.84);
-}
-
-@media (max-width: 991px) {
-  .bento5-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto;
-  }
-
-  .bento5-tile.is-slot-1,
-  .bento5-tile.is-slot-2,
-  .bento5-tile.is-slot-3,
-  .bento5-tile.is-slot-4 {
-    grid-column: span 1;
-    grid-row: auto;
-    aspect-ratio: 4 / 3;
-  }
-
-  .bento5-tile.is-slot-5 {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    aspect-ratio: 16 / 10;
-  }
-}
-
-@media (max-width: 767px) {
-  .bento5-grid {
-    gap: 8px;
-  }
-
-  .bento5-overlay {
-    padding: 22px 10px 10px;
-  }
-
-  .bento5-title {
-    font-size: 1.02rem;
-  }
-
-  .bento5-sub {
-    font-size: 0.7rem;
-  }
-}
-
-/* Mirrored Left-Tall Bento Grid for "Spaces We Craft" */
-.bento5-alt-grid {
-  grid-template-columns: 0.96fr 1.12fr 1fr;
-}
-
-.bento5-alt-grid .bento5-tile.is-slot-1 {
-  grid-column: 1;
-  grid-row: 1 / 3;
-}
-
-.bento5-alt-grid .bento5-tile.is-slot-2 {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.bento5-alt-grid .bento5-tile.is-slot-3 {
-  grid-column: 2;
-  grid-row: 2;
-}
-
-.bento5-alt-grid .bento5-tile.is-slot-4 {
-  grid-column: 3;
-  grid-row: 1;
-}
-
-.bento5-alt-grid .bento5-tile.is-slot-5 {
-  grid-column: 3;
-  grid-row: 2;
-}
-
-@media (max-width: 991px) {
-  .bento5-alt-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .bento5-alt-grid .bento5-tile.is-slot-1 {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    aspect-ratio: 16 / 10;
-  }
-
-  .bento5-alt-grid .bento5-tile.is-slot-2,
-  .bento5-alt-grid .bento5-tile.is-slot-3,
-  .bento5-alt-grid .bento5-tile.is-slot-4,
-  .bento5-alt-grid .bento5-tile.is-slot-5 {
-    grid-column: span 1;
-    grid-row: auto;
-    aspect-ratio: 4 / 3;
-  }
-}
 
 /* ==========================================================================
    Global Consultation Popup Modal (.hl-modal-*)
@@ -2159,4 +2199,247 @@
   background-color: #B59833;
   border-color: #B59833;
   color: #ffffff;
+}
+
+/* ==========================================================================
+   End-to-End Interior Solutions — 2-Row Opposite Smooth Marquee
+   ========================================================================== */
+@keyframes hlMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hlMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hl-solutions-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 28px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.hl-marquee-row {
+  width: 100%;
+  overflow: hidden;
+}
+
+.hl-marquee-track {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  width: max-content;
+  will-change: transform;
+}
+
+.hl-marquee-track.is-right {
+  animation: hlMarqueeRight 28s linear infinite;
+}
+
+.hl-marquee-track.is-left {
+  animation: hlMarqueeLeft 28s linear infinite;
+}
+
+.hl-marquee-row:hover .hl-marquee-track {
+  animation-play-state: paused;
+}
+
+.hl-marquee-card {
+  width: 224px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .hl-solutions-marquee {
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .hl-marquee-track {
+    gap: 12px;
+  }
+
+  .hl-marquee-card {
+    width: 164px;
+    padding: 16px 10px;
+  }
+
+  .hl-marquee-track.is-right,
+  .hl-marquee-track.is-left {
+    animation-duration: 22s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-marquee-track.is-right,
+  .hl-marquee-track.is-left {
+    animation: none;
+  }
+}
+
+/* Keep Spaces We Craft on its original light bento layout. */
+.arch-spaces-section {
+  padding: clamp(36px, 4.5vw, 56px) 0;
+  background-color: #ffffff;
+  color: #222222;
+}
+
+.arch-spaces-section::before,
+.arch-spaces-section::after {
+  display: none;
+}
+
+.arch-spaces-section .arch-rooms-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 6px 24px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ece9e2;
+  text-align: left;
+}
+
+.arch-spaces-section .arch-rooms-kicker {
+  color: #b59833;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.arch-spaces-section .arch-rooms-heading {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.28em;
+  color: #1f1f1f;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+.arch-spaces-section .arch-rooms-heading-bot {
+  margin-left: 0;
+  color: #b59833;
+}
+
+.arch-spaces-section .bento5-alt-grid {
+  display: grid;
+  grid-template-columns: 0.96fr 1.12fr 1fr;
+  grid-template-rows: 270px 250px;
+  gap: 8px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  perspective: none;
+  overflow: visible;
+}
+
+.arch-spaces-section .bento5-alt-grid .bento5-tile.is-slot-1 {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.arch-spaces-section .bento5-alt-grid .bento5-tile.is-slot-2 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.arch-spaces-section .bento5-alt-grid .bento5-tile.is-slot-3 {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.arch-spaces-section .bento5-alt-grid .bento5-tile.is-slot-4 {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.arch-spaces-section .bento5-alt-grid .bento5-tile.is-slot-5 {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.arch-spaces-section .bento5-tile,
+.arch-spaces-section .bento5-tile.is-slot-1,
+.arch-spaces-section .bento5-tile.is-slot-2,
+.arch-spaces-section .bento5-tile.is-slot-3,
+.arch-spaces-section .bento5-tile.is-slot-4,
+.arch-spaces-section .bento5-tile.is-slot-5 {
+  flex: initial;
+  height: auto;
+  min-width: 0;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+  transform: none;
+}
+
+.arch-spaces-section .bento5-tile:nth-child(2),
+.arch-spaces-section .bento5-tile:nth-child(3),
+.arch-spaces-section .bento5-tile:nth-child(4) {
+  transform: none;
+}
+
+.arch-spaces-section .bento5-tile:hover,
+.arch-spaces-section .bento5-tile:focus-visible {
+  transform: none;
+  box-shadow: none;
+}
+
+.arch-spaces-section .bento5-overlay {
+  padding: 28px 16px 14px;
+  background: linear-gradient(to top, rgba(16, 16, 16, 0.82), rgba(16, 16, 16, 0.38) 58%, transparent);
+}
+
+@media (max-width: 767px) {
+  .arch-spaces-section .arch-rooms-header {
+    display: grid;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+  }
+
+  .arch-spaces-section .bento5-alt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 8px;
+    overflow: visible;
+  }
+
+  .arch-spaces-section .bento5-tile,
+  .arch-spaces-section .bento5-tile.is-slot-1,
+  .arch-spaces-section .bento5-tile.is-slot-2,
+  .arch-spaces-section .bento5-tile.is-slot-3,
+  .arch-spaces-section .bento5-tile.is-slot-4,
+  .arch-spaces-section .bento5-tile.is-slot-5 {
+    height: auto;
+  }
+
+  .arch-spaces-section .bento5-alt-grid .bento5-tile.is-slot-1 {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .arch-spaces-section .bento5-alt-grid .bento5-tile.is-slot-2,
+  .arch-spaces-section .bento5-alt-grid .bento5-tile.is-slot-3,
+  .arch-spaces-section .bento5-alt-grid .bento5-tile.is-slot-4,
+  .arch-spaces-section .bento5-alt-grid .bento5-tile.is-slot-5 {
+    grid-column: span 1;
+    grid-row: auto;
+    aspect-ratio: 4 / 3;
+  }
 }

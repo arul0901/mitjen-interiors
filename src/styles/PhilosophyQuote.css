@@ -1,0 +1,117 @@
+.philosophy-quote {
+  position: relative;
+  overflow: hidden;
+  height: 150px;
+  max-height: 150px;
+  box-sizing: border-box;
+  background: #f5f2ec;
+  color: var(--ink, #222222);
+  padding: 18px 24px;
+}
+
+.philosophy-quote-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.philosophy-quote-mark {
+  position: absolute;
+  z-index: 0;
+  top: -0.2em;
+  left: clamp(-0.02em, -1vw, -0.01em);
+  color: var(--accent, #b59833);
+  font-family: "Lilita One", var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(8rem, 18vw, 16rem);
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+}
+
+.philosophy-quote-kicker,
+.philosophy-quote-signoff {
+  margin: 0;
+  color: var(--accent, #b59833);
+  font-family: var(--font-subheading, "Manrope", sans-serif);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.philosophy-quote-text {
+  max-width: 1000px;
+  margin: 7px 0 8px;
+  font-family: "Lilita One", var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-wrap: balance;
+  font-variant-ligatures: common-ligatures;
+}
+
+.philosophy-quote-word {
+  display: inline-block;
+  color: rgba(34, 34, 34, 0.38);
+  opacity: 0.22;
+  transform: translate3d(0, 18px, 0);
+  will-change: transform, opacity;
+}
+
+.philosophy-quote-word--accent {
+  color: var(--accent, #b59833);
+}
+
+.philosophy-quote-word--ink {
+  color: var(--ink, #222222);
+}
+
+.philosophy-quote-word--italic {
+  font-style: italic;
+}
+
+.philosophy-quote-break {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .philosophy-quote-text {
+    font-size: clamp(2.5rem, 7vw, 3.5rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .philosophy-quote {
+    padding: 16px 20px;
+  }
+
+  .philosophy-quote-mark {
+    top: -0.08em;
+    left: -0.08em;
+    font-size: 9rem;
+  }
+
+  .philosophy-quote-text {
+    margin-top: 6px;
+    font-size: clamp(1.45rem, 7vw, 2rem);
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .philosophy-quote-signoff {
+    max-width: 250px;
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .philosophy-quote-word {
+    opacity: 1;
+    transform: none;
+  }
+}

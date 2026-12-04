@@ -4,6 +4,10 @@ import heroDesktop1280 from "../assets/home/hero-desktop-1280.webp";
 import heroDesktop1920 from "../assets/home/hero-desktop-1920.webp";
 import heroMobile480 from "../assets/home/hero-mobile-480.webp";
 import heroMobile768 from "../assets/home/hero-mobile-768.webp";
+import heroSlide2 from "../assets/home/hero-slide-2.jpg";
+import heroSlide3 from "../assets/home/hero-slide-3.jpg";
+import heroSlide4 from "../assets/home/hero-slide-4.jpg";
+import heroSlide5 from "../assets/home/hero-slide-5.jpg";
 
 import roomLiving480 from "../assets/home/room-living-480.webp";
 import roomLiving768 from "../assets/home/room-living-768.webp";
@@ -87,6 +91,43 @@ export const HERO_MEDIA = {
   headlineTop: "Interiors you’ll love.",
   headlineBottom: "Without the stress!",
 };
+
+export interface HeroSlide {
+  id: string;
+  src: string;
+  srcSet?: string;
+  mobileSrcSet?: string;
+  alt: string;
+}
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: "hero-1",
+    src: heroDesktop1920,
+    mobileSrcSet: `${heroMobile768} 768w, ${heroDesktop1920} 1920w`,
+    alt: "Open living and dining interior with slatted teak partition and natural daylight",
+  },
+  {
+    id: "hero-2",
+    src: heroSlide2,
+    alt: "Contemporary living room with fluted timber wall, bouclé sofa, and golden-hour sunlight",
+  },
+  {
+    id: "hero-3",
+    src: heroSlide3,
+    alt: "Matte warm sand and walnut modular kitchen with Taj Mahal quartzite island",
+  },
+  {
+    id: "hero-4",
+    src: heroSlide4,
+    alt: "Serene master bedroom with vertical slatted teak headboard and warm sconce lighting",
+  },
+  {
+    id: "hero-5",
+    src: heroSlide5,
+    alt: "Grand villa foyer with double-height timber ceiling, walnut console, and travertine bench",
+  },
+];
 
 export const PROPERTY_CITIES = [
   "Coimbatore",
@@ -333,14 +374,14 @@ export const MOVE_IN_STEPS: MoveInStep[] = [
 
 export const LUXE_SHOWCASE = {
   eyebrow: "Bespoke Craftsmanship",
-  title: "Introducing Mitijen Luxe",
+  title: "Introducing Mitjen",
   subtitle: "Architectural veneers, natural stone, fluted timber, and custom brass joinery.",
   cta: "Explore Luxe Interiors",
   href: "/projects",
   images: [
-    { src: heroDesktop768, alt: "Mitijen Luxe living dining interior" },
-    { src: roomDining768, alt: "Mitijen Luxe dining interior" },
-    { src: roomWardrobe768, alt: "Mitijen Luxe walk-in wardrobe" },
+    { src: heroDesktop768, alt: "Mitjen Luxe living dining interior" },
+    { src: roomDining768, alt: "Mitjen Luxe dining interior" },
+    { src: roomWardrobe768, alt: "Mitjen Luxe walk-in wardrobe" },
   ],
 };
 

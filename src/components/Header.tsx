@@ -552,7 +552,7 @@ export const Header: React.FC = () => {
             <div className="mobile-meta-item">
               <span className="mobile-meta-label">WHATSAPP</span>
               <a
-                href="https://wa.me/918940555526?text=Hi%20Mitijen%20Interiors%2C%20I%20would%20like%20to%20discuss%20my%20interior%20project."
+                href="https://wa.me/918940555526?text=Hi%20Mitjen%20Interiors%2C%20I%20would%20like%20to%20discuss%20my%20interior%20project."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mobile-meta-value"
@@ -563,8 +563,8 @@ export const Header: React.FC = () => {
 
             <div className="mobile-meta-item">
               <span className="mobile-meta-label">EMAIL</span>
-              <a href="mailto:hello@mitijeninteriors.com" className="mobile-meta-value">
-                hello@mitijeninteriors.com
+              <a href="mailto:hello@Mitjeninteriors.com" className="mobile-meta-value">
+                hello@Mitjeninteriors.com
               </a>
             </div>
 

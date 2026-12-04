@@ -5,8 +5,6 @@ import {
   Award,
   BookOpen,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Clock,
   DoorOpen,
   Hammer,
@@ -24,11 +22,14 @@ import {
   END_TO_END_SOLUTIONS,
   ESTIMATE_CARDS,
   HERO_MEDIA,
+  HERO_SLIDES,
   LUXE_SHOWCASE,
   MOVE_IN_STEPS,
   WHY_CHOOSE_ITEMS,
 } from "../data/homeEditorialData";
 import DesignSessionFormCard from "../components/DesignSessionFormCard";
+import CinematicGallery from "../components/CinematicGallery";
+import PhilosophyQuote from "../components/PhilosophyQuote";
 import { useInquiry } from "../context/useInquiry";
 import { useArchitecturalReveal } from "../hooks/useArchitecturalReveal";
 import "../styles/HomeEditorial.css";
@@ -52,44 +53,58 @@ export default function Home() {
   useArchitecturalReveal(pageRef);
   const { openInquiry } = useInquiry();
 
-  const [activeMoveStep, setActiveMoveStep] = useState(0);
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setActiveMoveStep((prev) => (prev + 1) % MOVE_IN_STEPS.length);
-    }, 3200);
-    return () => window.clearInterval(timer);
+    const heroTimer = window.setInterval(() => {
+      setActiveHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4800);
+    return () => {
+      window.clearInterval(heroTimer);
+    };
   }, []);
 
-  const currentMoveStep = MOVE_IN_STEPS[activeMoveStep];
   const roomsSection = CATEGORY_GRIDS[0];
   const bentoRooms = roomsSection.items.slice(0, 5);
   const spacesSection = CATEGORY_GRIDS[1];
+  const solutionsRow1 = END_TO_END_SOLUTIONS.slice(0, 5);
+  const solutionsRow2 = END_TO_END_SOLUTIONS.slice(5, 10);
 
   return (
     <main className="hl-page" ref={pageRef}>
-      {/* 1. Hero Section with Lead Capture Card */}
+      {/* 1. Hero Section with Cinematic Slow-Mo Background Slideshow & Untouched Form */}
       <section className="hl-hero" aria-label="Book a design session">
-        <picture className="hl-hero-picture">
-          <source
-            media="(max-width: 767px)"
-            srcSet={HERO_MEDIA.mobileSrcSet}
-            sizes="100vw"
-          />
-          <img
-            src={HERO_MEDIA.desktopSrc}
-            srcSet={HERO_MEDIA.desktopSrcSet}
-            sizes="100vw"
-            width={1920}
-            height={1080}
-            alt={HERO_MEDIA.alt}
-            className="hl-hero-img"
-            loading="eager"
-            decoding="sync"
-            fetchPriority="high"
-          />
-        </picture>
+        <div className="hl-hero-bg-stack" aria-hidden="true">
+          {HERO_SLIDES.map((slide, idx) => (
+            <picture
+              key={slide.id}
+              className={`hl-hero-picture hl-hero-bg-slide ${
+                idx === activeHeroSlide ? "is-active" : ""
+              }`}
+            >
+              {slide.mobileSrcSet && (
+                <source
+                  media="(max-width: 767px)"
+                  srcSet={slide.mobileSrcSet}
+                  sizes="100vw"
+                />
+              )}
+              <img
+                src={slide.src}
+                srcSet={slide.srcSet}
+                sizes="100vw"
+                width={1920}
+                height={1080}
+                alt={idx === 0 ? slide.alt : ""}
+                className="hl-hero-img"
+                loading="eager"
+                decoding={idx === 0 ? "sync" : "async"}
+                fetchPriority={idx === 0 ? "high" : "low"}
+              />
+            </picture>
+          ))}
+        </div>
         <div className="hl-hero-overlay" aria-hidden="true" />
 
         <div className="hl-container hl-hero-inner">
@@ -159,14 +174,6 @@ export default function Home() {
               <span className="arch-rooms-heading-top">Interiors For</span>
               <span className="arch-rooms-heading-bot">Every Room</span>
             </h2>
-            <Link
-              to={roomsSection.seeAllHref}
-              className="hl-see-all arch-rooms-see-all"
-              data-arch-anim="right"
-              data-arch-delay="0.16"
-            >
-              See All
-            </Link>
           </div>
 
           <div className="bento5-grid" data-arch-anim="stagger">
@@ -206,6 +213,8 @@ export default function Home() {
       </section>
 
       {/* 3b. Spaces We Craft — Matching 3-Column 5-Photo Bento Grid */}
+      <PhilosophyQuote />
+
       <section
         className="arch-rooms-section arch-spaces-section"
         aria-labelledby={`grid-${spacesSection.id}`}
@@ -312,105 +321,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. From Design to Move-In (Infinite Cinematic Slow-Mo Stepper) */}
-      <section
-        className="hl-movein-section"
-        aria-labelledby="movein-heading"
-        data-arch-anim="up"
-      >
-        <div className="hl-container">
-          <h2 id="movein-heading" className="hl-section-title hl-center">
-            From Design to Move-In
-          </h2>
+      {/* 5. From Design to Move-In — Cinematic 3D infinite gallery */}
+      <CinematicGallery
+        items={MOVE_IN_STEPS.map((step) => ({
+          id: `move-in-${step.step}`,
+          title: step.title,
+          tag: step.description,
+          src: step.src,
+          srcSet: step.srcSet,
+          alt: step.alt,
+          href: "/contact",
+        }))}
+        eyebrow="A considered journey"
+        title="From Design to"
+        highlight="Move-In"
+        description="Every decision, from first sketch to final handover, is shaped with clarity and intent."
+        headingId="movein-gallery-heading"
+        hint="Drag through the process"
+      />
 
-          <div className="hl-stepper" role="tablist" aria-label="Project milestones">
-            <div className="hl-stepper-track" aria-hidden="true">
-              <div
-                className="hl-stepper-fill"
-                style={{
-                  width: `${(activeMoveStep / (MOVE_IN_STEPS.length - 1)) * 100}%`,
-                }}
-              />
-            </div>
-            {MOVE_IN_STEPS.map((item, idx) => {
-              const isActive = idx === activeMoveStep;
-              const isCompleted = idx < activeMoveStep;
-              return (
-                <button
-                  key={item.step}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`hl-step-dot ${isActive ? "is-active" : ""} ${
-                    isCompleted ? "is-done" : ""
-                  }`}
-                  onClick={() => setActiveMoveStep(idx)}
-                >
-                  {item.step}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="hl-movein-stage">
-            <button
-              type="button"
-              className="hl-stage-arrow"
-              aria-label="Previous milestone"
-              onClick={() =>
-                setActiveMoveStep((prev) =>
-                  prev === 0 ? MOVE_IN_STEPS.length - 1 : prev - 1
-                )
-              }
-            >
-              <ChevronLeft size={22} aria-hidden="true" />
-            </button>
-
-            <div className="hl-movein-content">
-              <div className="hl-movein-text" key={`text-${currentMoveStep.step}`}>
-                <span className="hl-movein-kicker">
-                  Step {currentMoveStep.step} of {MOVE_IN_STEPS.length}
-                </span>
-                <h3 className="hl-movein-title">{currentMoveStep.title}</h3>
-                <p className="hl-movein-desc">{currentMoveStep.description}</p>
-              </div>
-              <div className="hl-movein-media">
-                {MOVE_IN_STEPS.map((stepItem, idx) => (
-                  <img
-                    key={stepItem.step}
-                    src={stepItem.src}
-                    srcSet={stepItem.srcSet}
-                    sizes="(max-width: 767px) 90vw, 420px"
-                    width={768}
-                    height={576}
-                    alt={stepItem.alt}
-                    className={`hl-movein-img ${
-                      idx === activeMoveStep ? "is-active" : ""
-                    }`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ))}
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="hl-stage-arrow"
-              aria-label="Next milestone"
-              onClick={() =>
-                setActiveMoveStep((prev) =>
-                  prev === MOVE_IN_STEPS.length - 1 ? 0 : prev + 1
-                )
-              }
-            >
-              <ChevronRight size={22} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Introducing Mitijen Luxe */}
+      {/* 6. Introducing Mitjen Luxe */}
       <section className="hl-luxe-section" aria-labelledby="luxe-heading">
         <div className="hl-luxe-strip" aria-hidden="true">
           {LUXE_SHOWCASE.images.map((img, idx) => (
@@ -438,30 +368,57 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. End-to-End Interior Solutions */}
+      {/* 7. End-to-End Interior Solutions — 2-Line Opposite Smooth Marquee */}
       <section className="hl-solutions-section" aria-labelledby="solutions-heading">
         <div className="hl-container">
           <h2 id="solutions-heading" className="hl-section-title hl-center" data-arch-anim="up">
             End-to-end interior solutions
           </h2>
-          <div className="hl-solutions-grid" data-arch-anim="stagger">
-            {END_TO_END_SOLUTIONS.map((item, idx) => {
-              const Icon = SOLUTION_ICONS[idx % SOLUTION_ICONS.length];
-              return (
-                <Link
-                  key={item.id}
-                  to="/services"
-                  className="hl-solution-item"
-                  data-arch-item
-                  data-solution-card
-                >
-                  <span className="hl-solution-icon">
-                    <Icon size={26} strokeWidth={1.4} aria-hidden="true" />
-                  </span>
-                  <span className="hl-solution-label">{item.label}</span>
-                </Link>
-              );
-            })}
+        </div>
+
+        <div className="hl-solutions-marquee" data-arch-anim="up" data-arch-delay="0.1">
+          {/* Line 1: Smoothly scrolling RIGHT */}
+          <div className="hl-marquee-row">
+            <div className="hl-marquee-track is-right">
+              {[...solutionsRow1, ...solutionsRow1].map((item, idx) => {
+                const Icon = SOLUTION_ICONS[idx % 5];
+                return (
+                  <Link
+                    key={`r1-${item.id}-${idx}`}
+                    to="/services"
+                    className="hl-solution-item hl-marquee-card"
+                    data-solution-card
+                  >
+                    <span className="hl-solution-icon">
+                      <Icon size={26} strokeWidth={1.4} aria-hidden="true" />
+                    </span>
+                    <span className="hl-solution-label">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Line 2: Smoothly scrolling LEFT */}
+          <div className="hl-marquee-row">
+            <div className="hl-marquee-track is-left">
+              {[...solutionsRow2, ...solutionsRow2].map((item, idx) => {
+                const Icon = SOLUTION_ICONS[5 + (idx % 5)];
+                return (
+                  <Link
+                    key={`r2-${item.id}-${idx}`}
+                    to="/services"
+                    className="hl-solution-item hl-marquee-card"
+                    data-solution-card
+                  >
+                    <span className="hl-solution-icon">
+                      <Icon size={26} strokeWidth={1.4} aria-hidden="true" />
+                    </span>
+                    <span className="hl-solution-label">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
