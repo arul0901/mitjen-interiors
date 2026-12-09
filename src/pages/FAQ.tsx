@@ -1,30 +1,127 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import EditorialPageHero from "../components/EditorialPageHero";
+import ArchitecturalCtaBanner from "../components/ArchitecturalCtaBanner";
+import { useInquiry } from "../context/useInquiry";
+import heroSlide4 from "../assets/home/hero-slide-4.jpg";
+import "../styles/HomeEditorial.css";
 
-const pageTitle = "Frequently Asked Questions";
+const FAQ_ITEMS = [
+  {
+    question: "What interior design services does Mitjen Interiors offer?",
+    answer:
+      "We provide end-to-end turnkey interior design and execution for residences, retail showrooms, and corporate workspaces—covering spatial planning, modular kitchens, custom wardrobes, wall panelling, lighting, false ceilings, and final installation.",
+  },
+  {
+    question: "How does your 45-day move-in guarantee work?",
+    answer:
+      "Once your design sign-off, material selections, and itemised quotation are approved, our factory fabrication and on-site execution run on a tracked milestone schedule so modular installations are completed within 45 days.",
+  },
+  {
+    question: "What is covered under the flat 10-year warranty?",
+    answer:
+      "Our 10-year warranty covers structural integrity, moisture-resistant BWP/marine plywood cores, factory edge-banding, and certified soft-close hardware against manufacturing defects.",
+  },
+  {
+    question: "How do you price projects and prevent hidden costs?",
+    answer:
+      "You receive a transparent, itemised bill of quantities (BOQ) specifying exact materials, finishes, hardware brands, and dimensions before fabrication starts—ensuring zero surprise add-ons mid-project.",
+  },
+  {
+    question: "Can I customise finishes, hardware, and layouts?",
+    answer:
+      "Yes. Every kitchen, wardrobe, media wall, and study unit is custom-engineered to your site dimensions and finish preferences—from Italian PU and architectural veneers to fluted glass and natural stone.",
+  },
+  {
+    question: "How do I book a consultation with your design team?",
+    answer:
+      "Click Book Free Consultation anywhere on our site or visit our Contact page to share your floor plan, property scope, and preferred timeline. A senior designer will schedule a session with you.",
+  },
+];
 
 export default function FAQ() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { openInquiry } = useInquiry();
+
   useEffect(() => {
-    document.title = `${pageTitle} | Mitjen Interiors`;
+    document.title = "Frequently Asked Questions | Mitjen Interiors";
   }, []);
 
   return (
-    <main>  <section className={"cs_page_header_style_1 cs_bg_filed cs_gray_bg position-relative"} data-src={"/assets/img/page-header-bg1.webp"}> <div className={"cs_overlay cs_primary_bg position-absolute"}></div> <div className={"container"}> <div className={"cs_page_header_content text-center"}> <h1 className={"cs_page_header_title cs_fs_80 cs_bold cs_white_color cs_mb_16"}>OUR FAQ</h1> <ol className={"breadcrumb cs_center mb-0"}> <li className={"breadcrumb-item"}><a href={"/"} aria-label={"Back to home button"}>Home</a> </li> <li className={"breadcrumb-item active"}>Faq</li> </ol> </div> </div> </section>   <div className={"cs_horizontal_slider cs_type_1 cs_accent_bg cs_primary_font"}> <div className={"cs_slider_inner"}> <div className={"cs_sliding_content cs_fs_24 cs_bold cs_white_color"}> <span>BUILDING DESIGN</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>CONSTRUCTION</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>CONSTRUCTION</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>RENOVATION & REMODELING</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>INTERIOR & EXPERIOR DESIGN</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>RNTAL HOUSE</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>LUXURY HOME</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>NSTERRESTING STAGES</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> </div> <div className={"cs_sliding_content cs_fs_24 cs_bold cs_white_color"}> <span>BUILDING DESIGN</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>CONSTRUCTION</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>CONSTRUCTION</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>RENOVATION & REMODELING</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>INTERIOR & EXPERIOR DESIGN</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>RNTAL HOUSE</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>LUXURY HOME</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>NSTERRESTING STAGES</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> </div> </div> </div>   <section> <div className={"cs_height_120 cs_height_lg_80"}></div> <div className={"container"}> <div className={"cs_section_heading_style_1"}> <p className={"cs_section_subtitle cs_bold cs_accent_color text-uppercase cs_mb_20"}>OUR FAQ</p> <h2 className={"cs_section_title cs_fs_53 cs_semibold text-uppercase mb-0"}>QUICK AND CLEAR ANSWERS TO <br /> YOURS
-            KEY QUESTIONS</h2> </div> <div className={"cs_height_60 cs_height_lg_50"}></div> <div className={"row cs_gap_y_30"}> <div className={"col-lg-3 order-lg-2"}> <div className={"cs_card_style_3 cs_radius_10 p-0"}> <div className={"cs_card_thumbnail cs_radius_10 cs_mb_20"}> <img src={"/assets/img/faq-img-3.webp"} alt={"FAQ image"} /> </div> <div className={"cs_card_info"}> <h3 className={"cs_card_title cs_fs_24 cs_bold cs_mb_16"}>Still Looking For Answers Or Need A Fun Chat ?</h3> <p className={"cs_card_subtitle mb-0"}>Architecture is the art and science of designing buildings and spaces
-                  that Is balance beauty, functionality.</p> </div> </div> </div> <div className={"col-lg-9"}> <div className={"cs_accordians_wrapper_2"}> <div className={"cs_accordian cs_style_2"}> <div className={"cs_accordian_head position-relative"}> <h3 className={"cs_accordian_title cs_fs_24 cs_bold text-uppercase mb-0"}>WHAT INTERIOR DESIGN SERVICES</h3> <span className={"cs_accordian_toggler"}></span> </div> <div className={"cs_accordian_body"}>Architecture is the art and science of designing buildings and spaces
-                  that balance beauty, functionality, and sustainability. It shapes how people live, work, and interact
-                  with their environment by combining creative vision with technical expertise.</div> </div> <div className={"cs_accordian cs_style_2"}> <div className={"cs_accordian_head position-relative"}> <h3 className={"cs_accordian_title cs_fs_24 cs_bold text-uppercase mb-0"}>WHAT SERVICES DO YOU OFFER ?</h3> <span className={"cs_accordian_toggler"}></span> </div> <div className={"cs_accordian_body"}>Architecture is the art and science of designing buildings and spaces
-                  that balance beauty, functionality, and sustainability. It shapes how people live, work, and interact
-                  with their environment by combining creative vision with technical expertise</div> </div> <div className={"cs_accordian cs_style_2"}> <div className={"cs_accordian_head position-relative"}> <h3 className={"cs_accordian_title cs_fs_24 cs_bold text-uppercase mb-0"}>WHAT IS YOUR DESIGN PROCEAA ?</h3> <span className={"cs_accordian_toggler"}></span> </div> <div className={"cs_accordian_body"}>Architecture is the art and science of designing buildings and spaces
-                  that balance beauty, functionality, and sustainability. It shapes how people live, work, and interact
-                  with their environment by combining creative vision with technical expertise</div> </div> <div className={"cs_accordian cs_style_2"}> <div className={"cs_accordian_head position-relative"}> <h3 className={"cs_accordian_title cs_fs_24 cs_bold text-uppercase mb-0"}>HOW DO YOU ESTABLISH YOUR DESIGN
-                    FEES ?</h3> <span className={"cs_accordian_toggler"}></span> </div> <div className={"cs_accordian_body"}>Architecture is the art and science of designing buildings and spaces
-                  that balance beauty, functionality, and sustainability. It shapes how people live, work, and interact
-                  with their environment by combining creative vision with technical expertise.</div> </div> <div className={"cs_accordian cs_style_2"}> <div className={"cs_accordian_head position-relative"}> <h3 className={"cs_accordian_title cs_fs_24 cs_bold text-uppercase mb-0"}>WILL I NEED PLANNING PERMISSION
-                    FFOR MY PROJECT ?</h3> <span className={"cs_accordian_toggler"}></span> </div> <div className={"cs_accordian_body"}>Architecture is the art and science of designing buildings and spaces
-                  that balance beauty, functionality, and sustainability. It shapes how people live, work, and interact
-                  with their environment by combining creative vision with technical expertise.</div> </div> <div className={"cs_accordian cs_style_2"}> <div className={"cs_accordian_head position-relative"}> <h3 className={"cs_accordian_title cs_fs_24 cs_bold text-uppercase mb-0"}>HOW LONG DOES A TYPICAL PROJECT
-                    TAKE ?</h3> <span className={"cs_accordian_toggler"}></span> </div> <div className={"cs_accordian_body"}>Architecture is the art and science of designing buildings and spaces
-                  that balance beauty, functionality, and sustainability. It shapes how people live, work, and interact
-                  with their environment by combining creative vision with technical expertise.</div> </div> </div> </div> </div> </div> <div className={"cs_height_120 cs_height_lg_80"}></div> </section>  </main>
+    <main className="hl-page">
+      <EditorialPageHero
+        eyebrow="Frequently Asked Questions"
+        title="Clear answers for"
+        accentWord="every design stage."
+        subtitle="Everything you need to know about our design process, materials, timelines, pricing transparency, and 10-year warranty."
+        image={heroSlide4}
+        imageAlt="Bespoke bedroom millwork by Mitjen Interiors"
+        ctaLabel="Book Free Consultation"
+        secondaryLabel="Contact Studio"
+        secondaryTo="/contact"
+      />
+
+      <section className="hl-inner-section is-tinted">
+        <div className="hl-container hl-faq-layout">
+          <div>
+            <div className="hl-section-head" style={{ textAlign: "left", marginBottom: 24 }}>
+              <span className="hl-story-kicker">Your Questions Answered</span>
+              <h2 className="hl-story-heading" style={{ marginBottom: 0 }}>
+                Process, timelines &amp; quality assurance.
+              </h2>
+            </div>
+
+            <div className="hl-faq-list">
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openIndex === idx;
+                return (
+                  <div
+                    key={item.question}
+                    className={`hl-faq-item ${isOpen ? "is-open" : ""}`}
+                  >
+                    <button
+                      type="button"
+                      className="hl-faq-trigger"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    >
+                      <span>{item.question}</span>
+                      <ChevronDown
+                        size={20}
+                        className="hl-faq-icon"
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {isOpen && <div className="hl-faq-panel">{item.answer}</div>}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <aside className="hl-faq-aside-card">
+            <span className="hl-story-kicker">Personalised Guidance</span>
+            <h3 className="hl-pillar-title" style={{ fontSize: "1.6rem", marginBottom: 10 }}>
+              Still have a specific question?
+            </h3>
+            <p className="hl-pillar-text" style={{ marginBottom: 20 }}>
+              Share your floor plan or project scope with a senior interior designer and
+              get a clear timeline and itemised estimate.
+            </p>
+            <button
+              type="button"
+              className="hl-btn-primary"
+              style={{ width: "100%", justifyContent: "center" }}
+              onClick={() => openInquiry("Full Home")}
+            >
+              <span>Book Free Consultation</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <ArchitecturalCtaBanner />
+    </main>
   );
 }

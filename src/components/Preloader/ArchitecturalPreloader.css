@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Architectural Golden Flow Preloader — Mitijen Interiors
+   Pure white (#FFFFFF) drafting canvas, #D8D3CA / #EAE7E1 architectural
+   floor-plan lines, flowing metallic gold streams, and exact-logo liquid gold.
+   ========================================================================== */
+
+.apl-root {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  background-color: #ffffff;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Clean solid white architectural panels (no zigzag gaps) */
+.apl-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: transparent;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.apl-panel--left,
+.apl-panel--right {
+  width: 50%;
+  top: 0;
+  bottom: 0;
+}
+
+.apl-panel--left {
+  left: 0;
+}
+
+.apl-panel--right {
+  right: 0;
+}
+
+.apl-panel-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Architectural SVG Blueprint & Golden Flow Layer */
+.apl-svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.apl-struct-line {
+  fill: none;
+  stroke: #d8d3ca;
+  stroke-width: 1.15;
+  vector-effect: non-scaling-stroke;
+}
+
+.apl-guide-line {
+  fill: none;
+  stroke: #eae7e1;
+  stroke-width: 0.85;
+  vector-effect: non-scaling-stroke;
+}
+
+.apl-furniture-line {
+  fill: none;
+  stroke: #d8d3ca;
+  stroke-width: 0.95;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.apl-dim-mark {
+  fill: none;
+  stroke: #d8d3ca;
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.apl-flow-stream {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Soft warm golden halo behind centered logo */
+.apl-halo {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(68vw, 480px);
+  height: min(32vw, 220px);
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(228, 202, 133, 0.2) 0%,
+    rgba(177, 138, 66, 0.06) 48%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+/* Centered Logo Stage (above both zigzag panels) */
+.apl-stage {
+  position: relative;
+  z-index: 4;
+  width: min(78vw, 390px);
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.apl-logo {
+  position: relative;
+  aspect-ratio: 259 / 70;
+  isolation: isolate;
+}
+
+.apl-base,
+.apl-original,
+.apl-liquid,
+.apl-shine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.apl-base,
+.apl-original {
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.apl-base {
+  opacity: 0.16;
+  filter: grayscale(0.85) contrast(1.05);
+}
+
+.apl-liquid,
+.apl-shine {
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.apl-liquid svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.apl-original {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.apl-stage.is-done .apl-original {
+  opacity: 1;
+}
+
+.apl-shine {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.apl-shine::after {
+  content: "";
+  position: absolute;
+  inset: -50% -45%;
+  background: linear-gradient(
+    105deg,
+    transparent 39%,
+    rgba(255, 243, 197, 0.14) 45%,
+    rgba(255, 248, 224, 0.85) 50%,
+    rgba(255, 243, 197, 0.14) 54%,
+    transparent 60%
+  );
+  transform: translateX(-95%);
+}
+
+.apl-stage.is-done .apl-shine {
+  opacity: 0.85;
+}
+
+.apl-stage.is-done .apl-shine::after {
+  animation: apl-polish 0.48s 0.04s ease-out both;
+}
+
+@keyframes apl-polish {
+  to {
+    transform: translateX(95%);
+  }
+}
+
+.apl-status {
+  margin-top: 22px;
+  font-family: var(--font-subheading, "Outfit", system-ui, sans-serif);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #7d6f58;
+  min-height: 14px;
+}
+
+.apl-dissolve-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .apl-root {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .apl-stage {
+    width: min(84vw, 310px);
+  }
+
+  .apl-halo {
+    width: 84vw;
+    height: 36vw;
+  }
+
+  .apl-status {
+    margin-top: 16px;
+    font-size: 8.5px;
+    letter-spacing: 0.26em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apl-shine::after {
+    animation: none !important;
+  }
+
+  .apl-original {
+    transition: none !important;
+  }
+}

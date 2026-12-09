@@ -97,7 +97,7 @@ body,
 }
 
 .mitjen-footer-logo-img {
-  filter: none;
+  filter: contrast(1.06);
 }
 
 .mitjen-footer-brand-desc,
@@ -343,4 +343,119 @@ body,
 
 .cs_btn_style_1:hover {
   background-color: #9c822a !important;
+}
+
+/* --------------------------------------------------------------------------
+   Unified Warm Espresso & Champagne-Gold Font Color System
+   -------------------------------------------------------------------------- */
+.hl-page h1,
+.hl-page h2,
+.hl-page h3,
+.hl-page h4,
+.hl-section-title,
+.hl-story-heading,
+.hl-pillar-title,
+.hl-service-card-title,
+.hl-faq-trigger,
+.hl-lead-title,
+.hl-estimate-title,
+.hl-step-title,
+.hl-luxe-title,
+.mitjen-contact-title,
+.arch-service-page h1,
+.arch-service-page h2,
+.arch-service-page h3 {
+  color: #181715;
+}
+
+.hl-page .hl-why-title {
+  color: #ffffff;
+}
+
+.hl-subhero-title,
+.hl-hero-h1,
+.hl-hero-h1-light,
+.bento5-title,
+.cs_cta_title {
+  color: #ffffff !important;
+}
+
+.hl-section-title em,
+.hl-story-heading em,
+.hl-subhero-title em,
+.hl-story-kicker,
+.hl-service-card-tag,
+.hl-service-card-link,
+.hl-luxe-kicker,
+.hl-estimate-cta,
+.hl-lead-badge,
+.hl-lead-legal a,
+.arch-rooms-kicker,
+.arch-rooms-heading-bot {
+  color: #9c822a;
+}
+
+.hl-section-sub,
+.hl-story-copy,
+.hl-pillar-text,
+.hl-service-card-desc,
+.hl-faq-panel,
+.hl-estimate-sub,
+.hl-step-desc,
+.hl-luxe-sub,
+.hl-solution-label {
+  color: #4a453f;
+}
+
+.hl-lead-sub,
+.hl-metric-label {
+  color: #666057;
+}
+
+/* Light Home-style overrides for ProjectsReflectOurRange inside .hl-page */
+.renova-transformations {
+  background-color: #faf8f5 !important;
+  color: #181715 !important;
+  border-top: 1px solid rgba(18, 16, 14, 0.08) !important;
+  border-bottom: 1px solid rgba(18, 16, 14, 0.08) !important;
+}
+
+.renova-trans-header {
+  border-bottom-color: rgba(18, 16, 14, 0.1) !important;
+}
+
+.renova-eyebrow-text {
+  color: #9c822a !important;
+}
+
+.renova-eyebrow-bullet {
+  background-color: #9c822a !important;
+  box-shadow: none !important;
+}
+
+.renova-trans-title {
+  color: #181715 !important;
+}
+
+.renova-trans-subtitle {
+  color: #4a453f !important;
+}
+
+.hl-page .renova-acc-title,
+.renova-acc-title,
+.renova-acc-desc,
+.renova-acc-collapsed-num,
+.renova-acc-collapsed-title {
+  color: #ffffff !important;
+}
+
+.renova-all-projects-btn {
+  background: #ffffff !important;
+  color: #181715 !important;
+  border: 1px solid rgba(18, 16, 14, 0.18) !important;
+}
+
+.renova-all-projects-btn:hover {
+  border-color: #B59833 !important;
+  color: #9c822a !important;
 }

@@ -4,6 +4,7 @@ import { InquiryProvider } from "./context/InquiryContext";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ConsultationModal from "./components/ConsultationModal";
+import ArchitecturalPreloader from "./components/Preloader/ArchitecturalPreloader";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
@@ -20,6 +21,7 @@ import BlogDetails from "./pages/BlogDetails";
 import Pricing from "./pages/Pricing";
 import FAQ from "./pages/FAQ";
 import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
 
 
 function LegacyPageEffects() {
@@ -68,19 +70,6 @@ function LegacyPageEffects() {
   return null;
 }
 
-function NotFound() {
-  return (
-    <main className="container py-5" style={{ minHeight: "60vh" }}>
-      <p className="cs_section_subtitle cs_bold cs_accent_color text-uppercase">404 — Page not found</p>
-      <h1 className="cs_section_title cs_fs_53 cs_semibold text-uppercase">THIS PAGE DOESN’T EXIST.</h1>
-      <p>The link may be outdated or the page may have moved.</p>
-      <a href="/" className="cs_btn_style_1 cs_fs_14 cs_bold cs_primary_font cs_radius_50">
-        <span>BACK TO HOME</span>
-      </a>
-    </main>
-  );
-}
-
 class RouteErrorBoundary extends Component<
   { children: ReactNode },
   { hasError: boolean }
@@ -123,6 +112,7 @@ class RouteErrorBoundary extends Component<
 export default function App() {
   return (
     <InquiryProvider>
+      <ArchitecturalPreloader />
       <BrowserRouter>
         <LegacyPageEffects />
         <Header />

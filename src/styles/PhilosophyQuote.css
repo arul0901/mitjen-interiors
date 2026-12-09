@@ -63,6 +63,10 @@
   will-change: transform, opacity;
 }
 
+.philosophy-quote-word--muted {
+  color: #6b5e4c;
+}
+
 .philosophy-quote-word--accent {
   color: var(--accent, #b59833);
 }

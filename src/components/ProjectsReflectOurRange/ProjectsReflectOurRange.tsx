@@ -2,6 +2,10 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useInquiry } from '../../context/useInquiry';
 import './ProjectsReflectOurRange.css';
+import rangeProject1 from '../../assets/home/range-project-1.jpg';
+import rangeProject2 from '../../assets/home/range-project-2.jpg';
+import rangeProject3 from '../../assets/home/range-project-3.jpg';
+import rangeProject4 from '../../assets/home/range-project-4.jpg';
 
 interface RangeProject {
   id: string;
@@ -16,48 +20,48 @@ interface RangeProject {
 
 const RANGE_PROJECTS: RangeProject[] = [
   {
-    id: 'prithvi-residence',
+    id: 'living-salon',
     num: '01',
-    title: 'PRITHVI RESIDENCE',
-    subtitle: 'Royal Nesto · Neelambur, Coimbatore',
+    title: 'DOUBLE-HEIGHT LIVING SALON',
+    subtitle: 'Architectural Living · Warm Timber & Marble',
     description:
-      'A bespoke Coimbatore residence crafted with Green ply & Century ply woodwork, IVAS & Kridha laminates, Saint Gobain gypsum ceilings, and Philips & Havells architectural lighting.',
-    image: '/images/projects/Mitjen-Racecourse-PU-Paint/Residential4.jpeg',
-    slug: '/projects/prithvi-residence',
-    shortLabel: 'Prithvi',
+      'Double-height ceiling detailing with recessed cove lighting, crema marfil stone flooring, and a sculpted walnut-and-travertine media wall.',
+    image: rangeProject1,
+    slug: '/projects?category=residential',
+    shortLabel: 'Living Salon',
   },
   {
-    id: 'sampath-villa',
+    id: 'modular-kitchen',
     num: '02',
-    title: 'SAMPATH VILLA',
-    subtitle: 'Nehru Nagar West · Kalapatti, Coimbatore',
+    title: 'BESPOKE MODULAR KITCHEN',
+    subtitle: 'Culinary Atelier · Smoked Oak & Quartzite',
     description:
-      'A spacious Kalapatti residence combining Tarkett & Armstrong wooden flooring, Vox & PVC fluted ceilings, high-gloss acrylic joinery, and layered LED strip illumination.',
-    image: '/images/projects/Mitjen-Racecourse-PU-Paint/Residential7.jpeg',
-    slug: '/projects/sampath-villa',
-    shortLabel: 'Sampath',
+      'Vertical fluted smoked-oak cabinetry paired with a honed Arabescato marble island, brushed bronze seating, and illuminated glass vitrines.',
+    image: rangeProject2,
+    slug: '/projects?category=residential',
+    shortLabel: 'Kitchen Suite',
   },
   {
-    id: 'mr-mahesh-villa',
+    id: 'executive-lounge',
     num: '03',
-    title: 'MR. MAHESH – PILOT',
-    subtitle: 'Krishna Raja (KR) Puram · Bangalore',
+    title: 'EXECUTIVE LOUNGE & STUDY',
+    subtitle: 'Private Lounge · Acoustic Walnut & Stone',
     description:
-      'A contemporary Bangalore residence executed with Duracare & Armstrong flooring, aluminum & gypsum partitions, Century & Advance laminates, and Legrand & Philips lighting.',
-    image: '/images/projects/Mitjen-Racecourse-PU-Paint/Residential2.jpeg',
-    slug: '/projects/mr-mahesh-villa',
-    shortLabel: 'Mahesh',
+      'Warm walnut acoustic slat panelling, a floating stone-and-bronze credenza, tailored leather seating, and low-glare architectural track lighting.',
+    image: rangeProject3,
+    slug: '/projects?category=corporate',
+    shortLabel: 'Executive Lounge',
   },
   {
-    id: 'deepak-residence',
+    id: 'master-suite',
     num: '04',
-    title: 'DEEPAK RESIDENCE',
-    subtitle: 'Saibaba Colony · Coimbatore',
+    title: 'MASTER SUITE & DRESSING',
+    subtitle: 'Private Sanctuary · Oak & Fluted Glass',
     description:
-      'A tailored Saibaba Colony home featuring Kit ply & Green ply custom cabinetry, high-gloss & acrylic surfaces, Saint Gobain acoustic ceilings, and concealed spot lighting.',
-    image: '/images/projects/image4.jpg',
-    slug: '/projects/deepak-residence',
-    shortLabel: 'Deepak',
+      'Upholstered linen headboard with brushed brass inlay, warm oak herringbone floors, and fluted smoked-glass wardrobes with integrated LED lighting.',
+    image: rangeProject4,
+    slug: '/projects?category=residential',
+    shortLabel: 'Master Suite',
   },
 ];
 
@@ -109,7 +113,7 @@ export const ProjectsReflectOurRange: React.FC = () => {
               <h2 className="renova-trans-title">PROJECTS THAT REFLECT OUR RANGE.</h2>
             </div>
             <p className="renova-trans-subtitle">
-              Executed residences across Coimbatore and Bangalore—crafted with certified plywoods, branded laminates, acoustic ceilings, and layered architectural lighting.
+              Executed residences and bespoke interiors—crafted with certified plywoods, branded laminates, acoustic ceilings, and layered architectural lighting.
             </p>
           </div>
 
@@ -155,7 +159,8 @@ export const ProjectsReflectOurRange: React.FC = () => {
                     src={proj.image}
                     alt={proj.title}
                     className="renova-acc-bg"
-                    loading="lazy"
+                    loading="eager"
+                    decoding="async"
                   />
                   <div className="renova-acc-tint" />
                   <div className="renova-acc-vignette" />

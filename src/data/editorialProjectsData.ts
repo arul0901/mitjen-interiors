@@ -68,6 +68,18 @@ const MATERIAL_SPECIFICATIONS: ProjectSpecification[] = [
   },
 ];
 
+const PRITHVI_GALLERY: GalleryPhoto[] = Array.from({ length: 35 }, (_, index) => {
+  const page = String(index + 2).padStart(4, '0');
+  const fileName = encodeURIComponent(`Mr Prithvi - Neelambur_page-${page}.jpg`);
+
+  return {
+    url: `/images/mr-prithivi-images/${fileName}`,
+    caption: '',
+    space: `Photo ${String(index + 1).padStart(2, '0')}`,
+    aspectRatio: 'landscape',
+  };
+});
+
 export const EDITORIAL_PROJECTS: EditorialProject[] = [
   {
     id: 'prithvi-residence',
@@ -83,7 +95,7 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
     projectType: 'Bespoke Residence — Royal Nesto',
     scope: 'Full Interior Architecture, Flooring, Wall Panelling, Ceilings, Woodwork & Lighting',
     turnaround: '60 Days Turnkey',
-    coverImage: '/images/projects/Mitjen-Racecourse-PU-Paint/Residential4.jpeg',
+    coverImage: '/images/mr-prithivi-images/Mr%20Prithvi%20-%20Neelambur_page-0005.jpg',
     aspectRatio: 'wide',
     gridSpan: { colSpan: 2, rowSpan: 2 },
     quote: 'Generous spatial flow, bespoke laminated & acrylic joinery, and warm balanced architectural illumination.',
@@ -101,32 +113,7 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
       { label: 'Location', value: 'Royal Nesto, Neelambur, Coimbatore' },
       ...MATERIAL_SPECIFICATIONS,
     ],
-    gallery: [
-      {
-        url: '/images/projects/Mitjen-Racecourse-PU-Paint/Residential4.jpeg',
-        caption: 'Dining & Formal Lounge with tailored cabinetry and ambient concealed LED strip lighting.',
-        space: 'Dining Space',
-        aspectRatio: 'wide',
-      },
-      {
-        url: '/images/projects/image5.jpg',
-        caption: 'Master bedroom suite with custom wall panelling and warm spot illumination.',
-        space: 'Master Suite',
-        aspectRatio: 'landscape',
-      },
-      {
-        url: '/images/projects/image8.jpg',
-        caption: 'Modular kitchen in high-gloss & acrylic finishes with Green ply carcass.',
-        space: 'Kitchen',
-        aspectRatio: 'landscape',
-      },
-      {
-        url: '/images/projects/image15.jpg',
-        caption: 'Walk-in wardrobe suite finished in IVAS & Century laminates with LED strip lighting.',
-        space: 'Wardrobe Suite',
-        aspectRatio: 'portrait',
-      },
-    ],
+    gallery: PRITHVI_GALLERY,
   },
   {
     id: 'sampath-villa',

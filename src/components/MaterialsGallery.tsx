@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import '../styles/CorporateSection.css';
+import roomLiving1280 from '../assets/home/room-living-1280.webp';
+import roomWardrobe1280 from '../assets/home/room-wardrobe-1280.webp';
+import spaceFoyer1280 from '../assets/home/space-foyer-1280.webp';
+import spaceMedia1280 from '../assets/home/space-media-1280.webp';
+import heroSlide2 from '../assets/home/hero-slide-2.jpg';
+import heroSlide3 from '../assets/home/hero-slide-3.jpg';
+import heroSlide4 from '../assets/home/hero-slide-4.jpg';
+import heroSlide5 from '../assets/home/hero-slide-5.jpg';
 
 export interface CraftDetailItem {
   id: string;
@@ -22,8 +30,8 @@ const CRAFT_DETAIL_ITEMS: CraftDetailItem[] = [
     category: 'LAYOUT & SPATIAL FLOW',
     title: 'LAYOUT & FLOW',
     editorialTitle: 'The Living Salon & Foyer Flow',
-    image: '/assets/images/projects/image1.jpg',
-    detailImage: '/assets/images/projects/image9.jpg',
+    image: roomLiving1280,
+    detailImage: heroSlide2,
     description: 'Well-planned arrangements that make movement feel natural while giving every part of the interior a clear purpose.',
     materials: ['Smart Spatial Planning', 'Natural Circulation', 'Balanced Proportions'],
     route: '/services'
@@ -34,8 +42,8 @@ const CRAFT_DETAIL_ITEMS: CraftDetailItem[] = [
     category: 'CUSTOM ELEMENTS & MILLWORK',
     title: 'CUSTOM ELEMENTS',
     editorialTitle: 'Bespoke Joinery & Architectural Storage',
-    image: '/assets/images/projects/image11.jpg',
-    detailImage: '/assets/images/projects/image5.jpg',
+    image: roomWardrobe1280,
+    detailImage: heroSlide3,
     description: 'Tailored furniture, storage and joinery created to make better use of the available area while complementing the overall look.',
     materials: ['Acoustic White Oak', 'Concealed Shadow Gaps', 'Integrated Storage'],
     route: '/services'
@@ -46,8 +54,8 @@ const CRAFT_DETAIL_ITEMS: CraftDetailItem[] = [
     category: 'MATERIALS & SURFACE FINISHES',
     title: 'MATERIALS & FINISHES',
     editorialTitle: 'Tactile Stone & Natural Veneers',
-    image: '/assets/images/projects/image2.jpg',
-    detailImage: '/assets/images/projects/image3.jpg',
+    image: spaceFoyer1280,
+    detailImage: heroSlide5,
     description: 'Wood, glass, stone, textures and other finishes are carefully combined to create the right character for each interior.',
     materials: ['Honed Roman Travertine', 'Brushed Bronze Trim', 'Textured Lime Plaster'],
     route: '/services'
@@ -58,8 +66,8 @@ const CRAFT_DETAIL_ITEMS: CraftDetailItem[] = [
     category: 'LIGHTING & SPATIAL AMBIENCE',
     title: 'LIGHTING & AMBIENCE',
     editorialTitle: 'Layered Illumination & Warm Coves',
-    image: '/assets/images/projects/image12.jpg',
-    detailImage: '/assets/images/projects/image10.jpg',
+    image: spaceMedia1280,
+    detailImage: heroSlide4,
     description: 'Lighting is planned to support everyday use, highlight key features and create a comfortable atmosphere throughout the interior.',
     materials: ['Recessed 2700K Warm Cove', 'Low-Glare Task Lighting', 'Diffused Ambient Wash'],
     route: '/services'
@@ -113,7 +121,8 @@ export const MaterialsGallery: React.FC = () => {
                     src={item.image}
                     alt={`${item.editorialTitle} architectural view`}
                     className="corporate-desk-img"
-                    loading={idx > 1 ? 'lazy' : 'eager'}
+                    loading="eager"
+                    decoding="async"
                   />
                   <span className="corporate-desk-media-badge" aria-hidden="true">
                     <span className="badge-num">{item.num}</span>

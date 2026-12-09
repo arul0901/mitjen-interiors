@@ -1,0 +1,440 @@
+.services-overview-page {
+  --services-ink: #1b1a17;
+  --services-muted: #6e6960;
+  --services-gold: #b59833;
+  --services-cream: #f5f2eb;
+}
+
+.services-overview-page .hl-subhero {
+  min-height: clamp(500px, 68vh, 700px);
+}
+
+.services-pathways-section {
+  background: #ffffff;
+}
+
+.services-pathways-section .hl-section-head {
+  max-width: 680px;
+  margin-bottom: 34px;
+}
+
+.services-pathways-section .hl-section-title {
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.services-pathways-section .hl-section-sub {
+  color: var(--services-muted);
+  line-height: 1.65;
+}
+
+.services-pathways-grid {
+  gap: 18px;
+}
+
+.services-pathway-card {
+  border-color: rgba(27, 26, 23, 0.1);
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(34, 29, 18, 0.07);
+}
+
+.services-pathway-media {
+  position: relative;
+  min-height: 260px;
+  aspect-ratio: 4 / 3;
+}
+
+.services-pathway-media::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(18, 16, 14, 0.44));
+  pointer-events: none;
+}
+
+.services-pathway-tag,
+.services-pathway-index {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+}
+
+.services-pathway-tag {
+  left: 16px;
+  padding: 7px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(24, 23, 20, 0.72);
+  color: #fff8e6;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.services-pathway-index {
+  right: 16px;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.15rem;
+}
+
+.services-pathway-card .hl-service-card-body {
+  padding: 23px 22px 24px;
+}
+
+.services-pathway-card .hl-service-card-title {
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.services-pathway-card .hl-service-card-desc {
+  color: #5f5a52;
+  line-height: 1.65;
+}
+
+.services-pathway-card .hl-service-card-link {
+  width: fit-content;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(149, 118, 30, 0.3);
+}
+
+.services-pathway-card:hover .hl-service-card-link {
+  gap: 12px;
+}
+
+.services-overview-disciplines {
+  padding: clamp(64px, 8vw, 104px) 0;
+  background: var(--services-cream);
+}
+
+.services-overview-disciplines .cs_disciplines_header {
+  margin-bottom: 38px;
+}
+
+.services-overview-disciplines .cs_disciplines_kicker {
+  color: #95761e;
+  letter-spacing: 0.18em;
+}
+
+.services-overview-disciplines .cs_disciplines_title {
+  max-width: 620px;
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(2.2rem, 4vw, 3.3rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--services-ink);
+}
+
+.services-overview-disciplines .cs_disciplines_intro {
+  color: var(--services-muted);
+  line-height: 1.7;
+}
+
+.services-overview-disciplines .cs_disciplines_explore_btn {
+  width: fit-content;
+  color: var(--services-ink);
+  border-bottom: 1px solid rgba(27, 26, 23, 0.25);
+  padding-bottom: 5px;
+}
+
+.services-overview-disciplines .cs_disciplines_explore_btn:hover {
+  color: #95761e;
+  border-color: #95761e;
+}
+
+.services-overview-disciplines .cs_discipline_card {
+  border: 1px solid rgba(27, 26, 23, 0.08);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 12px 34px rgba(34, 29, 18, 0.06);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.services-overview-disciplines .cs_discipline_card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(181, 152, 51, 0.34);
+  box-shadow: 0 22px 44px rgba(34, 29, 18, 0.12);
+}
+
+.services-overview-disciplines .cs_discipline_thumb_wrap {
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.services-overview-disciplines .cs_discipline_tag {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(24, 23, 20, 0.82);
+  color: #f1d993;
+}
+
+.services-overview-disciplines .cs_discipline_body {
+  padding: 25px 24px 26px;
+}
+
+.services-overview-disciplines .cs_discipline_title {
+  margin: 0 0 6px;
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1.08;
+  color: var(--services-ink);
+}
+
+.services-overview-disciplines .cs_discipline_subtitle {
+  margin-bottom: 12px;
+  color: #95761e;
+  line-height: 1.5;
+}
+
+.services-overview-disciplines .cs_discipline_desc {
+  color: #5f5a52;
+  line-height: 1.65;
+}
+
+.services-overview-disciplines .cs_discipline_materials {
+  border-top-color: rgba(27, 26, 23, 0.1);
+}
+
+.services-overview-disciplines .cs_discipline_chip {
+  border-radius: 999px;
+  background: #f4f1e9;
+  color: #504b42;
+  padding: 5px 10px;
+}
+
+.services-overview-disciplines .cs_discipline_link {
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(27, 26, 23, 0.08);
+  color: #8b6d1c;
+}
+
+.services-delivery-section {
+  position: relative;
+  overflow: hidden;
+  background: #191815 !important;
+}
+
+.services-delivery-section::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -190px;
+  top: -230px;
+  border-radius: 50%;
+  border: 1px solid rgba(181, 152, 51, 0.14);
+  box-shadow: 0 0 0 40px rgba(181, 152, 51, 0.025), 0 0 0 80px rgba(181, 152, 51, 0.02);
+  pointer-events: none;
+}
+
+.services-delivery-section .hl-container {
+  position: relative;
+  z-index: 1;
+}
+
+.services-delivery-section .hl-section-title {
+  color: #ffffff;
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 500;
+}
+
+.services-delivery-section .hl-section-sub {
+  color: rgba(255, 255, 255, 0.66);
+  line-height: 1.65;
+}
+
+.services-delivery-section .hl-pillar-grid {
+  gap: 14px;
+}
+
+.services-delivery-section .hl-pillar-card {
+  position: relative;
+  min-height: 245px;
+  padding: 28px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+  box-shadow: none;
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.services-pillar-index {
+  display: block;
+  margin-bottom: 18px;
+  color: #d7bd72;
+  font-family: var(--font-subheading, "Outfit", sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.services-delivery-section .hl-pillar-icon {
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(215, 189, 114, 0.3);
+  border-radius: 50%;
+  background: rgba(181, 152, 51, 0.12);
+  color: #dec776;
+}
+
+.services-delivery-section .hl-pillar-title {
+  color: #ffffff;
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.services-delivery-section .hl-pillar-text {
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.65;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .services-delivery-section .hl-pillar-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(215, 189, 114, 0.45);
+    background: linear-gradient(145deg, rgba(181, 152, 51, 0.14), rgba(255, 255, 255, 0.035));
+  }
+}
+
+.services-assurance-section {
+  background: #f5f2eb;
+}
+
+.services-assurance-section .hl-section-head {
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+.services-assurance-section .hl-section-title {
+  font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-weight: 500;
+}
+
+.services-assurance-section .hl-section-sub {
+  color: var(--services-muted);
+  line-height: 1.65;
+}
+
+.services-proof-grid {
+  gap: 14px;
+  margin: 0;
+}
+
+.services-proof-card {
+  min-height: 180px;
+  padding: 22px 20px;
+  border: 1px solid rgba(27, 26, 23, 0.09);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(34, 29, 18, 0.045);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.services-proof-kicker {
+  display: block;
+  margin-bottom: 15px;
+  color: #8f7426;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.services-proof-card .hl-metric-value {
+  margin-bottom: 7px;
+  font-size: 1.65rem;
+}
+
+.services-proof-card .hl-metric-label {
+  color: #69645b;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .services-proof-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(181, 152, 51, 0.32);
+    box-shadow: 0 18px 36px rgba(34, 29, 18, 0.09);
+  }
+}
+
+@media (max-width: 767px) {
+  .services-overview-page .hl-subhero {
+    min-height: 440px;
+    padding-bottom: 44px;
+  }
+
+  .services-overview-disciplines {
+    padding: 54px 0;
+  }
+
+  .services-pathways-section .hl-section-head {
+    margin-bottom: 24px;
+  }
+
+  .services-pathway-media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .services-pathway-card .hl-service-card-body {
+    padding: 20px 18px 21px;
+  }
+
+  .services-pathway-card .hl-service-card-title {
+    font-size: 1.55rem;
+  }
+
+  .services-overview-disciplines .cs_disciplines_header {
+    margin-bottom: 26px;
+  }
+
+  .services-overview-disciplines .cs_discipline_thumb_wrap {
+    aspect-ratio: 16 / 10;
+  }
+
+  .services-overview-disciplines .cs_discipline_body {
+    padding: 22px 20px 23px;
+  }
+
+  .services-delivery-section .hl-pillar-card {
+    min-height: auto;
+    padding: 22px 20px;
+  }
+
+  .services-pillar-index {
+    margin-bottom: 12px;
+  }
+
+  .services-proof-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-proof-card {
+    min-height: 0;
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-overview-disciplines .cs_discipline_card,
+  .services-overview-disciplines .cs_discipline_img,
+  .services-delivery-section .hl-pillar-card,
+  .services-proof-card {
+    transition: none;
+  }
+}

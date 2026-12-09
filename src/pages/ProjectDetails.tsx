@@ -1,11 +1,11 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   getEditorialProjectById,
   getProjectSiblings,
   EDITORIAL_PROJECTS,
-  GalleryPhoto,
 } from '../data/editorialProjectsData';
+import type { GalleryPhoto } from '../data/editorialProjectsData';
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,10 +13,6 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  MapPin,
-  Calendar,
-  Layers,
-  Sparkles,
 } from 'lucide-react';
 import './ProjectDetails.css';
 
@@ -26,6 +22,21 @@ export const ProjectDetails: React.FC = () => {
 
   // Find project by ID or fallback to the first project
   const project = id ? getEditorialProjectById(id) : EDITORIAL_PROJECTS[0];
+  const galleryPhotos = useMemo<GalleryPhoto[]>(() => {
+    if (!project) return [];
+
+    const coverPhoto: GalleryPhoto = {
+      url: project.coverImage,
+      caption: project.quote,
+      space: 'Project overview',
+      aspectRatio: 'wide',
+    };
+
+    return [
+      coverPhoto,
+      ...project.gallery.filter((photo) => photo.url !== project.coverImage),
+    ];
+  }, [project]);
 
   // If project not found, redirect to projects listing
   useEffect(() => {
@@ -58,7 +69,7 @@ export const ProjectDetails: React.FC = () => {
 
   // Keyboard navigation for Lightbox
   useEffect(() => {
-    if (!lightboxState.isOpen || !project) return;
+    if (!lightboxState.isOpen || !galleryPhotos.length) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -66,20 +77,20 @@ export const ProjectDetails: React.FC = () => {
       } else if (e.key === 'ArrowRight') {
         setLightboxState((prev) => ({
           ...prev,
-          currentIndex: (prev.currentIndex + 1) % project.gallery.length,
+          currentIndex: (prev.currentIndex + 1) % galleryPhotos.length,
         }));
       } else if (e.key === 'ArrowLeft') {
         setLightboxState((prev) => ({
           ...prev,
           currentIndex:
-            (prev.currentIndex - 1 + project.gallery.length) % project.gallery.length,
+            (prev.currentIndex - 1 + galleryPhotos.length) % galleryPhotos.length,
         }));
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxState.isOpen, project, closeLightbox]);
+  }, [lightboxState.isOpen, galleryPhotos, closeLightbox]);
 
   if (!project) return null;
 
@@ -140,120 +151,36 @@ export const ProjectDetails: React.FC = () => {
         </div>
       </header>
 
-      {/* ------------------------------------------------------------- */}
-      {/* 3. IMMERSIVE HERO PHOTOGRAPH                                  */}
-      {/* ------------------------------------------------------------- */}
-      <section className="editorial-main-hero-image-section">
-        <div className="editorial-hero-media-wrapper">
-          <img
-            src={project.coverImage}
-            alt={project.title}
-            className="editorial-hero-image"
-          />
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------- */}
-      {/* 4. EDITORIAL NARRATIVE & SPECIFICATIONS                       */}
-      {/* ------------------------------------------------------------- */}
-      <section className="editorial-narrative-section">
-        <div className="editorial-details-container">
-          <div className="editorial-narrative-grid">
-            {/* Left: Design Philosophy & Narrative */}
-            <div className="editorial-narrative-content">
-              <p className="editorial-lead-quote">
-                &ldquo;{project.quote}&rdquo;
-              </p>
-              <div className="editorial-body-prose">
-                <p>{project.description}</p>
-              </div>
-
-              {project.highlights && project.highlights.length > 0 && (
-                <div className="editorial-highlights-block">
-                  <h3 className="editorial-subheading">Design & Craftsmanship Highlights</h3>
-                  <ul className="editorial-highlights-list">
-                    {project.highlights.map((highlight, idx) => (
-                      <li key={idx} className="editorial-highlight-item">
-                        <span className="editorial-highlight-bullet" aria-hidden="true" />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-
-            {/* Right: Architectural Specifications Table */}
-            <aside className="editorial-specifications-aside" aria-label="Architectural Specifications">
-              <div className="editorial-specs-card">
-                <h3 className="editorial-specs-title">Architectural Specifications</h3>
-                <dl className="editorial-specs-dl">
-                  {project.specifications.map((spec, idx) => (
-                    <div key={idx} className="editorial-spec-row">
-                      <dt className="editorial-spec-dt">{spec.label}</dt>
-                      <dd className="editorial-spec-dd">{spec.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------- */}
-      {/* 5. VISUALLY RICH MULTI-ANGLE IMAGE GALLERY                    */}
-      {/* ------------------------------------------------------------- */}
-      <section className="editorial-gallery-section" aria-label="Project Visual Gallery">
-        <div className="editorial-details-container">
-          <div className="editorial-gallery-header">
-            <span className="editorial-gallery-kicker">Spatial Exploration</span>
-            <h2 className="editorial-gallery-heading">Visual Documentation</h2>
-          </div>
-
-          <div className="editorial-gallery-grid">
-            {project.gallery.map((photo: GalleryPhoto, idx: number) => {
-              const isWide = photo.aspectRatio === 'wide';
-              const isPortrait = photo.aspectRatio === 'portrait';
-
-              let itemSpan = 'gallery-span-standard';
-              if (isWide) itemSpan = 'gallery-span-wide';
-              else if (isPortrait) itemSpan = 'gallery-span-portrait';
-
-              return (
-                <figure
-                  key={idx}
-                  className={`editorial-gallery-figure ${itemSpan}`}
-                  onClick={() => openLightbox(idx)}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`Enlarge photo of ${photo.space}: ${photo.caption}`}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      openLightbox(idx);
-                    }
-                  }}
-                >
-                  <div className="editorial-gallery-image-box">
-                    <img
-                      src={photo.url}
-                      alt={`${project.title} - ${photo.space}`}
-                      loading="lazy"
-                      className="editorial-gallery-img"
-                    />
-                    <div className="editorial-gallery-zoom-badge" aria-hidden="true">
-                      <Maximize2 size={16} />
-                    </div>
-                  </div>
-                  <figcaption className="editorial-gallery-caption">
-                    <span className="editorial-gallery-space">{photo.space}</span>
-                    <span className="editorial-gallery-note">{photo.caption}</span>
-                  </figcaption>
-                </figure>
-              );
-            })}
-          </div>
+      <section className="editorial-project-gallery" aria-label={`${project.title} photo gallery`}>
+        <div className="editorial-project-photo-grid">
+          {galleryPhotos.map((photo, idx) => (
+            <figure
+              key={`${photo.url}-${idx}`}
+              className="editorial-project-photo-tile"
+              onClick={() => openLightbox(idx)}
+              tabIndex={0}
+              role="button"
+              aria-label={`Open photo ${idx + 1}: ${photo.space}`}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  openLightbox(idx);
+                }
+              }}
+            >
+              <img
+                src={photo.url}
+                alt={`${project.title} — ${photo.space}`}
+                loading={idx < 2 ? 'eager' : 'lazy'}
+              />
+              <span className="editorial-project-photo-index">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="editorial-project-photo-zoom" aria-hidden="true">
+                <Maximize2 size={15} />
+              </span>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -342,7 +269,7 @@ export const ProjectDetails: React.FC = () => {
               setLightboxState((prev) => ({
                 ...prev,
                 currentIndex:
-                  (prev.currentIndex - 1 + project.gallery.length) % project.gallery.length,
+                  (prev.currentIndex - 1 + galleryPhotos.length) % galleryPhotos.length,
               }));
             }}
             aria-label="Previous image"
@@ -356,7 +283,7 @@ export const ProjectDetails: React.FC = () => {
               e.stopPropagation();
               setLightboxState((prev) => ({
                 ...prev,
-                currentIndex: (prev.currentIndex + 1) % project.gallery.length,
+                currentIndex: (prev.currentIndex + 1) % galleryPhotos.length,
               }));
             }}
             aria-label="Next image"
@@ -369,19 +296,19 @@ export const ProjectDetails: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={project.gallery[lightboxState.currentIndex].url}
-              alt={project.gallery[lightboxState.currentIndex].space}
+              src={galleryPhotos[lightboxState.currentIndex].url}
+              alt={galleryPhotos[lightboxState.currentIndex].space}
               className="editorial-lightbox-img"
             />
             <div className="editorial-lightbox-meta">
               <span className="editorial-lightbox-space">
-                {project.gallery[lightboxState.currentIndex].space}
+                {galleryPhotos[lightboxState.currentIndex].space}
               </span>
               <p className="editorial-lightbox-caption">
-                {project.gallery[lightboxState.currentIndex].caption}
+                {galleryPhotos[lightboxState.currentIndex].caption}
               </p>
               <span className="editorial-lightbox-counter">
-                {lightboxState.currentIndex + 1} / {project.gallery.length}
+                {lightboxState.currentIndex + 1} / {galleryPhotos.length}
               </span>
             </div>
           </div>

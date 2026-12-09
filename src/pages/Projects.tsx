@@ -1,91 +1,104 @@
-import React, { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
-import AboutVaneBanner, { type BannerSlide } from "../components/AboutVaneBanner/AboutVaneBanner";
-import EditorialWorkGrid from "../components/EditorialWork/EditorialWorkGrid";
-import { ProjectCategory } from "../data/editorialProjectsData";
+import { EDITORIAL_PROJECTS, type ProjectCategory } from "../data/editorialProjectsData";
+import LightTableGallery, { type LightTableItem } from "../components/LightTableGallery";
+import "../styles/ProjectsPortfolio.css";
 
-const PROJECTS_BANNER_SLIDES: readonly [BannerSlide, BannerSlide] = [
-  {
-    id: "projects-slide-portfolio",
-    num: "01",
-    tabLabel: "PORTFOLIO",
-    kicker: "CURATED PORTFOLIO // 04 SIGNATURE RESIDENCES",
-    title: "SELECTED WORKS",
-    desc: "Architectural residences, experiential retail studios, and high-performance corporate headquarters across South India.",
-    image: "/images/projects/Mitjen-Racecourse-PU-Paint/Residential1.jpeg",
-    ctaText: "BROWSE PROJECTS",
-    ctaLink: "#projects-grid",
-  },
-  {
-    id: "projects-slide-execution",
-    num: "02",
-    tabLabel: "EXECUTION",
-    kicker: "PRECISION MILLWORK // TURNKEY DELIVERY",
-    title: "CRAFTED IN EVERY DETAIL",
-    desc: "From German CNC joinery to acoustic corporate environments, explore spaces engineered for longevity and poise.",
-    image: "/images/projects/Mitjen-Corporate/Corporate1.jpeg",
-    ctaText: "BOOK A CONSULTATION",
-    ctaLink: "/contact",
-  },
+type FilterKey = "all" | ProjectCategory;
+type PortfolioImage = {
+  key: string;
+  category: ProjectCategory;
+  image: string;
+  projectId?: string;
+};
+
+const imageSeries = (folder: "Corporate" | "Commercial", count: number) =>
+  Array.from({ length: count }, (_, index): PortfolioImage => ({
+    key: `${folder}-${index + 1}`,
+    category: folder,
+    image: `/images/${folder}/${folder}${index + 1}.jpeg`,
+  }));
+
+const mitjenProjectCategory = (number: number): ProjectCategory => {
+  if ([7, 9].includes(number)) return "Commercial";
+  if ([22, 34].includes(number) || (number >= 49 && number <= 61)) return "Corporate";
+  return "Residential";
+};
+
+const mitjenProjectImages: PortfolioImage[] = Array.from({ length: 61 }, (_, index) => {
+  const number = index + 1;
+  return {
+    key: `mitjen-project-${number}`,
+    category: mitjenProjectCategory(number),
+    image: `/images/mitjen-projects/mitjen-${number}.webp`,
+  };
+});
+
+const portfolioImages: PortfolioImage[] = [
+  ...EDITORIAL_PROJECTS.map((project) => ({
+    key: project.id,
+    category: project.category,
+    image: project.coverImage,
+    projectId: project.id,
+  })),
+  ...imageSeries("Corporate", 7),
+  ...imageSeries("Commercial", 6),
+  ...mitjenProjectImages,
+];
+
+const categories: Array<{ key: FilterKey; label: string }> = [
+  { key: "all", label: "All" },
+  { key: "Residential", label: "Residential" },
+  { key: "Corporate", label: "Corporate" },
+  { key: "Commercial", label: "Commercial" },
 ];
 
 export default function Projects() {
   const location = useLocation();
-
-  // Parse category & grid mode from URL query parameters (e.g. ?category=residential&grid=three-col)
-  const { initialCategory, initialGridMode } = useMemo(() => {
-    const params = new URLSearchParams(location.search);
-    const catParam = params.get("category")?.toLowerCase();
-    const gridParam = params.get("grid")?.toLowerCase() || params.get("mode")?.toLowerCase();
-
-    let cat: ProjectCategory | "All Projects" = "All Projects";
-    if (catParam === "residential") cat = "Residential";
-    if (catParam === "commercial") cat = "Commercial";
-    if (catParam === "corporate") cat = "Corporate";
-
-    let mode: "editorial" | "three-col" | "cinematic" = "editorial";
-    if (gridParam === "three-col" || gridParam === "three" || gridParam === "3") mode = "three-col";
-    if (gridParam === "cinematic" || gridParam === "wide") mode = "cinematic";
-
-    return { initialCategory: cat, initialGridMode: mode };
+  const queryCategory = useMemo<FilterKey>(() => {
+    const value = new URLSearchParams(location.search).get("category")?.toLowerCase();
+    return categories.find((category) => category.key.toLowerCase() === value)?.key ?? "all";
   }, [location.search]);
+  const [filter, setFilter] = useState<FilterKey>(queryCategory);
 
   useEffect(() => {
-    document.title = "Selected Works — Architecture & Interior Portfolio | Mitjen";
+    setFilter(queryCategory);
+  }, [queryCategory]);
+  useEffect(() => {
+    document.title = "Selected Works — Mitjen Interiors";
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, []);
 
-    if (location.hash) {
-      const id = location.hash.replace("#", "");
-      const timer = setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }, 300);
-      return () => clearTimeout(timer);
-    } else {
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }
-  }, [location.hash]);
+  const filteredImages = useMemo(
+    () => portfolioImages.filter((item) => filter === "all" || item.category === filter),
+    [filter],
+  );
 
   return (
-    <main className="cs_projects_page_main" style={{ minHeight: "100vh", backgroundColor: "#f9f7f4" }}>
-      {/* Kinetic Vane Hero Banner */}
-      <AboutVaneBanner
-        slides={PROJECTS_BANNER_SLIDES}
-        breadcrumbLabel="Projects"
-        badgeText="PORTFOLIO // CBE & BLR"
-        ariaLabel="Mitjen Selected Works Kinetic Banner"
-        triggerId="projects-vane-pin-trigger"
-      />
+    <main className="aurel-projects-page">
+      <header className="portfolio-gallery-header">
+        <div className="portfolio-gallery-mark" aria-hidden="true"><span />MITJEN</div>
+        <nav className="portfolio-filter" aria-label="Filter portfolio images">
+          {categories.map(({ key, label }) => (
+            <button key={key} type="button" aria-pressed={filter === key} onClick={() => {
+              setFilter(key);
+            }}>
+              {label}
+              <span>{String(portfolioImages.filter((item) => key === "all" || item.category === key).length).padStart(2, "0")}</span>
+            </button>
+          ))}
+        </nav>
+      </header>
 
-      {/* ------------------------------------------------------------- */}
-      {/* WARP ARCHITECTS REFERENCE-DRIVEN EDITORIAL WORK SHOWCASE      */}
-      {/* Top category navigation: All Projects / Residential /          */}
-      {/* Commercial / Corporate. Hover reveals ONLY project name.      */}
-      {/* ------------------------------------------------------------- */}
-      <div id="projects-grid">
-        <EditorialWorkGrid initialCategory={initialCategory} initialGridMode={initialGridMode} />
-      </div>
+      <LightTableGallery
+        items={filteredImages.map((item): LightTableItem => ({
+          id: item.key,
+          url: item.image,
+          title: `${item.category} Interior`,
+          category: item.category,
+          description: `${item.category} project photograph`,
+        }))}
+      />
     </main>
   );
 }

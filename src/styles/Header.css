@@ -48,11 +48,11 @@ header#hd.solid {
 }
 
 .header-logo-img {
-  height: 40px;
+  height: 50px;
   width: auto;
   display: block;
   object-fit: contain;
-  filter: brightness(0.75) contrast(1.18);
+  filter: contrast(1.06);
 }
 
 /* Header Right Actions */
@@ -400,7 +400,7 @@ nav#nav .nav-desktop-link.on::after {
   }
 
   .header-logo-img {
-    height: 36px;
+    height: 44px;
   }
 
   .header-desktop-cta {
@@ -792,5 +792,86 @@ body.cs_menu_open .cs_scroll_to_top {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Light mobile navigation drawer */
+@media (max-width: 860px) {
+  header#hd.menu-open .burger {
+    color: #171715;
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(23, 23, 21, 0.12);
+  }
+
+  nav#nav {
+    background: #ffffff;
+    background-image: none;
+    color: #171715;
+  }
+
+  .drag-handle-pill {
+    background: rgba(23, 23, 21, 0.2);
+  }
+
+  .drag-handle-hint,
+  .mobile-nav-kicker,
+  nav#nav .mobile-nav-link,
+  .mobile-services-toggle,
+  .mobile-sub-title,
+  .mobile-sub-desc,
+  .mobile-meta-label,
+  .mobile-meta-value {
+    color: #171715;
+  }
+
+  .mobile-nav-kicker {
+    border-bottom-color: rgba(23, 23, 21, 0.12);
+  }
+
+  nav#nav .mobile-nav-link,
+  .mobile-services-container {
+    border-bottom-color: rgba(23, 23, 21, 0.1);
+  }
+
+  nav#nav .mobile-nav-link:hover,
+  nav#nav .mobile-nav-link.on,
+  .mobile-services-toggle.is-active,
+  .mobile-services-toggle:hover,
+  .mobile-sub-link:hover .mobile-sub-title,
+  .mobile-sub-link.is-active .mobile-sub-title,
+  .mobile-meta-value:hover {
+    color: #171715;
+  }
+
+  .mobile-services-arrow {
+    background: #f1f0ec;
+    color: #171715;
+  }
+
+  .mobile-services-toggle.is-expanded .mobile-services-arrow {
+    background: #e8e2d2;
+    color: #171715;
+  }
+
+  .mobile-services-drawer {
+    border-left-color: rgba(23, 23, 21, 0.2);
+  }
+
+  .mobile-nav-bottom {
+    margin-top: 24px;
+    border-top-color: rgba(23, 23, 21, 0.12);
+  }
+
+  .mobile-nav-dismiss-pill {
+    background: #f6f5f2;
+    color: #171715;
+    border-color: rgba(23, 23, 21, 0.12);
+  }
+
+  .mobile-nav-dismiss-pill:hover,
+  .mobile-nav-dismiss-pill:active {
+    background: #eeede9;
+    color: #171715;
+    border-color: rgba(23, 23, 21, 0.2);
   }
 }

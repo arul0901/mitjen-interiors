@@ -253,7 +253,7 @@ export const Header: React.FC = () => {
       {/* Official Gold Brand Logo */}
       <Link className="logo" to="/" onClick={closeMenu} aria-label="Mitjen Interiors Home">
         <img
-          src="/assets/img/mitjen-logo.png"
+          src="/MITJEN_Enhanced_4K.webp"
           alt="Mitjen Interiors"
           className="header-logo-img"
         />

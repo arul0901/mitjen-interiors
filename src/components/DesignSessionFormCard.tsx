@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, MapPin, User, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, MapPin, User, X } from "lucide-react";
 import { PROPERTY_CITIES } from "../data/homeEditorialData";
 
 const SCOPE_OPTIONS = ["Full Home", "Kitchen", "Wardrobe", "Commercial"];
@@ -25,6 +25,43 @@ export default function DesignSessionFormCard({
     city: "",
     customCity: "",
   });
+
+  const [isCityOpen, setIsCityOpen] = useState(false);
+  const cityDropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const win = window as Window & {
+      lenisInstance?: { stop?: () => void; start?: () => void };
+    };
+    if (isCityOpen) {
+      win.lenisInstance?.stop?.();
+    } else {
+      win.lenisInstance?.start?.();
+    }
+    return () => {
+      win.lenisInstance?.start?.();
+    };
+  }, [isCityOpen]);
+
+  useEffect(() => {
+    const handleOutside = (event: MouseEvent) => {
+      if (
+        cityDropdownRef.current &&
+        !cityDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsCityOpen(false);
+      }
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsCityOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, []);
 
   const [submitStatus, setSubmitStatus] = useState<{
     type: "idle" | "submitting" | "success" | "error";
@@ -191,30 +228,78 @@ export default function DesignSessionFormCard({
           />
         </div>
 
-        <div className="hl-field-box">
-          <MapPin size={16} className="hl-field-icon" aria-hidden="true" />
-          <label className="hl-sr-only" htmlFor={`${id || "form"}-city`}>
-            Select your property city
-          </label>
-          <select
+        <div className="hl-city-dropdown" ref={cityDropdownRef}>
+          <button
             id={`${id || "form"}-city`}
-            value={formState.city}
-            onChange={(e) =>
-              setFormState((s) => ({
-                ...s,
-                city: e.target.value,
-                customCity: e.target.value === "Other" ? s.customCity : "",
-              }))
-            }
-            className="hl-select"
+            type="button"
+            className={`hl-field-box hl-city-trigger ${
+              isCityOpen ? "is-open" : ""
+            }`}
+            aria-haspopup="listbox"
+            aria-expanded={isCityOpen}
+            onClick={() => setIsCityOpen((prev) => !prev)}
           >
-            <option value="">Select property city</option>
-            {PROPERTY_CITIES.map((city) => (
-              <option key={city} value={city}>
-                {city}
-              </option>
-            ))}
-          </select>
+            <MapPin size={16} className="hl-field-icon" aria-hidden="true" />
+            <span
+              className={`hl-city-value ${
+                formState.city ? "" : "is-placeholder"
+              }`}
+            >
+              {formState.city || "Select property city"}
+            </span>
+            <ChevronDown
+              size={16}
+              className={`hl-city-chevron ${isCityOpen ? "is-open" : ""}`}
+              aria-hidden="true"
+            />
+          </button>
+
+          {isCityOpen && (
+            <ul
+              className="hl-city-menu"
+              role="listbox"
+              aria-label="Property city"
+              data-lenis-prevent
+              onWheel={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+              }}
+              onTouchMove={(e) => {
+                e.stopPropagation();
+              }}
+            >
+              {PROPERTY_CITIES.map((city) => {
+                const isSelected = formState.city === city;
+                return (
+                  <li key={city} role="option" aria-selected={isSelected}>
+                    <button
+                      type="button"
+                      className={`hl-city-option ${
+                        isSelected ? "is-selected" : ""
+                      }`}
+                      onClick={() => {
+                        setFormState((s) => ({
+                          ...s,
+                          city,
+                          customCity: city === "Other" ? s.customCity : "",
+                        }));
+                        setIsCityOpen(false);
+                      }}
+                    >
+                      <span>{city}</span>
+                      {isSelected && (
+                        <Check
+                          size={15}
+                          className="hl-city-check"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
 
         {formState.city === "Other" && (

@@ -61,9 +61,10 @@ export default function Footer() {
             <div className="mitjen-footer-col-brand">
               <Link to="/" className="mitjen-footer-brand-mark" aria-label="Mitjen Interiors Home">
                 <img
-                  src="/assets/img/mitjen-logo.png"
+                  src="/MITJEN_Enhanced_4K.webp"
                   alt="Mitjen Interiors"
-                  style={{ height: "40px", width: "auto", display: "block", objectFit: "contain" }}
+                  className="mitjen-footer-logo-img"
+                  style={{ height: "48px", width: "auto", display: "block", objectFit: "contain" }}
                 />
               </Link>
 

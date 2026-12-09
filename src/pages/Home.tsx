@@ -28,6 +28,10 @@ import {
   WHY_CHOOSE_ITEMS,
 } from "../data/homeEditorialData";
 import DesignSessionFormCard from "../components/DesignSessionFormCard";
+import ArchitecturalCtaBanner from "../components/ArchitecturalCtaBanner";
+import commercialRetailImg from "../assets/home/commercial-retail.jpg";
+import commercialHospitalityImg from "../assets/home/commercial-hospitality.jpg";
+import commercialCorporateImg from "../assets/home/commercial-corporate.jpg";
 import CinematicGallery from "../components/CinematicGallery";
 import PhilosophyQuote from "../components/PhilosophyQuote";
 import { useInquiry } from "../context/useInquiry";
@@ -54,6 +58,42 @@ export default function Home() {
   const { openInquiry } = useInquiry();
 
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+  const [activeCommercialIdx, setActiveCommercialIdx] = useState(0);
+
+  const commercialSpaces = [
+    {
+      num: "01",
+      tag: "Retail & Showrooms",
+      title: "Flagship Retail Boutiques",
+      shortDesc: "Travertine plinths, fluted oak shelving & display lighting",
+      desc: "Honed stone display plinths, custom fluted oak fixtures, and architectural lighting designed to elevate customer dwell time.",
+      image: commercialRetailImg,
+      to: "/services/commercial-interior-design",
+    },
+    {
+      num: "02",
+      tag: "Cafés & Lounges",
+      title: "Boutique Hospitality",
+      shortDesc: "Veined marble counters, timber ceilings & banquette seating",
+      desc: "Monolithic marble bars, acoustic timber ceilings, and inviting banquette seating engineered for memorable guest experiences.",
+      image: commercialHospitalityImg,
+      to: "/services/commercial-interior-design",
+    },
+    {
+      num: "03",
+      tag: "Offices & Boardrooms",
+      title: "Corporate Workspaces",
+      shortDesc: "Acoustic walnut panelling & frameless glass suites",
+      desc: "Acoustic walnut panelling, ergonomic executive suites, and frameless glass meeting rooms delivered on tight timelines.",
+      image: commercialCorporateImg,
+      to: "/services/corporate-interior-design",
+    },
+  ];
+  const activeCommercial = commercialSpaces[activeCommercialIdx];
+
+  useEffect(() => {
+    document.title = "Mitjen Interiors — Luxury Residential & Commercial Interiors";
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -368,6 +408,127 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 6b. Dedicated Commercial & Corporate Spaces — Editorial Split Showcase */}
+      <section
+        className="hl-comm-section"
+        aria-labelledby="commercial-home-heading"
+      >
+        <div className="hl-container">
+          <div className="arch-rooms-header" style={{ marginBottom: 28 }}>
+            <div>
+              <p className="arch-rooms-kicker" data-arch-anim="left">
+                Built For Brand &amp; Experience
+              </p>
+              <h2
+                id="commercial-home-heading"
+                className="arch-rooms-heading"
+                data-arch-anim="up"
+                data-arch-delay="0.1"
+              >
+                <span className="arch-rooms-heading-top">Commercial</span>{" "}
+                <span className="arch-rooms-heading-bot">Spaces</span>
+              </h2>
+            </div>
+            <button
+              type="button"
+              className="hl-btn-primary"
+              data-arch-anim="right"
+              data-arch-delay="0.16"
+              onClick={() => openInquiry("Commercial")}
+            >
+              <span>Plan a Commercial Space</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="hl-comm-grid">
+            {/* Left: Featured Active Commercial Visual */}
+            <Link
+              to={activeCommercial.to}
+              className="hl-comm-feature"
+              aria-label={activeCommercial.title}
+            >
+              <img
+                key={activeCommercial.num}
+                src={activeCommercial.image}
+                alt={activeCommercial.title}
+                className="hl-comm-feature-img"
+                loading="eager"
+                decoding="async"
+              />
+              <div className="hl-comm-feature-scrim" aria-hidden="true" />
+              <div className="hl-comm-feature-overlay">
+                <span className="hl-comm-feature-badge">
+                  {activeCommercial.num} · {activeCommercial.tag}
+                </span>
+                <h3 className="hl-comm-feature-title">
+                  {activeCommercial.title}
+                </h3>
+                <p className="hl-comm-feature-desc">
+                  {activeCommercial.desc}
+                </p>
+                <span className="hl-comm-feature-cta">
+                  <span>Explore Space</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+
+            {/* Right: Interactive Typology Selector List */}
+            <div className="hl-comm-panel">
+              <div className="hl-comm-list" role="tablist" aria-label="Commercial space types">
+                {commercialSpaces.map((item, idx) => {
+                  const isActive = idx === activeCommercialIdx;
+                  return (
+                    <button
+                      key={item.num}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`hl-comm-tab ${isActive ? "is-active" : ""}`}
+                      onClick={() => setActiveCommercialIdx(idx)}
+                      onMouseEnter={() => setActiveCommercialIdx(idx)}
+                    >
+                      <span className="hl-comm-tab-thumb">
+                        <img src={item.image} alt="" loading="eager" />
+                      </span>
+                      <span className="hl-comm-tab-copy">
+                        <span className="hl-comm-tab-meta">
+                          {item.num} · {item.tag}
+                        </span>
+                        <span className="hl-comm-tab-title">{item.title}</span>
+                        <span className="hl-comm-tab-sub">{item.shortDesc}</span>
+                      </span>
+                      <ArrowRight
+                        size={16}
+                        className="hl-comm-tab-arrow"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="hl-comm-footer-card">
+                <div>
+                  <span className="hl-comm-footer-kicker">Turnkey Commercial Delivery</span>
+                  <p className="hl-comm-footer-text">
+                    Fixed-timeline fit-outs engineered for retail, cafés, and corporate teams.
+                  </p>
+                </div>
+                <Link
+                  to="/services/commercial-interior-design"
+                  className="hl-comm-footer-link"
+                >
+                  <span>View All</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 7. End-to-End Interior Solutions — 2-Line Opposite Smooth Marquee */}
       <section className="hl-solutions-section" aria-labelledby="solutions-heading">
         <div className="hl-container">
@@ -446,6 +607,9 @@ export default function Home() {
           </button>
         </div>
       </section> */}
+
+      {/* 8. Architectural CTA Banner */}
+      <ArchitecturalCtaBanner />
     </main>
   );
 }

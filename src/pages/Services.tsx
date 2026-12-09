@@ -1,76 +1,171 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, CheckCircle2, Compass, Layers, Sparkles } from "lucide-react";
+import EditorialPageHero from "../components/EditorialPageHero";
 import DisciplinesOfSpace from "../components/DisciplinesOfSpace";
+import ArchitecturalCtaBanner from "../components/ArchitecturalCtaBanner";
+import heroSlide2 from "../assets/home/hero-slide-2.jpg";
+import heroSlide3 from "../assets/home/hero-slide-3.jpg";
+import heroSlide5 from "../assets/home/hero-slide-5.jpg";
+import "../styles/HomeEditorial.css";
+import "../styles/ServicesOverview.css";
 
-const pageTitle = "Our Services";
+const CORE_SERVICES = [
+  {
+    tag: "Homes & Villas",
+    title: "Residential Interior Design",
+    desc: "Modular kitchens, walk-in wardrobes, living rooms, and bespoke bedrooms tailored to your daily rhythm.",
+    image: heroSlide2,
+    to: "/services/residential-interior-design",
+  },
+  {
+    tag: "Boutiques & Hospitality",
+    title: "Commercial & Retail",
+    desc: "High-impact showrooms, cafés, and flagship retail stores crafted for brand presence and customer flow.",
+    image: heroSlide3,
+    to: "/services/commercial-interior-design",
+  },
+  {
+    tag: "Offices & Studios",
+    title: "Corporate Workspaces",
+    desc: "Acoustic boardrooms, collaborative work lounges, and ergonomic executive suites built on schedule.",
+    image: heroSlide5,
+    to: "/services/corporate-interior-design",
+  },
+];
+
+const DELIVERY_PILLARS = [
+  {
+    icon: Compass,
+    title: "Space Planning & Layouts",
+    text: "Circulation studies, furniture zoning, and electrical/plumbing coordination before work begins.",
+  },
+  {
+    icon: Layers,
+    title: "Material & Finish Curation",
+    text: "Architectural veneers, natural stone, fluted glass, and Italian PU finishes selected in person.",
+  },
+  {
+    icon: Sparkles,
+    title: "Turnkey Execution",
+    text: "Single-point supervision covering civil works, false ceilings, lighting, and precision millwork.",
+  },
+];
 
 export default function Services() {
   useEffect(() => {
-    document.title = `${pageTitle} | Mitjen Interiors`;
+    document.title = "Services | Mitjen Interiors";
   }, []);
 
   return (
-    <main>  <section className={"cs_page_header_style_1 cs_bg_filed cs_gray_bg position-relative"} data-src={"/assets/img/page-header-bg1.webp"}> <div className={"cs_overlay cs_primary_bg position-absolute"}></div> <div className={"container"}> <div className={"cs_page_header_content text-center"}> <h1 className={"cs_page_header_title cs_fs_80 cs_bold cs_white_color cs_mb_16"} style={{ color: "#ffffff" }}>SERVICES</h1> <ol className={"breadcrumb cs_center mb-0"}> <li className={"breadcrumb-item"}><a href={"/"} aria-label={"Back to home button"}>Home</a> </li> <li className={"breadcrumb-item active"}>Services</li> </ol> </div> </div> </section>   <div className={"cs_horizontal_slider cs_type_1 cs_accent_bg cs_primary_font"}> <div className={"cs_slider_inner"}> <div className={"cs_sliding_content cs_fs_24 cs_bold cs_white_color"}> <span>BUILDING DESIGN</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>CONSTRUCTION</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>CONSTRUCTION</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>RENOVATION & REMODELING</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>INTERIOR & EXPERIOR DESIGN</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>RNTAL HOUSE</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>LUXURY HOME</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>NSTERRESTING STAGES</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> </div> <div className={"cs_sliding_content cs_fs_24 cs_bold cs_white_color"}> <span>BUILDING DESIGN</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>CONSTRUCTION</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>CONSTRUCTION</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>RENOVATION & REMODELING</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>INTERIOR & EXPERIOR DESIGN</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>RNTAL HOUSE</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>LUXURY HOME</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> <span>NSTERRESTING STAGES</span> <img src={"/assets/img/star-shape.svg"} alt={"Star shape"} /> </div> </div> </div>   <section className={"cs_service_layout_1"}> <div className={"cs_height_120 cs_height_lg_80"}></div> <div className={"container"}> <div className={"cs_section_heading_style_1 cs_center_column text-center"}> <p className={"cs_section_subtitle cs_bold cs_accent_color cs_mb_20 text-uppercase"}>OUR SERVICES</p> <h2 className={"cs_section_title cs_fs_53 cs_semibold mb-0"}>THE ART OF EXCEPTIONAL LIVING</h2> </div> <div className={"cs_height_60 cs_height_lg_50"}></div> <div className={"cs_grid_style_1"} role={"list"}> <div className={"cs_iconbox_style_6 cs_gray_bg cs_radius_10 text-center"} role={"listitem"}> <span className={"cs_iconbox_icon cs_center cs_accent_color cs_mb_20"} aria-hidden={"true"}> <img src={"/assets/img/icons/innovation.svg"} alt={"Design Plans service icon showing innovation symbol"} /> </span> <div className={"cs_iconbox_info"}> <h3 className={"cs_iconbox_title cs_fs_24 cs_bold cs_mb_16 text-uppercase"}> <a href={"/services/details"} aria-label={"Learn more about Design Plans service"}>DESIGN PLANS</a> </h3> <p className={"cs_iconbox_subtitle cs_mb_30"}>It shapes how people live, work, From residential homes to
-                commercial complexes and urban landmarks.</p> <a href={"/services/details"} aria-label={"Explore Design Plans service details and solutions"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color text-uppercase"}> <span>EXPLORE SOLUTIONS</span> <span><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> <div className={"cs_iconbox_style_6 cs_gray_bg cs_radius_10 text-center"} role={"listitem"}> <span className={"cs_iconbox_icon cs_center cs_accent_color cs_mb_20"} aria-hidden={"true"}> <img src={"/assets/img/icons/pen-icon.svg"} alt={"Solid Partnerships service icon representing collaboration"} /> </span> <div className={"cs_iconbox_info"}> <h3 className={"cs_iconbox_title cs_fs_24 cs_bold cs_mb_16 text-uppercase"}> <a href={"/services/details"} aria-label={"Learn more about Solid Partnerships service"}>SOLID
-                  PARTNERSHIPS</a> </h3> <p className={"cs_iconbox_subtitle cs_mb_30"}>It shapes how people live, work, From residential homes to
-                commercial complexes and urban landmarks.</p> <a href={"/services/details"} aria-label={"Explore Solid Partnerships service details and solutions"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color text-uppercase"}> <span>EXPLORE SOLUTIONS</span> <span><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> <div className={"cs_iconbox_style_6 cs_gray_bg cs_radius_10 text-center"} role={"listitem"}> <span className={"cs_iconbox_icon cs_center cs_accent_color cs_mb_20"} aria-hidden={"true"}> <img src={"/assets/img/icons/design.svg"} alt={"Safety Standards service icon showing protection symbol"} /> </span> <div className={"cs_iconbox_info"}> <h3 className={"cs_iconbox_title cs_fs_24 cs_bold cs_mb_16 text-uppercase"}> <a href={"/services/details"} aria-label={"Learn more about Safety Standards service"}>SAFETY
-                  STANDARDS</a> </h3> <p className={"cs_iconbox_subtitle cs_mb_30"}>It shapes how people live, work, From residential homes to
-                commercial complexes and urban landmarks.</p> <a href={"/services/details"} aria-label={"Explore Safety Standards service details and solutions"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color text-uppercase"}> <span>EXPLORE SOLUTIONS</span> <span><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> <div className={"cs_iconbox_style_6 cs_gray_bg cs_radius_10 text-center"} role={"listitem"}> <span className={"cs_iconbox_icon cs_center cs_accent_color cs_mb_20"} aria-hidden={"true"}> <img src={"/assets/img/icons/decor.svg"} alt={"Commercial Plan service icon representing business solutions"} /> </span> <div className={"cs_iconbox_info"}> <h3 className={"cs_iconbox_title cs_fs_24 cs_bold cs_mb_16 text-uppercase"}> <a href={"/services/details"} aria-label={"Learn more about Commercial Plan service"}>COMMERCIAL PLAN</a> </h3> <p className={"cs_iconbox_subtitle cs_mb_30"}>It shapes how people live, work, From residential homes to
-                commercial complexes and urban landmarks.</p> <a href={"/services/details"} aria-label={"Explore Commercial Plan service details and solutions"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color text-uppercase"}> <span>EXPLORE SOLUTIONS</span> <span><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> <div className={"cs_iconbox_style_6 cs_gray_bg cs_radius_10 text-center"} role={"listitem"}> <span className={"cs_iconbox_icon cs_center cs_accent_color cs_mb_20"} aria-hidden={"true"}> <img src={"/assets/img/icons/unmatched.svg"} alt={"3D Visualization service icon showing 3D modeling symbol"} /> </span> <div className={"cs_iconbox_info"}> <h3 className={"cs_iconbox_title cs_fs_24 cs_bold cs_mb_16 text-uppercase"}> <a href={"/services/details"} aria-label={"Learn more about 3D Visualization service"}>3D
-                  VISUALIZATION</a> </h3> <p className={"cs_iconbox_subtitle cs_mb_30"}>It shapes how people live, work, From residential homes to
-                commercial complexes and urban landmarks.</p> <a href={"/services/details"} aria-label={"Explore 3D Visualization service details and solutions"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color text-uppercase"}> <span>EXPLORE SOLUTIONS</span> <span><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> <div className={"cs_iconbox_style_6 cs_gray_bg cs_radius_10 text-center"} role={"listitem"}> <span className={"cs_iconbox_icon cs_center cs_accent_color cs_mb_20"} aria-hidden={"true"}> <img src={"/assets/img/icons/design.svg"} alt={"Renovation service icon showing renovation symbol"} /> </span> <div className={"cs_iconbox_info"}> <h3 className={"cs_iconbox_title cs_fs_24 cs_bold cs_mb_16 text-uppercase"}> <a href={"/services/details"} aria-label={"Learn more about Renovation service"}>RENOVATION</a> </h3> <p className={"cs_iconbox_subtitle cs_mb_30"}>It shapes how people live, work, From residential homes to
-                commercial complexes and urban landmarks.</p> <a href={"/services/details"} aria-label={"Explore Renovation service details and solutions"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color text-uppercase"}> <span>EXPLORE SOLUTIONS</span> <span><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> <div className={"cs_iconbox_style_6 cs_gray_bg cs_radius_10 text-center"} role={"listitem"}> <span className={"cs_iconbox_icon cs_center cs_accent_color cs_mb_20"} aria-hidden={"true"}> <img src={"/assets/img/icons/chair2.svg"} alt={"Safety Standards service icon featuring chair safety symbol"} /> </span> <div className={"cs_iconbox_info"}> <h3 className={"cs_iconbox_title cs_fs_24 cs_bold cs_mb_16 text-uppercase"}> <a href={"/services/details"} aria-label={"Learn more about Safety Standards service"}>SAFETY
-                  STANDARDS</a> </h3> <p className={"cs_iconbox_subtitle cs_mb_30"}>It shapes how people live, work, From residential homes to
-                commercial complexes and urban landmarks.</p> <a href={"/services/details"} aria-label={"Explore Safety Standards service details and solutions"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color text-uppercase"}> <span>EXPLORE SOLUTIONS</span> <span><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> <div className={"cs_iconbox_style_6 cs_gray_bg cs_radius_10 text-center"} role={"listitem"}> <span className={"cs_iconbox_icon cs_center cs_accent_color cs_mb_20"} aria-hidden={"true"}> <img src={"/assets/img/icons/tailored.svg"} alt={"Commercial Plan service icon showing tailored business solutions"} /> </span> <div className={"cs_iconbox_info"}> <h3 className={"cs_iconbox_title cs_fs_24 cs_bold cs_mb_16 text-uppercase"}> <a href={"/services/details"} aria-label={"Learn more about Commercial Plan service"}>COMMERCIAL PLAN</a> </h3> <p className={"cs_iconbox_subtitle cs_mb_30"}>It shapes how people live, work, From residential homes to
-                commercial complexes and urban landmarks.</p> <a href={"/services/details"} aria-label={"Explore Commercial Plan service details and solutions"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color text-uppercase"}> <span>EXPLORE SOLUTIONS</span> <span><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> </div> </div> <div className={"cs_height_120 cs_height_lg_80"}></div> </section>
+    <main className="hl-page services-overview-page">
+      <EditorialPageHero
+        eyebrow="End-to-End Services"
+        title="Thoughtful interiors,"
+        accentWord="built to last."
+        subtitle="From private residences to flagship retail and corporate offices, we handle concept design, factory joinery, and turnkey handover."
+        image={heroSlide3}
+        imageAlt="Bespoke modular kitchen and architectural island by Mitjen Interiors"
+        ctaLabel="Book Free Consultation"
+        secondaryLabel="View Projects"
+        secondaryTo="/projects"
+      />
 
-{/* Disciplines of Form & Space — Typologies Showcase */}
-<DisciplinesOfSpace />
+      <section className="hl-inner-section services-pathways-section">
+        <div className="hl-container">
+          <div className="hl-section-head">
+            <h2 className="hl-section-title">Our Core Specialisations</h2>
+            <p className="hl-section-sub">
+              Explore dedicated design and execution services tailored to your space.
+            </p>
+          </div>
 
-<section className={"cs_horizontal_slider cs_type_6 cs_primary_bg cs_bg_filed position-relative"} data-src={"/assets/img/project-bg1.webp"}> <div className={"cs_slider_inner"}> <div className={"cs_sliding_content"} role={"region"}> <div className={"cs_card_style_10"} role={"group"}> <div className={"cs_card_content"}> <h2 className={"cs_card_title cs_fs_24 cs_bold cs_white_color cs_mb_16"}> <a href={"/projects/details"} aria-label={"Renovation and remodeling project details"}>RENOVATION AND
-                  <br /> REMADELING</a> </h2> <div className={"cs_card_desc"}> <p className={"cs_card_subtitle cs_white_color cs_mb_30"}>Architecture is the art and science of designing
-                  buildings and spaces that Is The expertise. From residential homes to commercial complexes and urban
-                  landmarks, architecture focuses on structural integrity.</p> <a href={"/projects/details"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color"} aria-label={"Read more about renovation and remodeling"}> <span aria-hidden={"true"}>READ MORE</span> <span aria-hidden={"true"}><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> </div> <div className={"cs_card_style_10"} role={"group"}> <div className={"cs_card_content"}> <h2 className={"cs_card_title cs_fs_24 cs_bold cs_white_color cs_mb_16"}> <a href={"/projects/details"} aria-label={"Custom design construction project details"}>CUSTOM DESIGN
-                  <br /> CONSTRUCTION</a> </h2> <div className={"cs_card_desc"}> <p className={"cs_card_subtitle cs_white_color cs_mb_30"}>Architecture is the art and science of designing
-                  buildings and spaces that Is The expertise. From residential homes to commercial complexes and urban
-                  landmarks, architecture focuses on structural integrity.</p> <a href={"/projects/details"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color"} aria-label={"Read more about custom design construction"}> <span aria-hidden={"true"}>READ MORE</span> <span aria-hidden={"true"}><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> </div> <div className={"cs_card_style_10"} role={"group"}> <div className={"cs_card_content"}> <h2 className={"cs_card_title cs_fs_24 cs_bold cs_white_color cs_mb_16"}> <a href={"/projects/details"} aria-label={"Space planning and layout project details"}>SPACE PLANNING
-                  <br /> AND LAYOUT</a> </h2> <div className={"cs_card_desc"}> <p className={"cs_card_subtitle cs_white_color cs_mb_30"}>Architecture is the art and science of designing
-                  buildings and spaces that Is The expertise. From residential homes to commercial complexes and urban
-                  landmarks, architecture focuses on structural integrity.</p> <a href={"/projects/details"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color"} aria-label={"Read more about space planning and layout"}> <span aria-hidden={"true"}>READ MORE</span> <span aria-hidden={"true"}><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> </div> <div className={"cs_card_style_10"} role={"group"}> <div className={"cs_card_content"}> <h2 className={"cs_card_title cs_fs_24 cs_bold cs_white_color cs_mb_16"}> <a href={"/projects/details"} aria-label={"3D design visualization project details"}>3D DESIGN <br />
-                  VISUALIZATION</a> </h2> <div className={"cs_card_desc"}> <p className={"cs_card_subtitle cs_white_color cs_mb_30"}>Architecture is the art and science of designing
-                  buildings and spaces that Is The expertise. From residential homes to commercial complexes and urban
-                  landmarks, architecture focuses on structural integrity.</p> <a href={"/projects/details"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color"} aria-label={"Read more about 3D design visualization"}> <span aria-hidden={"true"}>READ MORE</span> <span aria-hidden={"true"}><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> </div> </div> <div className={"cs_sliding_content"} role={"region"}> <div className={"cs_card_style_10"} role={"group"}> <div className={"cs_card_content"}> <h2 className={"cs_card_title cs_fs_24 cs_bold cs_white_color cs_mb_16"}> <a href={"/projects/details"} aria-label={"Renovation and remodeling project details"}>RENOVATION AND
-                  <br /> REMADELING</a> </h2> <div className={"cs_card_desc"}> <p className={"cs_card_subtitle cs_white_color cs_mb_30"}>Architecture is the art and science of designing
-                  buildings and spaces that Is The expertise. From residential homes to commercial complexes and urban
-                  landmarks, architecture focuses on structural integrity.</p> <a href={"/projects/details"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color"} aria-label={"Read more about renovation and remodeling"}> <span aria-hidden={"true"}>READ MORE</span> <span aria-hidden={"true"}><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> </div> <div className={"cs_card_style_10"} role={"group"}> <div className={"cs_card_content"}> <h2 className={"cs_card_title cs_fs_24 cs_bold cs_white_color cs_mb_16"}> <a href={"/projects/details"} aria-label={"Custom design construction project details"}>CUSTOM DESIGN
-                  <br /> CONSTRUCTION</a> </h2> <div className={"cs_card_desc"}> <p className={"cs_card_subtitle cs_white_color cs_mb_30"}>Architecture is the art and science of designing
-                  buildings and spaces that Is The expertise. From residential homes to commercial complexes and urban
-                  landmarks, architecture focuses on structural integrity.</p> <a href={"/projects/details"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color"} aria-label={"Read more about custom design construction"}> <span aria-hidden={"true"}>READ MORE</span> <span aria-hidden={"true"}><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> </div> <div className={"cs_card_style_10"} role={"group"}> <div className={"cs_card_content"}> <h2 className={"cs_card_title cs_fs_24 cs_bold cs_white_color cs_mb_16"}> <a href={"/projects/details"} aria-label={"Space planning and layout project details"}>SPACE PLANNING
-                  <br /> AND LAYOUT</a> </h2> <div className={"cs_card_desc"}> <p className={"cs_card_subtitle cs_white_color cs_mb_30"}>Architecture is the art and science of designing
-                  buildings and spaces that Is The expertise. From residential homes to commercial complexes and urban
-                  landmarks, architecture focuses on structural integrity.</p> <a href={"/projects/details"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color"} aria-label={"Read more about space planning and layout"}> <span aria-hidden={"true"}>READ MORE</span> <span aria-hidden={"true"}><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> </div> <div className={"cs_card_style_10"} role={"group"}> <div className={"cs_card_content"}> <h2 className={"cs_card_title cs_fs_24 cs_bold cs_white_color cs_mb_16"}> <a href={"/projects/details"} aria-label={"3D design visualization project details"}>3D DESIGN <br />
-                  VISUALIZATION</a> </h2> <div className={"cs_card_desc"}> <p className={"cs_card_subtitle cs_white_color cs_mb_30"}>Architecture is the art and science of designing
-                  buildings and spaces that Is The expertise. From residential homes to commercial complexes and urban
-                  landmarks, architecture focuses on structural integrity.</p> <a href={"/projects/details"} className={"cs_text_btn_style_1 cs_fs_14 cs_bold cs_accent_color"} aria-label={"Read more about 3D design visualization"}> <span aria-hidden={"true"}>READ MORE</span> <span aria-hidden={"true"}><i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i></span> </a> </div> </div> </div> </div> </div> </section>   <section className={"cs_tabs"}> <div className={"cs_height_120 cs_height_lg_80"}></div> <div className={"container"}> <div className={"cs_section_heading_style_1 cs_center_column text-center"}> <p className={"cs_section_subtitle cs_bold cs_accent_color cs_mb_20 text-uppercase"}>OUR PORTFOLIO</p> <h2 className={"cs_section_title cs_fs_60 cs_bold mb-0"}>INTRODUCE OUR PROJECT</h2> </div> <div className={"cs_height_40 cs_height_lg_40"}></div> <ul className={"cs_tab_links cs_style_1 cs_fs_18 cs_mp_0"}> <li className={"active"}><a href={"#all"}>ALL</a></li> <li><a href={"#architechture"}>ARCHITECTURE</a></li> <li><a href={"#decor"}>DECOR</a></li> <li><a href={"#furniture"}>FURNITURE</a></li> <li><a href={"#interior"}>INTERIOR</a></li> </ul> <div className={"cs_height_60 cs_height_lg_50"}></div> <div className={"cs_tab_body position-relative"}> <div className={"cs_tab active"} id={"all"}> <div className={"cs_grid_style_2"}> <div className={"cs_card_style_1 cs_radius_10 position-relative"}> <a href={"/projects/details"} className={"cs_card_thumbnail cs_custom_pointer_wrap position-relative"}> <span className={"cs_mouse_point cs_center cs_white_bg cs_radius_100 cs_fs_18 cs_bold cs_primary_color cs_primary_font text-center"}>GET
-                    START PROJECT</span> <img src={"/assets/img/portfolio-img-1.webp"} alt={"Minimal Guests House interior design project"} /> </a> <div className={"cs_card_info cs_gray_bg"}> <h3 className={"cs_card_title cs_fs_18 cs_bold mb-0"}> <a href={"/projects/details"} aria-label={"Minimal Guests House project details"}>Minimal Guests
-                      House</a> </h3> <p className={"mb-0"}>Décor Interior</p> <a href={"/projects/details"} className={"cs_arrow_btn cs_center cs_radius_100 position-absolute"} aria-label={"View project details"}><i className={"fa-solid fa-arrow-right-long"}></i> </a> </div> </div> <div className={"cs_card_style_1 cs_radius_10 position-relative"}> <a href={"/projects/details"} className={"cs_card_thumbnail cs_custom_pointer_wrap position-relative"}> <span className={"cs_mouse_point cs_center cs_white_bg cs_radius_100 cs_fs_18 cs_bold cs_primary_color cs_primary_font text-center"}>GET
-                    START PROJECT</span> <img src={"/assets/img/portfolio-img-2.webp"} alt={"Armada center interior design project"} /> </a> <div className={"cs_card_info cs_gray_bg"}> <h3 className={"cs_card_title cs_fs_18 cs_bold mb-0"}> <a href={"/projects/details"} aria-label={"Armada center project details"}>ARMADA CENTER</a> </h3> <p className={"mb-0"}>Décor Interior</p> <a href={"/projects/details"} className={"cs_arrow_btn cs_center cs_radius_100 position-absolute"} aria-label={"View project details"}><i className={"fa-solid fa-arrow-right-long"}></i> </a> </div> </div> <div className={"cs_card_style_1 cs_radius_10 position-relative"}> <a href={"/projects/details"} className={"cs_card_thumbnail cs_custom_pointer_wrap position-relative"}> <span className={"cs_mouse_point cs_center cs_white_bg cs_radius_100 cs_fs_18 cs_bold cs_primary_color cs_primary_font text-center"}>GET
-                    START PROJECT</span> <img src={"/assets/img/portfolio-img-3.webp"} alt={"Stonya villa interior design project"} /> </a> <div className={"cs_card_info cs_gray_bg"}> <h3 className={"cs_card_title cs_fs_18 cs_bold mb-0"}> <a href={"/projects/details"} aria-label={"Stonya villa project details"}>STONYA VILLA</a> </h3> <p className={"mb-0"}>Décor Interior</p> <a href={"/projects/details"} className={"cs_arrow_btn cs_center cs_radius_100 position-absolute"} aria-label={"View project details"}><i className={"fa-solid fa-arrow-right-long"}></i> </a> </div> </div> <div className={"cs_card_style_1 cs_radius_10 position-relative"}> <a href={"/projects/details"} className={"cs_card_thumbnail cs_custom_pointer_wrap position-relative"}> <span className={"cs_mouse_point cs_center cs_white_bg cs_radius_100 cs_fs_18 cs_bold cs_primary_color cs_primary_font text-center"}>GET
-                    START PROJECT</span> <img src={"/assets/img/portfolio-img-4.webp"} alt={"Minimal Guests House interior design project"} /> </a> <div className={"cs_card_info cs_gray_bg"}> <h3 className={"cs_card_title cs_fs_18 cs_bold mb-0"}> <a href={"/projects/details"} aria-label={"Minimal Guests House project details"}>Minimal Guests
-                      House</a> </h3> <p className={"mb-0"}>Décor Interior</p> <a href={"/projects/details"} className={"cs_arrow_btn cs_center cs_radius_100 position-absolute"} aria-label={"View project details"}><i className={"fa-solid fa-arrow-right-long"}></i> </a> </div> </div> </div> </div> <div className={"cs_tab"} id={"architechture"}> <div className={"cs_grid_style_2"}> <div className={"cs_card_style_1 cs_radius_10 position-relative"}> <a href={"/projects/details"} className={"cs_card_thumbnail cs_custom_pointer_wrap position-relative"}> <span className={"cs_mouse_point cs_center cs_white_bg cs_radius_100 cs_fs_18 cs_bold cs_primary_color cs_primary_font text-center"}>GET
-                    START PROJECT</span> <img src={"/assets/img/portfolio-img-3.webp"} alt={"Armada center interior design project"} /> </a> <div className={"cs_card_info cs_gray_bg"}> <h3 className={"cs_card_title cs_fs_18 cs_bold mb-0"}> <a href={"/projects/details"} aria-label={"Armada center project details"}>ARMADA CENTER</a> </h3> <p className={"mb-0"}>Décor Interior</p> <a href={"/projects/details"} className={"cs_arrow_btn cs_center cs_radius_100 position-absolute"} aria-label={"View project details"}><i className={"fa-solid fa-arrow-right-long"}></i> </a> </div> </div> <div className={"cs_card_style_1 cs_radius_10 position-relative"}> <a href={"/projects/details"} className={"cs_card_thumbnail cs_custom_pointer_wrap position-relative"}> <span className={"cs_mouse_point cs_center cs_white_bg cs_radius_100 cs_fs_18 cs_bold cs_primary_color cs_primary_font text-center"}>GET
-                    START PROJECT</span> <img src={"/assets/img/portfolio-img-1.webp"} alt={"Minimal Guests House interior design project"} /> </a> <div className={"cs_card_info cs_gray_bg"}> <h3 className={"cs_card_title cs_fs_18 cs_bold mb-0"}> <a href={"/projects/details"} aria-label={"Minimal Guests House project details"}>Minimal Guests
-                      House</a> </h3> <p className={"mb-0"}>Décor Interior</p> <a href={"/projects/details"} className={"cs_arrow_btn cs_center cs_radius_100 position-absolute"} aria-label={"View project details"}><i className={"fa-solid fa-arrow-right-long"}></i> </a> </div> </div> </div> </div> <div className={"cs_tab"} id={"decor"}> <div className={"cs_grid_style_2"}> <div className={"cs_card_style_1 cs_radius_10 position-relative"}> <a href={"/projects/details"} className={"cs_card_thumbnail cs_custom_pointer_wrap position-relative"}> <span className={"cs_mouse_point cs_center cs_white_bg cs_radius_100 cs_fs_18 cs_bold cs_primary_color cs_primary_font text-center"}>GET
-                    START PROJECT</span> <img src={"/assets/img/portfolio-img-1.webp"} alt={"Minimal Guests House interior design project"} /> </a> <div className={"cs_card_info cs_gray_bg"}> <h3 className={"cs_card_title cs_fs_18 cs_bold mb-0"}> <a href={"/projects/details"} aria-label={"Minimal Guests House project details"}>Minimal Guests
-                      House</a> </h3> <p className={"mb-0"}>Décor Interior</p> <a href={"/projects/details"} className={"cs_arrow_btn cs_center cs_radius_100 position-absolute"} aria-label={"View project details"}><i className={"fa-solid fa-arrow-right-long"}></i> </a> </div> </div> <div className={"cs_card_style_1 cs_radius_10 position-relative"}> <a href={"/projects/details"} className={"cs_card_thumbnail cs_custom_pointer_wrap position-relative"}> <span className={"cs_mouse_point cs_center cs_white_bg cs_radius_100 cs_fs_18 cs_bold cs_primary_color cs_primary_font text-center"}>GET
-                    START PROJECT</span> <img src={"/assets/img/portfolio-img-2.webp"} alt={"Armada center interior design project"} /> </a> <div className={"cs_card_info cs_gray_bg"}> <h3 className={"cs_card_title cs_fs_18 cs_bold mb-0"}> <a href={"/projects/details"} aria-label={"Armada center project details"}>ARMADA CENTER</a> </h3> <p className={"mb-0"}>Décor Interior</p> <a href={"/projects/details"} className={"cs_arrow_btn cs_center cs_radius_100 position-absolute"} aria-label={"View project details"}><i className={"fa-solid fa-arrow-right-long"}></i> </a> </div> </div> </div> </div> <div className={"cs_tab"} id={"furniture"}> <div className={"cs_grid_style_2"}> <div className={"cs_card_style_1 cs_radius_10 position-relative"}> <a href={"/projects/details"} className={"cs_card_thumbnail cs_custom_pointer_wrap position-relative"}> <span className={"cs_mouse_point cs_center cs_white_bg cs_radius_100 cs_fs_18 cs_bold cs_primary_color cs_primary_font text-center"}>GET
-                    START PROJECT</span> <img src={"/assets/img/portfolio-img-4.webp"} alt={"Minimal Guests House interior design project"} /> </a> <div className={"cs_card_info cs_gray_bg"}> <h3 className={"cs_card_title cs_fs_18 cs_bold mb-0"}> <a href={"/projects/details"} aria-label={"Minimal Guests House project details"}>Minimal Guests
-                      House</a> </h3> <p className={"mb-0"}>Décor Interior</p> <a href={"/projects/details"} className={"cs_arrow_btn cs_center cs_radius_100 position-absolute"} aria-label={"View project details"}><i className={"fa-solid fa-arrow-right-long"}></i> </a> </div> </div> <div className={"cs_card_style_1 cs_radius_10 position-relative"}> <a href={"/projects/details"} className={"cs_card_thumbnail cs_custom_pointer_wrap position-relative"}> <span className={"cs_mouse_point cs_center cs_white_bg cs_radius_100 cs_fs_18 cs_bold cs_primary_color cs_primary_font text-center"}>GET
-                    START PROJECT</span> <img src={"/assets/img/portfolio-img-1.webp"} alt={"Minimal Guests House interior design project"} /> </a> <div className={"cs_card_info cs_gray_bg"}> <h3 className={"cs_card_title cs_fs_18 cs_bold mb-0"}> <a href={"/projects/details"} aria-label={"Minimal Guests House project details"}>Minimal Guests
-                      House</a> </h3> <p className={"mb-0"}>Décor Interior</p> <a href={"/projects/details"} className={"cs_arrow_btn cs_center cs_radius_100 position-absolute"} aria-label={"View project details"}><i className={"fa-solid fa-arrow-right-long"}></i> </a> </div> </div> </div> </div> <div className={"cs_tab"} id={"interior"}> <div className={"cs_grid_style_2"}> <div className={"cs_card_style_1 cs_radius_10 position-relative"}> <a href={"/projects/details"} className={"cs_card_thumbnail cs_custom_pointer_wrap position-relative"}> <span className={"cs_mouse_point cs_center cs_white_bg cs_radius_100 cs_fs_18 cs_bold cs_primary_color cs_primary_font text-center"}>GET
-                    START PROJECT</span> <img src={"/assets/img/portfolio-img-1.webp"} alt={"Minimal Guests House interior design project"} /> </a> <div className={"cs_card_info cs_gray_bg"}> <h3 className={"cs_card_title cs_fs_18 cs_bold mb-0"}> <a href={"/projects/details"} aria-label={"Minimal Guests House project details"}>Minimal Guests
-                      House</a> </h3> <p className={"mb-0"}>Décor Interior</p> <a href={"/projects/details"} className={"cs_arrow_btn cs_center cs_radius_100 position-absolute"} aria-label={"View project details"}><i className={"fa-solid fa-arrow-right-long"}></i> </a> </div> </div> <div className={"cs_card_style_1 cs_radius_10 position-relative"}> <a href={"/projects/details"} className={"cs_card_thumbnail cs_custom_pointer_wrap position-relative"}> <span className={"cs_mouse_point cs_center cs_white_bg cs_radius_100 cs_fs_18 cs_bold cs_primary_color cs_primary_font text-center"}>GET
-                    START PROJECT</span> <img src={"/assets/img/portfolio-img-4.webp"} alt={"Minimal Guests House interior design project"} /> </a> <div className={"cs_card_info cs_gray_bg"}> <h3 className={"cs_card_title cs_fs_18 cs_bold mb-0"}> <a href={"/projects/details"} aria-label={"Minimal Guests House project details"}>Minimal Guests
-                      House</a> </h3> <p className={"mb-0"}>Décor Interior</p> <a href={"/projects/details"} className={"cs_arrow_btn cs_center cs_radius_100 position-absolute"} aria-label={"View project details"}><i className={"fa-solid fa-arrow-right-long"}></i> </a> </div> </div> </div> </div> </div> </div> </section>   <section> <div className={"cs_height_120 cs_height_lg_80"}></div> <div className={"container"}> <div className={"row cs_gap_y_40"}> <div className={"col-lg-5"}> <div className={"cs_contact_info_wrapper"}> <div className={"cs_section_heading_style_1 cs_mb_40"}> <p className={"cs_section_subtitle cs_bold cs_accent_color cs_mb_20 text-uppercase"}>GET IN TOUCH</p> <h2 className={"cs_section_title cs_fs_53 cs_semibold mb-0"}>HAVE A PROJECT IN MIND? LET’S MAKE IT HAPPEN.
-                </h2> </div> <ul className={"cs_contact_info_list cs_mp_0"}> <li> <h3 className={"cs_contact_title cs_fs_18 cs_bold cs_mb_10"}>ADDRESS</h3> <p className={"mb-0"}>5609 E SPRAGUE AVE SPOKANE VALLEY WA 99212, USA</p> </li> <li> <h3 className={"cs_contact_title cs_fs_18 cs_bold cs_mb_10"}>SUPPORT</h3> <p className={"mb-0"}><a href={"tel:+0844560789"}>+(084) 456-0789</a></p> <p className={"mb-0"}><a href={"/"}><span className={"__cf_email__"} data-cfemail={"44171114140b161004011c05091408016a070b09"}>[email protected]</span></a></p> </li> </ul> </div> </div> <div className={"col-lg-7"}> <form action={"#"} className={"cs_contact_form_1"}> <div className={"cs_contact_form_item"}> <label htmlFor={"name"}>FULL NAME</label> <input type={"text"} name={"name"} id={"name"} placeholder={"your name"} className={"cs_form_field cs_radius_5"} /> </div> <div className={"cs_contact_form_item"}> <label htmlFor={"phone"}>PHONE</label> <input type={"text"} name={"phone"} id={"phone"} placeholder={"your phone"} className={"cs_form_field cs_radius_5"} /> </div> <div className={"cs_contact_form_item"}> <label htmlFor={"email"}>EMAIL address</label> <input type={"email"} name={"email"} id={"email"} placeholder={"email address"} autoComplete={"off"} className={"cs_form_field cs_radius_5"} /> </div> <div className={"cs_contact_form_item"}> <label htmlFor={"service"}>SERVICES</label> <input type={"text"} name={"service"} id={"service"} placeholder={"i want to"} className={"cs_form_field cs_radius_5"} /> </div> <div className={"cs_contact_form_item"}> <label htmlFor={"message"}>WRITE MESSAGE</label> <textarea name={"message"} id={"message"} placeholder={"your message"} rows={5} className={"cs_form_field cs_radius_5"}></textarea> </div> <div className={"cs_contact_form_item"}> <button type={"submit"} aria-label={"Get in touch"} className={"cs_btn_style_1 cs_fs_14 cs_bold cs_primary_font cs_radius_50"}> <span>SEND MESSAGE</span> <span className={"cs_btn_icon cs_radius_100 cs_center"} aria-hidden={"true"}><i className={"fa-solid fa-arrow-right"}></i></span> </button> </div> </form> </div> </div> </div> <div className={"cs_height_120 cs_height_lg_80"}></div> </section>  </main>
+          <div className="hl-service-cards-grid services-pathways-grid">
+            {CORE_SERVICES.map((service, index) => (
+              <Link key={service.to} to={service.to} className="hl-service-card services-pathway-card">
+                <div className="hl-service-card-media services-pathway-media">
+                  <img src={service.image} alt={service.title} loading="lazy" />
+                  <span className="services-pathway-tag">{service.tag}</span>
+                  <span className="services-pathway-index" aria-hidden="true">0{index + 1}</span>
+                </div>
+                <div className="hl-service-card-body">
+                  <h3 className="hl-service-card-title">{service.title}</h3>
+                  <p className="hl-service-card-desc">{service.desc}</p>
+                  <span className="hl-service-card-link">
+                    <span>Explore Service</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="hl-inner-section is-tinted services-delivery-section">
+        <div className="hl-container">
+          <div className="hl-section-head">
+            <h2 className="hl-section-title">What Every Project Includes</h2>
+            <p className="hl-section-sub">
+              Clear deliverables, transparent pricing, and a 45-day move-in guarantee.
+            </p>
+          </div>
+
+          <div className="hl-pillar-grid">
+            {DELIVERY_PILLARS.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <article key={item.title} className="hl-pillar-card">
+                  <span className="services-pillar-index" aria-hidden="true">
+                    0{index + 1}
+                  </span>
+                  <span className="hl-pillar-icon" aria-hidden="true">
+                    <Icon size={24} strokeWidth={1.6} />
+                  </span>
+                  <h3 className="hl-pillar-title">{item.title}</h3>
+                  <p className="hl-pillar-text">{item.text}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <DisciplinesOfSpace className="services-overview-disciplines" />
+
+      <section className="hl-inner-section services-assurance-section">
+        <div className="hl-container">
+          <div className="hl-section-head">
+            <h2 className="hl-section-title">Confidence at every stage</h2>
+            <p className="hl-section-sub">
+              Clear commitments, careful cost planning, and workmanship backed for the long term.
+            </p>
+          </div>
+
+          <div className="hl-metrics-strip services-proof-grid">
+            <article className="hl-metric-card services-proof-card">
+              <span className="services-proof-kicker">Transparent costing</span>
+              <span className="hl-metric-value">
+                <CheckCircle2 size={22} style={{ verticalAlign: "middle", marginRight: 6 }} />
+                Itemised BOQ
+              </span>
+              <span className="hl-metric-label">No hidden costs or mid-project surprises</span>
+            </article>
+            <article className="hl-metric-card services-proof-card">
+              <span className="services-proof-kicker">Built for durability</span>
+              <span className="hl-metric-value">10 Years</span>
+              <span className="hl-metric-label">Flat warranty on modular woodwork</span>
+            </article>
+            <article className="hl-metric-card services-proof-card">
+              <span className="services-proof-kicker">Planned handover</span>
+              <span className="hl-metric-value">45 Days</span>
+              <span className="hl-metric-label">Committed installation &amp; handover</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <ArchitecturalCtaBanner />
+    </main>
   );
 }
