@@ -1631,7 +1631,7 @@
   align-items: center;
   justify-content: center;
   padding: 11px 26px;
-  background: #92754e;
+  background: #B59833;
   color: #ffffff;
   border: 1px solid #92754e;
   border-radius: 9999px;
@@ -1644,8 +1644,8 @@
 }
 
 .clinic-btn-primary:hover {
-  background: #7a5e38;
-  border-color: #7a5e38;
+  background: #8A7222;
+  border-color: #8A7222;
   transform: translateY(-2px);
 }
 
@@ -1933,3 +1933,1304 @@
   margin: 0 0 10px 0;
 }
 
+
+/* Custom Spaces Section Cards */
+.clinic-spaces-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.clinic-space-card {
+  background: #FAF6EA;
+  border: 1px solid #DCD0A6;
+  border-top: 2px solid #B59833;
+  padding: 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.clinic-space-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(20, 20, 20, 0.06);
+  border-color: #B59833;
+}
+
+.clinic-space-card-title {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #141414;
+}
+
+.clinic-space-card p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4A463E;
+}
+
+.clinic-space-card p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .clinic-spaces-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Custom Properties Grid & Note */
+.clinic-properties-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.clinic-note-box {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: #FAF6EA;
+  border-left: 3px solid #B59833;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #3E3B34;
+}
+
+@media (max-width: 900px) {
+  .clinic-properties-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Custom Comparison Table */
+.clinic-table-wrap {
+  width: 90%;
+  overflow-x: auto;
+  margin-top: 22px;
+  border: 1px solid #DCD0A6;
+  background: #ffffff;
+}
+
+.clinic-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 15px;
+}
+
+.clinic-table th,
+.clinic-table td {
+  padding: 15px 18px;
+  border-bottom: 1px solid #DCD0A6;
+  vertical-align: top;
+}
+
+.clinic-table th {
+  background: #FAF6EA;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #141414;
+}
+
+.clinic-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.clinic-table tbody tr:hover {
+  background: #FAF6EA;
+}
+
+.clinic-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Swippable Horizontal Cards */
+.clinic-swipe-wrap {
+  position: relative;
+  margin-top: 24px;
+}
+
+.clinic-swipe-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 12px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #B59833 #FAF6EA;
+}
+
+.clinic-swipe-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.clinic-swipe-track::-webkit-scrollbar-track {
+  background: #FAF6EA;
+}
+
+.clinic-swipe-track::-webkit-scrollbar-thumb {
+  background: #B59833;
+}
+
+.clinic-swipe-track .clinic-space-card {
+  flex: 0 0 min(320px, 82%);
+  scroll-snap-align: start;
+}
+
+/* Featured Completed Project Card */
+.clinic-project-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 24px;
+  margin-top: 22px;
+  background: #FAF6EA;
+  border: 1px solid #DCD0A6;
+  overflow: hidden;
+  align-items: center;
+}
+
+.clinic-project-feature-img {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.clinic-project-feature-body {
+  padding: 24px 24px 24px 4px;
+}
+
+.clinic-project-feature-meta {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8A7222;
+  margin-bottom: 8px;
+}
+
+.clinic-project-feature-rooms {
+  font-size: 14px;
+  font-weight: 600;
+  color: #141414;
+  margin: 8px 0 10px;
+}
+
+@media (max-width: 760px) {
+  .clinic-project-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .clinic-project-feature-body {
+    padding: 0 20px 20px;
+  }
+}
+
+/* Justify body paragraphs inside service main content */
+.clinic-main-content .clinic-lead-text,
+.clinic-main-content .clinic-body-text p,
+.clinic-main-content .clinic-body-intro,
+.clinic-main-content .clinic-space-card p,
+.clinic-main-content .clinic-note-box,
+.clinic-main-content .clinic-faq-answer p,
+.clinic-main-content .clinic-process-desc,
+.clinic-main-content .clinic-project-feature-body p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Upgraded Editorial Card, Table & Hover Polish */
+.clinic-main-content .clinic-space-card {
+  background: linear-gradient(180deg, #FDFBF5 0%, #FAF6EA 100%);
+  border: 1px solid #E3D9BE;
+  border-top: 3px solid #B59833;
+  border-radius: 10px;
+  padding: 26px 24px;
+  box-shadow: 0 4px 14px rgba(20, 20, 20, 0.035);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.clinic-main-content .clinic-space-card:hover {
+  transform: translateY(-5px);
+  background: #ffffff;
+  border-color: #B59833;
+  box-shadow: 0 16px 36px rgba(138, 114, 34, 0.12);
+}
+
+.clinic-main-content .clinic-space-card-title {
+  transition: color 0.25s ease;
+}
+
+.clinic-main-content .clinic-space-card:hover .clinic-space-card-title {
+  color: #8A7222;
+}
+
+.clinic-main-content .clinic-table-wrap {
+  border-radius: 10px;
+  border: 1px solid #E3D9BE;
+  box-shadow: 0 4px 16px rgba(20, 20, 20, 0.035);
+  overflow: hidden;
+}
+
+.clinic-main-content .clinic-note-box {
+  border-radius: 0 10px 10px 0;
+  border-left: 4px solid #B59833;
+  background: linear-gradient(90deg, #FAF6EA 0%, #FDFBF5 100%);
+  box-shadow: 0 4px 14px rgba(20, 20, 20, 0.03);
+}
+
+.clinic-main-content .clinic-project-feature {
+  border-radius: 12px;
+  border: 1px solid #E3D9BE;
+  background: linear-gradient(180deg, #FDFBF5 0%, #FAF6EA 100%);
+  box-shadow: 0 6px 20px rgba(20, 20, 20, 0.045);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.25s ease;
+}
+
+.clinic-main-content .clinic-project-feature:hover {
+  transform: translateY(-4px);
+  border-color: #B59833;
+  box-shadow: 0 18px 38px rgba(138, 114, 34, 0.12);
+}
+
+.clinic-main-content .clinic-project-feature-img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clinic-main-content .clinic-project-feature:hover .clinic-project-feature-img {
+  transform: scale(1.03);
+}
+
+/* Compact Spacing Overrides */
+.clinic-main-content {
+  gap: 28px;
+}
+
+.clinic-main-content .clinic-content-section {
+  margin-bottom: 0;
+}
+
+.clinic-main-content .clinic-spaces-grid,
+.clinic-main-content .clinic-properties-grid {
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.clinic-main-content .clinic-space-card {
+  padding: 18px 18px;
+}
+
+.clinic-main-content .clinic-space-card-title {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.clinic-main-content .clinic-space-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+
+.clinic-main-content .clinic-table th,
+.clinic-main-content .clinic-table td {
+  padding: 11px 14px;
+  font-size: 14px;
+}
+
+.clinic-main-content .clinic-note-box {
+  margin-top: 14px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.clinic-main-content .clinic-swipe-wrap {
+  margin-top: 16px;
+}
+
+.clinic-main-content .clinic-swipe-track {
+  gap: 14px;
+}
+
+.clinic-main-content .clinic-swipe-track .clinic-space-card {
+  flex: 0 0 min(280px, 78%);
+}
+
+/* Rich Warm Ivory-Bronze Gradient on Boxes */
+.clinic-main-content .clinic-space-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAF3E0 55%, #F2E6C9 100%);
+}
+
+.clinic-main-content .clinic-space-card:hover {
+  background: linear-gradient(135deg, #FFFDF8 0%, #F7ECD2 100%);
+}
+
+.clinic-main-content .clinic-note-box {
+  background: linear-gradient(135deg, #FAF3E0 0%, #F2E6C9 100%);
+}
+
+.clinic-main-content .clinic-project-feature {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAF3E0 58%, #F2E6C9 100%);
+}
+
+/* Compact 3-Column Property Boxes */
+.clinic-main-content .clinic-properties-grid {
+  gap: 12px;
+}
+
+.clinic-main-content .clinic-properties-grid .clinic-space-card {
+  padding: 14px 16px;
+}
+
+.clinic-main-content .clinic-properties-grid .clinic-space-card-title {
+  font-size: 16px;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.clinic-main-content .clinic-properties-grid .clinic-space-card p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: left;
+  margin-bottom: 0;
+}
+
+/* Desktop Sticky Left Sidebar & Left-Aligned Container */
+@media (min-width: 1025px) {
+
+  .clinic-page-shell,
+  .clinic-service-page,
+  .clinic-body-section,
+  .arch-page-container,
+  .clinic-layout-container,
+  .clinic-layout-grid {
+    overflow: visible !important;
+    overflow-x: clip !important;
+  }
+
+  .clinic-body-section>.clinic-container,
+  .arch-page-container.clinic-layout-container {
+    width: 90%;
+    max-width: 90%;
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .clinic-sidebar {
+    align-self: stretch;
+  }
+
+  .clinic-sticky-sidebar {
+    position: sticky;
+    top: 84px;
+    gap: 16px;
+  }
+
+  .clinic-inquiry-box {
+    padding: 20px;
+  }
+
+  .clinic-inquiry-title {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .clinic-inquiry-text {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+}
+
+/* Compact Callout, Guidance, Process, FAQ & Bottom CTA */
+.clinic-main-content .clinic-section-title {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 10px;
+}
+
+.clinic-main-content h1.clinic-section-title {
+  display: block;
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+  line-height: 1.24;
+}
+
+.clinic-main-content .clinic-lead-text {
+  font-size: 16.5px;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+.clinic-main-content .clinic-body-text p,
+.clinic-main-content .clinic-body-intro {
+  font-size: 15px;
+  line-height: 1.58;
+  margin-bottom: 10px;
+}
+
+.clinic-main-content .clinic-callout-box {
+  padding: 20px 24px;
+  margin-top: 16px;
+}
+
+.clinic-main-content .clinic-callout-title {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.clinic-main-content .clinic-callout-desc {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.clinic-main-content .clinic-guidance-box {
+  padding: 18px 20px;
+  margin-top: 16px;
+}
+
+.clinic-main-content .clinic-guidance-heading {
+  margin-bottom: 10px;
+}
+
+.clinic-main-content .clinic-feature-bullets {
+  gap: 8px;
+}
+
+.clinic-main-content .clinic-process-grid {
+  gap: 14px;
+}
+
+.clinic-main-content .clinic-process-card {
+  padding: 18px;
+}
+
+.clinic-main-content .clinic-faq-btn {
+  padding: 14px 0;
+}
+
+.clinic-main-content .clinic-bottom-cta {
+  padding: 28px 26px;
+}
+
+/* Living Animated 45deg Wave Gradient (Darker <-> Lighter Color Morph + Diagonal Flow) */
+@property --clinic-shell-a {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #F4ECD4;
+}
+
+@property --clinic-shell-b {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #FAF7EC;
+}
+
+@property --clinic-shell-c {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #FFFFFF;
+}
+
+@property --clinic-cream-a {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #E2CE92;
+}
+
+@property --clinic-cream-b {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #F5EBD0;
+}
+
+@property --clinic-cream-c {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #FCFBF7;
+}
+
+@property --clinic-gold-a {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #6E5918;
+}
+
+@property --clinic-gold-b {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #B59833;
+}
+
+@property --clinic-gold-c {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #EAD792;
+}
+
+@keyframes clinic-gradient-shift {
+  0% {
+    background-position: 0% 100%;
+    --clinic-shell-a: #F4ECD4;
+    --clinic-shell-b: #FAF7EC;
+    --clinic-shell-c: #FFFFFF;
+    --clinic-cream-a: #E2CE92;
+    --clinic-cream-b: #F5EBD0;
+    --clinic-cream-c: #FCFBF7;
+    --clinic-gold-a: #6E5918;
+    --clinic-gold-b: #B59833;
+    --clinic-gold-c: #EAD792;
+  }
+
+  50% {
+    background-position: 100% 0%;
+    --clinic-shell-a: #FFFFFF;
+    --clinic-shell-b: #F6F0DC;
+    --clinic-shell-c: #F4ECD4;
+    --clinic-cream-a: #FCFBF7;
+    --clinic-cream-b: #EDE0B8;
+    --clinic-cream-c: #E2CE92;
+    --clinic-gold-a: #EAD792;
+    --clinic-gold-b: #9A7F26;
+    --clinic-gold-c: #6E5918;
+  }
+
+  100% {
+    background-position: 0% 100%;
+    --clinic-shell-a: #F4ECD4;
+    --clinic-shell-b: #FAF7EC;
+    --clinic-shell-c: #FFFFFF;
+    --clinic-cream-a: #E2CE92;
+    --clinic-cream-b: #F5EBD0;
+    --clinic-cream-c: #FCFBF7;
+    --clinic-gold-a: #6E5918;
+    --clinic-gold-b: #B59833;
+    --clinic-gold-c: #EAD792;
+  }
+}
+
+.clinic-main-content .clinic-table-wrap {
+  background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 40%, #EFE8CE 75%, #FAF8F0 100%);
+  background-size: 240% 240%;
+  animation: clinic-gradient-shift 10s ease infinite;
+  border: 1px solid rgba(181, 152, 51, 0.35);
+  border-top: 3px solid #B59833;
+  box-shadow: 0 10px 28px rgba(181, 152, 51, 0.12);
+}
+
+.clinic-main-content .clinic-table thead tr {
+  background: linear-gradient(45deg, #A3882D 0%, #B59833 45%, #C4AC5C 72%, #B59833 100%);
+  background-size: 220% 220%;
+  animation: clinic-gradient-shift 8s ease infinite;
+}
+
+.clinic-main-content .clinic-table th {
+  background: transparent;
+  color: #FFFFFF;
+  letter-spacing: 0.1em;
+}
+
+.clinic-main-content .clinic-table tbody tr:nth-child(even) {
+  background: rgba(181, 152, 51, 0.04);
+}
+
+.clinic-main-content .clinic-table tbody tr {
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.clinic-main-content .clinic-table tbody tr:hover {
+  background: rgba(181, 152, 51, 0.14);
+  box-shadow: inset 3px 0 0 #B59833;
+}
+
+.clinic-main-content .clinic-space-card {
+  background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 45%, #EFE8CE 85%, #FAF8F0 100%);
+  background-size: 240% 240%;
+  animation: clinic-gradient-shift 12s ease infinite;
+}
+
+.clinic-main-content .clinic-space-card:hover {
+  background: linear-gradient(45deg, #FAF8F0 0%, #F3ECD6 48%, #E6DCBA 100%);
+  background-size: 200% 200%;
+  animation-duration: 4.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .clinic-main-content .clinic-table-wrap,
+  .clinic-main-content .clinic-table thead tr,
+  .clinic-main-content .clinic-space-card {
+    animation: none;
+  }
+}
+
+/* Left Sidebar #B59833 Background & Guaranteed Sticky Lock */
+@media (min-width: 1025px) {
+
+  .clinic-page-shell,
+  .arch-page-container,
+  .clinic-layout-container,
+  .arch-page-grid,
+  .clinic-grid {
+    overflow: visible !important;
+  }
+
+  .clinic-sidebar {
+    position: relative;
+    align-self: stretch;
+  }
+
+  .clinic-sticky-sidebar {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+.clinic-nav-card.is-active {
+  background: linear-gradient(45deg, #A3882D 0%, #B59833 50%, #C4AC5C 100%) !important;
+  background-size: 200% 200% !important;
+  animation: clinic-gradient-shift 9s ease infinite;
+  border-color: #B59833 !important;
+  color: #ffffff !important;
+}
+
+.clinic-inquiry-box {
+  background: linear-gradient(45deg, #A3882D 0%, #B59833 48%, #C4AC5C 80%, #B59833 100%) !important;
+  background-size: 220% 220% !important;
+  animation: clinic-gradient-shift 10s ease infinite;
+  border-color: #A3882D !important;
+  color: #ffffff !important;
+}
+
+.clinic-inquiry-box .clinic-inquiry-text,
+.clinic-inquiry-box .clinic-inquiry-meta,
+.clinic-inquiry-box .clinic-inquiry-badge {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.clinic-inquiry-box .clinic-inquiry-phone-wrap {
+  background: rgba(20, 20, 20, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.clinic-inquiry-box .clinic-phone-link {
+  color: #ffffff !important;
+}
+
+/* Left Sidebar #B59833 Background & Guaranteed Sticky Lock */
+@media (min-width: 1025px) {
+
+  .clinic-page-shell,
+  .arch-page-container,
+  .clinic-layout-container,
+  .arch-page-grid,
+  .clinic-grid {
+    overflow: visible !important;
+  }
+
+  .clinic-sidebar {
+    position: relative;
+    align-self: stretch;
+  }
+
+  .clinic-sticky-sidebar {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+.clinic-nav-card.is-active {
+  background: linear-gradient(45deg, #A3882D 0%, #B59833 50%, #C4AC5C 100%) !important;
+  background-size: 200% 200% !important;
+  animation: clinic-gradient-shift 9s ease infinite;
+  border-color: #B59833 !important;
+  color: #ffffff !important;
+}
+
+.clinic-inquiry-box {
+  background: linear-gradient(45deg, #A3882D 0%, #B59833 48%, #C4AC5C 80%, #B59833 100%) !important;
+  background-size: 220% 220% !important;
+  animation: clinic-gradient-shift 10s ease infinite;
+  border-color: #A3882D !important;
+  color: #ffffff !important;
+}
+
+.clinic-inquiry-box .clinic-inquiry-text,
+.clinic-inquiry-box .clinic-inquiry-meta,
+.clinic-inquiry-box .clinic-phone-label,
+.clinic-inquiry-box .clinic-inquiry-badge {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.clinic-inquiry-box .clinic-inquiry-phone-wrap {
+  background: rgba(20, 20, 20, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.clinic-inquiry-box .clinic-phone-link {
+  color: #ffffff !important;
+}
+
+/* Interactive Numbered Selector Alternative for Mistakes */
+.clinic-mistakes-scroll-track {
+  position: relative;
+  margin-top: 20px;
+}
+
+.clinic-mistakes-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.clinic-mistakes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clinic-mistake-tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(181, 152, 51, 0.28);
+  background: #FAF8F0;
+  color: #141414;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.clinic-mistake-tab:hover {
+  border-color: #B59833;
+  transform: translateX(3px);
+}
+
+.clinic-mistake-tab.is-active {
+  background: linear-gradient(45deg, #A3882D 0%, #B59833 50%, #C4AC5C 100%);
+  border-color: #B59833;
+  color: #ffffff;
+}
+
+.clinic-mistake-num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8A7222;
+  flex-shrink: 0;
+}
+
+.clinic-mistake-tab.is-active .clinic-mistake-num {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.clinic-mistake-detail {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px;
+  border-radius: 12px;
+  border: 1px solid rgba(181, 152, 51, 0.35);
+  border-top: 3px solid #B59833;
+  background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 45%, #EFE8CE 100%);
+  box-shadow: 0 10px 26px rgba(181, 152, 51, 0.1);
+}
+
+.clinic-mistake-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8A7222;
+  margin-bottom: 10px;
+}
+
+.clinic-mistake-detail-title {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 500;
+  color: #141414;
+  line-height: 1.3;
+}
+
+.clinic-mistake-detail-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #3E3B34;
+  text-align: justify;
+}
+
+.clinic-mistake-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(181, 152, 51, 0.25);
+}
+
+.clinic-mistake-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #B59833;
+  background: transparent;
+  color: #141414;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.clinic-mistake-nav-btn:hover:not(:disabled) {
+  background: #B59833;
+  color: #ffffff;
+}
+
+.clinic-mistake-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 820px) {
+  .clinic-mistakes-scroll-track {
+    min-height: auto;
+  }
+
+  .clinic-mistakes-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Upgraded Architectural Process Timeline */
+.clinic-main-content .clinic-process-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.clinic-main-content .clinic-process-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-areas:
+    'badge title'
+    'badge desc';
+  column-gap: 18px;
+  row-gap: 4px;
+  align-items: start;
+  padding: 18px 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(181, 152, 51, 0.32);
+  border-left: 3px solid #B59833;
+  background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 45%, #EFE8CE 85%, #FAF8F0 100%);
+  background-size: 240% 240%;
+  animation: clinic-gradient-shift 12s ease infinite;
+  box-shadow: 0 4px 14px rgba(181, 152, 51, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.clinic-main-content .clinic-process-card:hover {
+  transform: translateX(4px);
+  border-color: #B59833;
+  box-shadow: 0 12px 28px rgba(181, 152, 51, 0.14);
+}
+
+.clinic-main-content .clinic-process-badge {
+  grid-area: badge;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(45deg, #A3882D 0%, #B59833 50%, #C4AC5C 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 2px 0 0;
+}
+
+.clinic-main-content .clinic-process-title {
+  grid-area: title;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #141414;
+  transition: color 0.2s ease;
+}
+
+.clinic-main-content .clinic-process-card:hover .clinic-process-title {
+  color: #8A7222;
+}
+
+.clinic-main-content .clinic-process-desc {
+  grid-area: desc;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #3E3B34;
+  text-align: left;
+}
+
+/* 3-Column Fanned Stacked Card Grid (preserving exact order, diagonal [1 0 0 / 0 1 0 / 0 0 1] darker cards) */
+.clinic-main-content .clinic-spaces-grid--stacked {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+  padding: 12px 4px 20px;
+  overflow: visible;
+}
+
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card {
+  position: relative;
+  min-height: 210px;
+  margin-left: 0;
+  border-radius: 14px;
+  padding: 20px 18px;
+  border: 1px solid rgba(181, 152, 51, 0.35);
+  border-top: 3px solid #B59833;
+  box-shadow: 0 10px 24px rgba(20, 20, 20, 0.08);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease,
+    z-index 0s;
+}
+
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(1) {
+  transform: rotate(-1.6deg);
+  z-index: 1;
+}
+
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(2) {
+  transform: rotate(1.2deg) translateY(-4px);
+  z-index: 2;
+}
+
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(3) {
+  transform: rotate(-1deg);
+  z-index: 3;
+}
+
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(4) {
+  transform: rotate(1.4deg);
+  z-index: 4;
+}
+
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(5) {
+  transform: rotate(-1.4deg) translateY(-4px);
+  z-index: 5;
+}
+
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(6) {
+  transform: rotate(1.2deg);
+  z-index: 6;
+}
+
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:hover {
+  transform: rotate(0deg) translateY(-10px) scale(1.03);
+  z-index: 20;
+  box-shadow: 0 20px 40px rgba(138, 114, 34, 0.22);
+}
+
+/* Diagonal [1 0 0 / 0 1 0 / 0 0 1] darker #B59833 cards */
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(1),
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(5),
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(9) {
+  background: linear-gradient(45deg, #8A7222 0%, #B59833 55%, #C4AC5C 100%);
+  border-color: #8A7222;
+  color: #ffffff;
+}
+
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(1) .clinic-space-card-title,
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(5) .clinic-space-card-title,
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(9) .clinic-space-card-title,
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(1) p,
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(5) p,
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(9) p {
+  color: #ffffff;
+}
+
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card-title {
+  font-size: 16.5px;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+@media (max-width: 960px) {
+  .clinic-main-content .clinic-spaces-grid--stacked {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .clinic-main-content .clinic-spaces-grid--stacked {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Synchronized 45deg #B59833 Living Wave Gradient Across Entire Page */
+.clinic-page-shell {
+  background: linear-gradient(45deg, var(--clinic-shell-a) 0%, var(--clinic-shell-b) 50%, var(--clinic-shell-c) 100%) !important;
+  background-size: 200% 200% !important;
+  animation: clinic-gradient-shift 7s ease-in-out infinite !important;
+}
+
+.clinic-nav-card,
+.clinic-main-content .clinic-table-wrap,
+.clinic-main-content .clinic-space-card,
+.clinic-main-content .clinic-process-card,
+.clinic-main-content .clinic-mistake-tab,
+.clinic-main-content .clinic-mistake-detail,
+.clinic-main-content .clinic-callout-box,
+.clinic-main-content .clinic-guidance-box,
+.clinic-main-content .clinic-note-box,
+.clinic-main-content .clinic-project-feature,
+.clinic-main-content .clinic-bottom-cta,
+.clinic-main-content .clinic-faq-row {
+  background: linear-gradient(45deg, var(--clinic-cream-a) 0%, var(--clinic-cream-b) 50%, var(--clinic-cream-c) 100%) !important;
+  background-size: 200% 200% !important;
+  animation: clinic-gradient-shift 5.5s ease-in-out infinite !important;
+}
+
+.clinic-nav-card.is-active,
+.clinic-inquiry-box,
+.clinic-main-content .clinic-table thead tr,
+.clinic-main-content .clinic-process-badge,
+.clinic-main-content .clinic-mistake-tab.is-active,
+.clinic-main-content .clinic-btn-primary,
+.clinic-main-content .clinic-faq-row.is-open .clinic-faq-icon,
+.clinic-main-content .clinic-faq-row:hover .clinic-faq-icon,
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(1),
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(5),
+.clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(9) {
+  background: linear-gradient(45deg, var(--clinic-gold-a) 0%, var(--clinic-gold-b) 50%, var(--clinic-gold-c) 100%) !important;
+  background-size: 200% 200% !important;
+  animation: clinic-gradient-shift 5.5s ease-in-out infinite !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .clinic-page-shell,
+  .clinic-nav-card,
+  .clinic-main-content .clinic-table-wrap,
+  .clinic-main-content .clinic-space-card,
+  .clinic-main-content .clinic-process-card,
+  .clinic-main-content .clinic-mistake-tab,
+  .clinic-main-content .clinic-mistake-detail,
+  .clinic-main-content .clinic-callout-box,
+  .clinic-main-content .clinic-guidance-box,
+  .clinic-main-content .clinic-note-box,
+  .clinic-main-content .clinic-project-feature,
+  .clinic-main-content .clinic-bottom-cta,
+  .clinic-main-content .clinic-faq-row,
+  .clinic-nav-card.is-active,
+  .clinic-inquiry-box,
+  .clinic-main-content .clinic-table thead tr,
+  .clinic-main-content .clinic-process-badge,
+  .clinic-main-content .clinic-mistake-tab.is-active,
+  .clinic-main-content .clinic-btn-primary,
+  .clinic-main-content .clinic-faq-row.is-open .clinic-faq-icon,
+  .clinic-main-content .clinic-faq-row:hover .clinic-faq-icon {
+    animation: none !important;
+  }
+}
+
+/* Upgraded FAQ Accordion UI (Synced 45deg #B59833 Aesthetic) */
+.clinic-main-content .clinic-faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.clinic-main-content .clinic-faq-row {
+  border-radius: 10px;
+  border: 1px solid rgba(181, 152, 51, 0.3);
+  background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 45%, #EFE8CE 85%, #FAF8F0 100%);
+  background-size: 240% 240%;
+  animation: clinic-gradient-shift 10s ease-in-out infinite;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.clinic-main-content .clinic-faq-row:hover {
+  border-color: #B59833;
+  transform: translateX(3px);
+}
+
+.clinic-main-content .clinic-faq-row.is-open {
+  border-color: #B59833;
+  border-left: 3px solid #B59833;
+  box-shadow: 0 10px 24px rgba(181, 152, 51, 0.12);
+}
+
+.clinic-main-content .clinic-faq-btn {
+  width: 100%;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.clinic-main-content .clinic-faq-question {
+  font-size: 16px;
+  font-weight: 600;
+  color: #141414;
+  transition: color 0.2s ease;
+}
+
+.clinic-main-content .clinic-faq-row:hover .clinic-faq-question,
+.clinic-main-content .clinic-faq-row.is-open .clinic-faq-question {
+  color: #8A7222;
+}
+
+.clinic-main-content .clinic-faq-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(181, 152, 51, 0.14);
+  color: #8A7222;
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.clinic-main-content .clinic-faq-row.is-open .clinic-faq-icon,
+.clinic-main-content .clinic-faq-row:hover .clinic-faq-icon {
+  background: linear-gradient(45deg, #7D671F 0%, #B59833 50%, #D6BF73 100%);
+  color: #ffffff;
+}
+
+.clinic-main-content .clinic-faq-answer {
+  padding: 0 18px 16px;
+  border-top: 1px solid rgba(181, 152, 51, 0.18);
+  padding-top: 12px;
+}
+
+.clinic-main-content .clinic-faq-answer p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #3E3B34;
+  text-align: left;
+}
+
+.clinic-main-content .clinic-overview-h2 {
+  width: 100%;
+  max-width: 100%;
+  margin: -4px 0 18px;
+  font-size: clamp(1.08rem, 1.55vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.32;
+  color: #141414;
+  letter-spacing: -0.01em;
+}
+
+.clinic-main-content .clinic-space-card-list-heading {
+  margin: 10px 0 6px;
+  font-weight: 600;
+  color: #141414;
+}
+
+.clinic-main-content .clinic-space-card-list {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #3E3B34;
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.clinic-main-content .clinic-space-card-list li::marker {
+  color: #B59833;
+}
+
+/* Centered Table Alignment */
+.clinic-main-content .clinic-table-wrap {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.clinic-main-content .clinic-table th,
+.clinic-main-content .clinic-table td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Mobile Responsive Table Retaining Original Table Design */
+@media (max-width: 680px) {
+  .clinic-main-content .clinic-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .clinic-main-content .clinic-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .clinic-main-content .clinic-table th {
+    padding: 10px 8px;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+
+  .clinic-main-content .clinic-table td {
+    padding: 10px 8px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+}
+
+@media (max-width: 767px) {
+  .clinic-main-content .clinic-spaces-grid--stacked {
+    display: none !important;
+  }
+}

@@ -27,33 +27,7 @@ export default function Footer() {
 
         <div className="mitjen-footer-inner">
           {/* 1. Pre-Footer Architectural CTA Band */}
-          <div className="mitjen-footer-cta-band">
-            <div className="mitjen-footer-cta-copy">
-              <span className="mitjen-footer-eyebrow">
-                <span className="mitjen-footer-eyebrow-line" aria-hidden="true" />
-                START YOUR PROJECT
-              </span>
-              <h2 className="mitjen-footer-cta-heading">
-                Crafting timeless spaces across <em>India</em>
-              </h2>
-            </div>
-
-            <div className="mitjen-footer-cta-actions">
-              <button
-                type="button"
-                className="mitjen-footer-btn-primary"
-                onClick={() => openInquiry()}
-              >
-                <span>Book a Consultation</span>
-                <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
-              </button>
-
-              <Link to="/projects" className="mitjen-footer-btn-secondary">
-                <span>Explore Portfolio</span>
-                <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
+          
 
           {/* 2. Main 12-Column Architectural Grid */}
           <div className="mitjen-footer-grid">
