@@ -149,22 +149,7 @@ export const MaterialsGallery: React.FC = () => {
             ))}
           </div>
 
-          {/* Bottom Consultation CTA Strip */}
-          <div className="corporate-desk-cta">
-            <div className="corporate-desk-cta-content">
-              <h3 className="corporate-desk-cta-heading">TELL US WHAT YOU’RE LOOKING FOR?</h3>
-              <p className="corporate-desk-cta-desc">
-                From the first conversation to the finished result, let’s find the right way forward for your requirements.
-              </p>
-            </div>
-            <button
-              type="button"
-              className="corporate-desk-cta-btn"
-              onClick={() => navigate('/contact')}
-            >
-              GET IN TOUCH →
-            </button>
-          </div>
+          
         </div>
 
         {/* ==================================================================
@@ -296,20 +281,7 @@ export const MaterialsGallery: React.FC = () => {
             </Link>
           </div>
 
-          {/* Studio Consultation Prompt on Mobile */}
-          <div className="corporate-mobile-consult-card">
-            <div className="corporate-mobile-consult-text">
-              <h4>TELL US WHAT YOU’RE LOOKING FOR?</h4>
-              <p>From the first conversation to the finished result, let’s find the right way forward for your requirements.</p>
-            </div>
-            <button
-              type="button"
-              className="corporate-mobile-consult-btn"
-              onClick={() => navigate('/contact')}
-            >
-              GET IN TOUCH →
-            </button>
-          </div>
+         
         </div>
       </div>
     </section>

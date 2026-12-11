@@ -2251,7 +2251,7 @@
 }
 
 .hl-inner-section {
-  padding: clamp(44px, 5.5vw, 72px) 0;
+  padding: clamp(26px, 3.2vw, 42px) 0;
   background-color: #ffffff;
 }
 
@@ -4131,7 +4131,7 @@
 }
 
 .hl-inner-section {
-  padding: clamp(44px, 5.5vw, 72px) 0;
+  padding: clamp(26px, 3.2vw, 42px) 0;
   background-color: #ffffff;
 }
 
@@ -6187,4 +6187,23 @@
   .hl-comm-tab.is-active {
     animation: none;
   }
+}
+
+/* Tighten vertical transition between MaterialsGallery, ProjectsReflectOurRange, and Mid-CTA */
+.hl-page .corporate-human-section {
+  padding-top: 24px;
+  padding-bottom: 12px;
+}
+
+.hl-page .renova-transformations {
+  padding-top: 16px;
+  padding-bottom: 12px;
+}
+
+.hl-page .renova-trans-footer-cta {
+  margin-top: 16px;
+}
+
+.hl-inner-section:has(.hl-about-mid-cta) {
+  padding: 14px 0;
 }

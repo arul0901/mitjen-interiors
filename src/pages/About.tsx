@@ -196,11 +196,7 @@ export default function About() {
         ctaLabel="GET IN TOUCH"
         secondaryLabel="OUR STORY"
         secondaryTo="#our-story"
-        pillars={[
-          { value: "15+ Years", label: "Industry Experience" },
-          { value: "2,000+", label: "Projects Completed" },
-          { value: "Turnkey Execution", label: "End-to-End Project Management" },
-        ]}
+        pillars={[]}
       />
 
       {/* 2. OUR STORY & Highlight Cards */}
@@ -328,28 +324,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* 5. Mid-Page Consultation Band */}
-      <section className="hl-inner-section is-tinted" aria-label="Discuss your interior ideas">
-        <div className="hl-container">
-          <div className="hl-about-mid-cta">
-            <div>
-              <h2 className="hl-about-mid-cta-title">Have ideas in Mind?</h2>
-              <p className="hl-about-mid-cta-copy">
-                Let&apos;s discuss your ideas, understand your requirements and
-                find the right way to bring your ideas to life.
-              </p>
-            </div>
-            <button
-              type="button"
-              className="hl-btn-primary"
-              onClick={() => openInquiry("Full Home")}
-            >
-              <span>GET IN TOUCH</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </section>
+      
 
       {/* 6. THE DETAILS DEFINE THE RESULT. */}
       <section className="hl-inner-section" aria-labelledby="about-details-heading">
@@ -403,9 +378,31 @@ export default function About() {
 
       {/* 7. Material Craftsmanship Gallery */}
       <MaterialsGallery />
-
+      
       {/* 8. Featured Projects Showcase */}
       <ProjectsReflectOurRange />
+      {/* 5. Mid-Page Consultation Band */}
+      <section className="hl-inner-section is-tinted" aria-label="Discuss your interior ideas">
+        <div className="hl-container">
+          <div className="hl-about-mid-cta">
+            <div>
+              <h2 className="hl-about-mid-cta-title">Have ideas in Mind?</h2>
+              <p className="hl-about-mid-cta-copy">
+                Let&apos;s discuss your ideas, understand your requirements and
+                find the right way to bring your ideas to life.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="hl-btn-primary"
+              onClick={() => openInquiry("Full Home")}
+            >
+              <span>GET IN TOUCH</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* 9. Client Testimonials */}
       <section className="hl-inner-section hl-about-testimonials-section" aria-labelledby="about-testimonials-heading">

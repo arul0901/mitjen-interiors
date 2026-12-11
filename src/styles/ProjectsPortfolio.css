@@ -1,5 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
 
+@keyframes portfolioGoldWave {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 .aurel-projects-page {
   --portfolio-ink: #181714;
   --portfolio-muted: #817d74;
@@ -7,7 +19,9 @@
   min-height: 100vh;
   padding: 104px clamp(18px, 4.2vw, 72px) 72px;
   color: var(--portfolio-ink);
-  background: #f7f6f3;
+  background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 45%, #EFE8CE 85%, #FAF8F0 100%);
+  background-size: 240% 240%;
+  animation: portfolioGoldWave 12s ease infinite;
   font-family: 'Manrope', system-ui, sans-serif;
 }
 
@@ -75,11 +89,20 @@
 
 .portfolio-filter button:hover { color: var(--portfolio-ink); }
 .portfolio-filter button[aria-pressed='true'] {
-  border-color: rgba(173, 141, 53, 0.38);
-  background: #fff;
-  color: var(--portfolio-ink);
+  border-color: #B59833;
+  background: linear-gradient(45deg, #A3882D 0%, #B59833 45%, #C4AC5C 72%, #B59833 100%);
+  background-size: 220% 220%;
+  animation: portfolioGoldWave 8s ease infinite;
+  color: #ffffff;
 }
-.portfolio-filter button[aria-pressed='true'] span { color: var(--portfolio-gold); }
+.portfolio-filter button[aria-pressed='true'] span { color: rgba(255, 255, 255, 0.9); }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurel-projects-page,
+  .portfolio-filter button[aria-pressed='true'] {
+    animation: none;
+  }
+}
 
 .portfolio-image-grid {
   width: min(100%, 1680px);

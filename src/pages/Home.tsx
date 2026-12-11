@@ -177,21 +177,6 @@ export default function Home() {
                 Mitjen Interiors brings thoughtful design, creative ideas and skilled execution together to create spaces that look exceptional, work beautifully and feel uniquely yours. With over 15 years of experience, we focus on quality, precision and attention to detail in every project.
               </p>
 
-              <div className="hl-about-stats" data-arch-anim="stagger">
-                <div className="hl-about-stat" data-arch-item>
-                  <strong>15+ Years</strong>
-                  <span>Of Experience</span>
-                </div>
-                <div className="hl-about-stat" data-arch-item>
-                  <strong>2,000+</strong>
-                  <span>Projects</span>
-                </div>
-                <div className="hl-about-stat" data-arch-item>
-                  <strong>German CNC</strong>
-                  <span>Precision Detailing</span>
-                </div>
-              </div>
-
               <div className="hl-about-actions" data-arch-anim="up" data-arch-delay="0.18">
                 <button
                   type="button"

@@ -146,46 +146,48 @@ export default function AboutAtelierHero({
         </div>
       </div>
 
-      <div className="aah-pillar-bar aah-reveal">
-        <div className="aah-container">
-          <div
-            className="aah-pillar-grid"
-            ref={pillarGridRef}
-            onScroll={(event) => {
-              const slideWidth = event.currentTarget.clientWidth + 12;
-              setActivePillarIndex(
-                Math.min(
-                  pillars.length - 1,
-                  Math.round(event.currentTarget.scrollLeft / slideWidth)
-                )
-              );
-            }}
-          >
-            {pillars.map((item, index) => (
-              <div key={item.label} className="aah-pillar-item">
-                <span className="aah-pillar-value">{item.value}</span>
-                <span className="aah-pillar-label">{item.label}</span>
-              </div>
-            ))}
-          </div>
-          <div className="aah-pillar-pagination" aria-label="Studio highlights">
-            {pillars.map((item, index) => (
-              <button
-                key={item.label}
-                type="button"
-                className={`aah-pillar-dot ${activePillarIndex === index ? "is-active" : ""}`}
-                aria-label={`Show highlight ${index + 1}: ${item.label}`}
-                aria-pressed={activePillarIndex === index}
-                onClick={() => {
-                  const slide = pillarGridRef.current?.children[index] as HTMLElement | undefined;
-                  slide?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
-                  setActivePillarIndex(index);
-                }}
-              />
-            ))}
+      {pillars.length > 0 && (
+        <div className="aah-pillar-bar aah-reveal">
+          <div className="aah-container">
+            <div
+              className="aah-pillar-grid"
+              ref={pillarGridRef}
+              onScroll={(event) => {
+                const slideWidth = event.currentTarget.clientWidth + 12;
+                setActivePillarIndex(
+                  Math.min(
+                    pillars.length - 1,
+                    Math.round(event.currentTarget.scrollLeft / slideWidth)
+                  )
+                );
+              }}
+            >
+              {pillars.map((item) => (
+                <div key={item.label} className="aah-pillar-item">
+                  <span className="aah-pillar-value">{item.value}</span>
+                  <span className="aah-pillar-label">{item.label}</span>
+                </div>
+              ))}
+            </div>
+            <div className="aah-pillar-pagination" aria-label="Studio highlights">
+              {pillars.map((item, index) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  className={`aah-pillar-dot ${activePillarIndex === index ? "is-active" : ""}`}
+                  aria-label={`Show highlight ${index + 1}: ${item.label}`}
+                  aria-pressed={activePillarIndex === index}
+                  onClick={() => {
+                    const slide = pillarGridRef.current?.children[index] as HTMLElement | undefined;
+                    slide?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+                    setActivePillarIndex(index);
+                  }}
+                />
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useInquiry } from '../../context/useInquiry';
 import './ProjectsReflectOurRange.css';
-import rangeProject1 from '../../assets/home/range-project-1.jpg';
-import rangeProject2 from '../../assets/home/range-project-2.jpg';
-import rangeProject3 from '../../assets/home/range-project-3.jpg';
-import rangeProject4 from '../../assets/home/range-project-4.jpg';
+import roomLiving1280 from '../../assets/home/room-living-1280.webp';
+import roomWardrobe1280 from '../../assets/home/room-wardrobe-1280.webp';
+import spaceFoyer1280 from '../../assets/home/space-foyer-1280.webp';
+import spaceMedia1280 from '../../assets/home/space-media-1280.webp';
 
 interface RangeProject {
   id: string;
@@ -20,48 +20,48 @@ interface RangeProject {
 
 const RANGE_PROJECTS: RangeProject[] = [
   {
-    id: 'living-salon',
+    id: 'planning-order',
     num: '01',
-    title: 'DOUBLE-HEIGHT LIVING SALON',
-    subtitle: 'Architectural Living · Warm Timber & Marble',
+    title: 'A Clear Sense of Order',
+    subtitle: 'PLANNING',
     description:
-      'Double-height ceiling detailing with recessed cove lighting, crema marfil stone flooring, and a sculpted walnut-and-travertine media wall.',
-    image: rangeProject1,
+      'Well-considered layouts bring structure to each interior, ensuring that spaces are organised around their intended use.',
+    image: roomLiving1280,
     slug: '/projects?category=residential',
-    shortLabel: 'Living Salon',
+    shortLabel: 'Planning',
   },
   {
-    id: 'modular-kitchen',
+    id: 'custom-work',
     num: '02',
-    title: 'BESPOKE MODULAR KITCHEN',
-    subtitle: 'Culinary Atelier · Smoked Oak & Quartzite',
+    title: 'Made Around the Project',
+    subtitle: 'CUSTOM WORK',
     description:
-      'Vertical fluted smoked-oak cabinetry paired with a honed Arabescato marble island, brushed bronze seating, and illuminated glass vitrines.',
-    image: rangeProject2,
+      'Custom furniture, storage and built-in elements are developed to suit the space, its dimensions and individual requirements.',
+    image: roomWardrobe1280,
     slug: '/projects?category=residential',
-    shortLabel: 'Kitchen Suite',
+    shortLabel: 'Custom Work',
   },
   {
-    id: 'executive-lounge',
+    id: 'finishes-details',
     num: '03',
-    title: 'EXECUTIVE LOUNGE & STUDY',
-    subtitle: 'Private Lounge · Acoustic Walnut & Stone',
+    title: 'The Character Is in the Details',
+    subtitle: 'FINISHES',
     description:
-      'Warm walnut acoustic slat panelling, a floating stone-and-bronze credenza, tailored leather seating, and low-glare architectural track lighting.',
-    image: rangeProject3,
-    slug: '/projects?category=corporate',
-    shortLabel: 'Executive Lounge',
+      'Textures, surfaces and material combinations bring depth, consistency and character to the overall interior.',
+    image: spaceFoyer1280,
+    slug: '/projects?category=commercial',
+    shortLabel: 'Finishes',
   },
   {
-    id: 'master-suite',
+    id: 'precision-accuracy',
     num: '04',
-    title: 'MASTER SUITE & DRESSING',
-    subtitle: 'Private Sanctuary · Oak & Fluted Glass',
+    title: 'Accuracy in Every Detail',
+    subtitle: 'PRECISION',
     description:
-      'Upholstered linen headboard with brushed brass inlay, warm oak herringbone floors, and fluted smoked-glass wardrobes with integrated LED lighting.',
-    image: rangeProject4,
-    slug: '/projects?category=residential',
-    shortLabel: 'Master Suite',
+      'Careful measurements, accurate cutting and precise joinery contribute to clean lines and refined finishes.',
+    image: spaceMedia1280,
+    slug: '/projects?category=corporate',
+    shortLabel: 'Precision',
   },
 ];
 
@@ -97,7 +97,7 @@ export const ProjectsReflectOurRange: React.FC = () => {
     <section
       className="renova-transformations"
       id="transformations"
-      aria-label="A Glimpse Into Our Work"
+      aria-label="A Closer Look At Our Work"
     >
       <div className="renova-trans-container">
         {/* ==============================================================
@@ -108,12 +108,12 @@ export const ProjectsReflectOurRange: React.FC = () => {
             <div>
               <span className="renova-eyebrow-text">
                 <span className="renova-eyebrow-bullet" />
-                A GLIMPSE INTO OUR WORK
+                A CLOSER LOOK AT OUR WORK
               </span>
-              <h2 className="renova-trans-title">PROJECTS THAT REFLECT OUR RANGE.</h2>
+              <h2 className="renova-trans-title">THE DETAILS DEFINE THE RESULT.</h2>
             </div>
             <p className="renova-trans-subtitle">
-              Executed residences and bespoke interiors—crafted with certified plywoods, branded laminates, acoustic ceilings, and layered architectural lighting.
+              Every finished interior reflects a series of carefully considered elements. From custom-built features to surface finishes, each detail contributes to the overall look, function and character of the space.
             </p>
           </div>
 
@@ -229,10 +229,10 @@ export const ProjectsReflectOurRange: React.FC = () => {
           <div className="renova-mob-header">
             <span className="renova-mob-eyebrow">
               <span className="renova-mob-bullet" />
-              A GLIMPSE INTO OUR WORK
+              A CLOSER LOOK AT OUR WORK
             </span>
-            <h2 className="renova-mob-title">PROJECTS THAT REFLECT OUR RANGE.</h2>
-            <p className="renova-mob-subtitle">Tap a project to view it.</p>
+            <h2 className="renova-mob-title">THE DETAILS DEFINE THE RESULT.</h2>
+            <p className="renova-mob-subtitle">Every finished interior reflects a series of carefully considered elements.</p>
           </div>
 
           <div className="renova-mob-featured-card">
@@ -289,10 +289,6 @@ export const ProjectsReflectOurRange: React.FC = () => {
               );
             })}
           </div>
-
-          <Link to="/projects" className="renova-mob-view-all-btn">
-            View all 24 projects
-          </Link>
         </div>
       </div>
     </section>
