@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, ChevronDown, MapPin, User, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Mail, MapPin, User, X } from "lucide-react";
 import { PROPERTY_CITIES } from "../data/homeEditorialData";
 
-const SCOPE_OPTIONS = ["Full Home", "Kitchen", "Wardrobe", "Commercial"];
+const SCOPE_OPTIONS = ["Full Home", "Corporate", "Workspaces", "Commercial"];
 
 interface DesignSessionFormCardProps {
   id?: string;
@@ -21,6 +21,7 @@ export default function DesignSessionFormCard({
   const [formState, setFormState] = useState({
     scope: SCOPE_OPTIONS.includes(initialScope) ? initialScope : "Full Home",
     name: "",
+    email: "",
     phone: "",
     city: "",
     customCity: "",
@@ -28,6 +29,7 @@ export default function DesignSessionFormCard({
 
   const [isCityOpen, setIsCityOpen] = useState(false);
   const cityDropdownRef = useRef<HTMLDivElement | null>(null);
+  const customCityInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     const win = window as Window & {
@@ -70,10 +72,18 @@ export default function DesignSessionFormCard({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formState.name.trim() || !formState.phone.trim()) {
+    if (!formState.name.trim() || !formState.email.trim() || !formState.phone.trim()) {
       setSubmitStatus({
         type: "error",
-        message: "Please enter your name and mobile number.",
+        message: "Please enter your name, email address, and mobile number.",
+      });
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.email.trim())) {
+      setSubmitStatus({
+        type: "error",
+        message: "Please enter a valid email address.",
       });
       return;
     }
@@ -100,13 +110,13 @@ export default function DesignSessionFormCard({
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "4b7f8d38-2f73-4f16-a01e-2fa6d462335b",
+          source: "Design Session Form",
           subject: `Mitjen ${formState.scope} Consultation${
             resolvedCity === "Not specified" ? "" : ` — ${resolvedCity}`
           }`,
-          from_name: "Mitjen Consultation Form",
           scope: formState.scope,
           name: formState.name.trim(),
+          email: formState.email.trim(),
           phone: formState.phone.trim(),
           city: resolvedCity,
           message: `${formState.scope} Design Session request from ${formState.name.trim()} (${formState.phone.trim()}) in ${resolvedCity}.`,
@@ -141,6 +151,7 @@ export default function DesignSessionFormCard({
       setFormState({
         scope: "Full Home",
         name: "",
+        email: "",
         phone: "",
         city: "",
         customCity: "",
@@ -209,6 +220,22 @@ export default function DesignSessionFormCard({
           />
         </div>
 
+        <div className="hl-field-box">
+          <Mail size={16} className="hl-field-icon" aria-hidden="true" />
+          <label className="hl-sr-only" htmlFor={`${id || "form"}-email`}>
+            Enter your email address
+          </label>
+          <input
+            id={`${id || "form"}-email`}
+            type="email"
+            placeholder="Email address"
+            value={formState.email}
+            onChange={(e) => setFormState((s) => ({ ...s, email: e.target.value }))}
+            className="hl-input"
+            required
+          />
+        </div>
+
         <div className="hl-field-box hl-phone-row">
           <span className="hl-phone-code" aria-label="India country code">
             +91
@@ -261,7 +288,6 @@ export default function DesignSessionFormCard({
               aria-label="Property city"
               data-lenis-prevent
               onWheel={(e) => {
-                e.preventDefault();
                 e.stopPropagation();
               }}
               onTouchMove={(e) => {
@@ -284,6 +310,9 @@ export default function DesignSessionFormCard({
                           customCity: city === "Other" ? s.customCity : "",
                         }));
                         setIsCityOpen(false);
+                        if (city === "Other") {
+                          window.setTimeout(() => customCityInputRef.current?.focus(), 20);
+                        }
                       }}
                     >
                       <span>{city}</span>
@@ -309,6 +338,7 @@ export default function DesignSessionFormCard({
               Enter your city name
             </label>
             <input
+              ref={customCityInputRef}
               id={`${id || "form"}-custom-city`}
               type="text"
               placeholder="Enter your city name"

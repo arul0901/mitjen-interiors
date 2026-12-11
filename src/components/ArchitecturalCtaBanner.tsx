@@ -4,12 +4,16 @@ interface ArchitecturalCtaBannerProps {
   title?: string;
   ctaLabel?: string;
   ctaTo?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
 }
 
 export default function ArchitecturalCtaBanner({
   title = "LET'S BRING YOUR SPACE TO LIFE",
   ctaLabel = "START YOUR PROJECT",
   ctaTo = "/contact",
+  secondaryLabel,
+  secondaryHref,
 }: ArchitecturalCtaBannerProps) {
   return (
     <section
@@ -59,33 +63,44 @@ export default function ArchitecturalCtaBanner({
             {title}
           </h2>
 
-          <Link
-            to={ctaTo}
-            aria-label="Start your project with Mitjen Interiors"
-            className="cs_btn_style_1 cs_fs_14 cs_bold cs_primary_font cs_radius_50"
-          >
-            <span>{ctaLabel}</span>
-            <span
-              className="cs_btn_icon cs_radius_100 cs_center"
-              aria-hidden="true"
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "14px" }}>
+            <Link
+              to={ctaTo}
+              aria-label="Start your project with Mitjen Interiors"
+              className="cs_btn_style_1 cs_fs_14 cs_bold cs_primary_font cs_radius_50"
             >
-              <svg
-                width={13}
-                height={13}
-                viewBox="0 0 14 14"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+              <span>{ctaLabel}</span>
+              <span
+                className="cs_btn_icon cs_radius_100 cs_center"
+                aria-hidden="true"
               >
-                <path
-                  d="M1 7H13M13 7L7.5 1.5M13 7L7.5 12.5"
-                  stroke="currentColor"
-                  strokeWidth={1.8}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-          </Link>
+                <svg
+                  width={13}
+                  height={13}
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M1 7H13M13 7L7.5 1.5M13 7L7.5 12.5"
+                    stroke="currentColor"
+                    strokeWidth={1.8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+            </Link>
+            {secondaryLabel && secondaryHref && (
+              <a
+                href={secondaryHref}
+                className="cs_btn_style_1 cs_fs_14 cs_bold cs_primary_font cs_radius_50"
+                style={{ background: "transparent", border: "1px solid rgba(255,255,255,0.45)", color: "#ffffff" }}
+              >
+                <span>{secondaryLabel}</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </section>

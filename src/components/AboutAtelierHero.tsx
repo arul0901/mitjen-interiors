@@ -130,10 +130,17 @@ export default function AboutAtelierHero({
             </button>
 
             {secondaryLabel && secondaryTo && (
-              <Link to={secondaryTo} className="aah-link-secondary">
-                {secondaryLabel}
-                <ArrowRight size={14} />
-              </Link>
+              secondaryTo.startsWith("#") ? (
+                <a href={secondaryTo} className="aah-link-secondary">
+                  {secondaryLabel}
+                  <ArrowRight size={14} />
+                </a>
+              ) : (
+                <Link to={secondaryTo} className="aah-link-secondary">
+                  {secondaryLabel}
+                  <ArrowRight size={14} />
+                </Link>
+              )
             )}
           </div>
         </div>

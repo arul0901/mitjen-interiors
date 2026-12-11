@@ -7,19 +7,21 @@ gsap.registerPlugin(ScrollTrigger);
 
 const quoteWords = [
   { text: "A", tone: "muted" },
-  { text: "beautiful", tone: "accent" },
   { text: "space", tone: "ink" },
   { text: "is", tone: "muted" },
   { text: "not", tone: "muted" },
   { text: "just", tone: "muted" },
-  { text: "seen.", tone: "accent", breakAfter: true },
-  { text: "It", tone: "muted" },
-  { text: "is", tone: "muted" },
-  { text: "felt,", tone: "accent", italic: true },
-  { text: "lived", tone: "ink" },
-  { text: "in,", tone: "accent" },
-  { text: "and", tone: "muted" },
-  { text: "remembered.”", tone: "accent", italic: true },
+  { text: "designed", tone: "accent" },
+  { text: "to", tone: "muted" },
+  { text: "look", tone: "muted" },
+  { text: "beautiful;", tone: "accent", breakAfter: true },
+  { text: "it", tone: "muted" },
+  { text: "should", tone: "muted" },
+  { text: "make", tone: "muted" },
+  { text: "every", tone: "ink" },
+  { text: "moment", tone: "accent", italic: true },
+  { text: "feel", tone: "muted" },
+  { text: "meaningful.", tone: "accent", italic: true },
 ];
 
 export default function PhilosophyQuote() {

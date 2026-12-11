@@ -1,21 +1,26 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
+import { PROPERTY_CITIES } from "../data/homeEditorialData";
 import "../styles/Contact.css";
 
 const pageTitle = "Contact Us";
-const WEB3FORMS_ACCESS_KEY = "cd98b256-0db3-478c-ab28-1ec94f80447c";
+const SCOPE_OPTIONS = ["Full Home", "Corporate", "Workspaces", "Commercial"];
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
 export default function Contact() {
+  const [scope, setScope] = useState("Full Home");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [subject, setSubject] = useState("");
+  const [city, setCity] = useState("");
+  const [customCity, setCustomCity] = useState("");
   const [message, setMessage] = useState("");
   const [botcheck, setBotcheck] = useState(false);
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [statusMessage, setStatusMessage] = useState("");
+  const customCityInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     document.title = `${pageTitle} | Mitjen Interiors`;
@@ -25,26 +30,71 @@ export default function Contact() {
     e.preventDefault();
     if (status === "submitting" || botcheck) return;
 
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedPhone) {
+      setStatus("error");
+      setStatusMessage("Please enter your name, email address, and mobile number.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setStatus("error");
+      setStatusMessage("Please enter a valid email address.");
+      return;
+    }
+
+    if (city === "Other" && !customCity.trim()) {
+      setStatus("error");
+      setStatusMessage("Please enter your city name.");
+      customCityInputRef.current?.focus();
+      return;
+    }
+
+    const resolvedCity = city === "Other" ? customCity.trim() : city.trim();
+    const trimmedMessage = message.trim();
+    const formattedPhone = trimmedPhone.startsWith("+")
+      ? trimmedPhone
+      : `+91 ${trimmedPhone}`;
+
     setStatus("submitting");
     setStatusMessage("Sending your inquiry...");
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          name,
-          email,
-          phone,
-          subject,
-          message,
+          source: "Contact Page",
+          scope,
+          name: trimmedName,
+          email: trimmedEmail,
+          phone: formattedPhone,
+          city: resolvedCity,
+          subject: `Mitjen ${scope} Consultation${resolvedCity ? ` — ${resolvedCity}` : ""}`,
+          message:
+            trimmedMessage ||
+            `Scope: ${scope}${resolvedCity ? ` | City: ${resolvedCity}` : ""} | Contact: ${trimmedName} (${formattedPhone})`,
           botcheck,
         }),
       });
+
+      if (response.status === 429) {
+        const retryAfter = response.headers.get("Retry-After");
+        const mins = retryAfter
+          ? Math.max(1, Math.ceil(Number(retryAfter) / 60))
+          : 10;
+        setStatus("error");
+        setStatusMessage(
+          `Too many requests. Please wait ~${mins} min and try again.`
+        );
+        return;
+      }
 
       const data = (await response.json().catch(() => ({}))) as {
         success?: boolean;
@@ -54,12 +104,15 @@ export default function Contact() {
       if (response.ok && data.success !== false) {
         setStatus("success");
         setStatusMessage(
-          data.message || "Thank you! Our design team will get back to you within 24 hours."
+          data.message ||
+            "Thank you! Our senior design team will connect with you within 24 hours."
         );
+        setScope("Full Home");
         setName("");
         setEmail("");
         setPhone("");
-        setSubject("");
+        setCity("");
+        setCustomCity("");
         setMessage("");
       } else {
         setStatus("error");
@@ -89,11 +142,11 @@ export default function Contact() {
           </div>
           <p className="mitjen-contact-lead">
             Tell us about your residential, commercial, or corporate space—our
-            design team in Coimbatore &amp; Bangalore will respond within 24 hours.
+            design team will respond within 24 hours.
           </p>
         </header>
 
-        {/* 2. Split Main Card: 2-Col Form + Portrait Interior Photo */}
+        {/* 2. Split Main Card: 2-Col Form (Banner Fields) + Portrait Interior Photo */}
         <section className="mitjen-contact-split" aria-label="Project inquiry form">
           <div className="mitjen-contact-form-card">
             <form className="mitjen-contact-form" onSubmit={handleSubmit} noValidate={false}>
@@ -109,9 +162,26 @@ export default function Contact() {
               />
 
               <div className="mitjen-contact-form-grid">
+                <div className="mitjen-contact-field is-full">
+                  <span className="mitjen-contact-label">Project Scope</span>
+                  <div className="mitjen-contact-scope-grid" role="group" aria-label="Project scope">
+                    {SCOPE_OPTIONS.map((option) => (
+                      <button
+                        key={option}
+                        type="button"
+                        className={`mitjen-contact-scope-btn${scope === option ? " is-active" : ""}`}
+                        onClick={() => setScope(option)}
+                        aria-pressed={scope === option}
+                      >
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 <div className="mitjen-contact-field">
                   <label htmlFor="contact-name" className="mitjen-contact-label">
-                    Name
+                    Your Name
                   </label>
                   <input
                     id="contact-name"
@@ -127,7 +197,7 @@ export default function Contact() {
 
                 <div className="mitjen-contact-field">
                   <label htmlFor="contact-email" className="mitjen-contact-label">
-                    Email
+                    Email Address
                   </label>
                   <input
                     id="contact-email"
@@ -143,47 +213,84 @@ export default function Contact() {
 
                 <div className="mitjen-contact-field">
                   <label htmlFor="contact-phone" className="mitjen-contact-label">
-                    Phone Number
+                    Mobile Number
                   </label>
-                  <input
-                    id="contact-phone"
-                    type="tel"
-                    name="phone"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Enter Phone Number"
-                    className="mitjen-contact-input"
-                  />
+                  <div className="mitjen-contact-phone-wrap">
+                    <span className="mitjen-contact-phone-prefix" aria-hidden="true">
+                      +91
+                    </span>
+                    <input
+                      id="contact-phone"
+                      type="tel"
+                      name="phone"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="Enter Mobile Number"
+                      className="mitjen-contact-input mitjen-contact-phone-input"
+                      required
+                    />
+                  </div>
                 </div>
 
                 <div className="mitjen-contact-field">
-                  <label htmlFor="contact-subject" className="mitjen-contact-label">
-                    Project Type
+                  <label htmlFor="contact-city" className="mitjen-contact-label">
+                    Property City
                   </label>
-                  <input
-                    id="contact-subject"
-                    type="text"
-                    name="subject"
-                    value={subject}
-                    onChange={(e) => setSubject(e.target.value)}
-                    placeholder="Residential, Commercial, Corporate"
-                    className="mitjen-contact-input"
-                  />
+                  <select
+                    id="contact-city"
+                    name="city"
+                    value={city}
+                    onChange={(e) => {
+                      const nextCity = e.target.value;
+                      setCity(nextCity);
+                      if (nextCity !== "Other") {
+                        setCustomCity("");
+                      } else {
+                        setTimeout(() => customCityInputRef.current?.focus(), 0);
+                      }
+                    }}
+                    className="mitjen-contact-input mitjen-contact-select"
+                  >
+                    <option value="">Select Property City</option>
+                    {PROPERTY_CITIES.map((cityOption) => (
+                      <option key={cityOption} value={cityOption}>
+                        {cityOption}
+                      </option>
+                    ))}
+                  </select>
                 </div>
+
+                {city === "Other" && (
+                  <div className="mitjen-contact-field is-full">
+                    <label htmlFor="contact-custom-city" className="mitjen-contact-label">
+                      Enter Your City
+                    </label>
+                    <input
+                      ref={customCityInputRef}
+                      id="contact-custom-city"
+                      type="text"
+                      name="customCity"
+                      value={customCity}
+                      onChange={(e) => setCustomCity(e.target.value)}
+                      placeholder="Enter your city name"
+                      className="mitjen-contact-input"
+                      required
+                    />
+                  </div>
+                )}
 
                 <div className="mitjen-contact-field is-full">
                   <label htmlFor="contact-message" className="mitjen-contact-label">
-                    Tell Us About Your Requirements
+                    Message
                   </label>
                   <textarea
                     id="contact-message"
                     name="message"
-                    rows={5}
+                    rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tell us about your space, location, and timeline"
+                    placeholder="Tell us about your space, requirements, and timeline"
                     className="mitjen-contact-textarea"
-                    required
                   />
                 </div>
               </div>
@@ -196,7 +303,7 @@ export default function Contact() {
                   aria-label="Submit contact form"
                 >
                   <span>
-                    {status === "submitting" ? "Sending..." : "Book a Consultation"}
+                    {status === "submitting" ? "Booking..." : "Book Free Consultation"}
                   </span>
                 </button>
                 <button
@@ -213,12 +320,18 @@ export default function Contact() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className={`mitjen-contact-status ${status === "error" ? "is-error" : "is-success"
-                    }`}
+                  className={`mitjen-contact-status ${
+                    status === "error" ? "is-error" : "is-success"
+                  }`}
                 >
                   {statusMessage}
                 </div>
               )}
+
+              <p className="mitjen-contact-privacy">
+                100% free consultation &middot;{" "}
+                <Link to="/privacy-policy">Privacy policy</Link>
+              </p>
             </form>
           </div>
 

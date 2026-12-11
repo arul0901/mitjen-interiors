@@ -149,11 +149,106 @@
 }
 
 .mitjen-contact-input:focus-visible,
-.mitjen-contact-textarea:focus-visible {
+.mitjen-contact-textarea:focus-visible,
+.mitjen-contact-select:focus-visible {
   outline: none;
   background: #ffffff;
   border-color: #caa05c;
   box-shadow: 0 0 0 3px rgba(202, 160, 92, 0.22);
+}
+
+/* Scope Selector Chips */
+.mitjen-contact-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mitjen-contact-scope-btn {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(18, 19, 17, 0.12);
+  background: #f5f2ec;
+  color: #3d3933;
+  font-family: var(--font-subheading, 'Manrope', sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mitjen-contact-scope-btn:hover {
+  border-color: #caa05c;
+  color: #121311;
+}
+
+.mitjen-contact-scope-btn.is-active {
+  background: #121311;
+  border-color: #121311;
+  color: #faf8f5;
+}
+
+.mitjen-contact-scope-btn:focus-visible {
+  outline: 2px solid #caa05c;
+  outline-offset: 2px;
+}
+
+/* Phone Input with +91 Prefix */
+.mitjen-contact-phone-wrap {
+  display: flex;
+  align-items: center;
+  background: #f5f2ec;
+  border: 1px solid rgba(18, 19, 17, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mitjen-contact-phone-wrap:focus-within {
+  background: #ffffff;
+  border-color: #caa05c;
+  box-shadow: 0 0 0 3px rgba(202, 160, 92, 0.22);
+}
+
+.mitjen-contact-phone-prefix {
+  padding: 0 12px 0 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4a453f;
+  border-right: 1px solid rgba(18, 19, 17, 0.12);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.mitjen-contact-phone-input {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding-left: 12px;
+}
+
+.mitjen-contact-select {
+  cursor: pointer;
+}
+
+.mitjen-contact-privacy {
+  margin: 2px 0 0;
+  font-size: 0.8125rem;
+  color: #6b645c;
+}
+
+.mitjen-contact-privacy a {
+  color: #8a701e;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+@media (max-width: 575px) {
+  .mitjen-contact-scope-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Submit Pill CTA + Circular Arrow (Reference Style) */

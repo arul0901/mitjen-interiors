@@ -153,6 +153,7 @@
 .hl-hero-copy {
   flex: 1 1 auto;
   max-width: 560px;
+  padding-left: clamp(0px, 2vw, 24px);
 }
 
 .hl-hero-h1 {
@@ -173,6 +174,8 @@
 }
 
 .hl-lead-card {
+  position: relative;
+  z-index: 20;
   width: 100%;
   max-width: 405px;
   background: rgba(255, 255, 255, 0.96);
@@ -181,9 +184,10 @@
   border: 1px solid rgba(181, 152, 51, 0.28);
   border-top: 3px solid #B59833;
   border-radius: 14px;
-  padding: 22px 24px 20px;
+  padding: 20px 22px 18px;
   box-shadow: 0 24px 54px rgba(0, 0, 0, 0.26);
   flex-shrink: 0;
+  overflow: visible;
 }
 
 .hl-lead-header {
@@ -331,10 +335,11 @@
 
 .hl-city-menu {
   position: absolute;
-  top: calc(100% + 6px);
+  bottom: calc(100% + 6px);
+  top: auto;
   left: 0;
   right: 0;
-  z-index: 40;
+  z-index: 60;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
@@ -345,7 +350,8 @@
   background: #ffffff;
   border: 1px solid rgba(181, 152, 51, 0.28);
   box-shadow: 0 16px 36px rgba(18, 16, 14, 0.14);
-  overflow: hidden;
+  overflow-y: auto;
+  max-height: 240px;
   overscroll-behavior: contain;
   animation: hlDropdownIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -3675,11 +3681,13 @@
 
   .hl-hero-inner {
     gap: 16px;
-    margin-top: -112px;
+    margin-top: -148px;
   }
 
   .hl-hero-copy {
-    padding-bottom: 1px;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-bottom: 14px;
   }
 
   .hl-hero-h1 {
@@ -5524,5 +5532,267 @@
   .hl-about-testimonials-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   About Page — Expertise (4 Cards), Vision/Mission/Values (3 Slots),
+   Mid CTA ("Have ideas in Mind?"), Details Define the Result (4 Cards)
+   -------------------------------------------------------------------------- */
+.hl-about-section-head {
+  max-width: 720px;
+  margin-bottom: 34px;
+}
+
+.hl-about-section-head.is-centered {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.hl-about-section-sub {
+  margin: 12px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: #4f4a40;
+}
+
+.hl-about-expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.hl-about-expertise-card {
+  background: linear-gradient(135deg, #fffdf8 0%, #f5eedb 100%);
+  border: 1px solid rgba(181, 152, 51, 0.28);
+  border-top: 3px solid #b59833;
+  border-radius: 14px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 10px 24px rgba(20, 20, 20, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hl-about-expertise-card:hover {
+  transform: translateY(-4px);
+  border-color: #b59833;
+  box-shadow: 0 16px 32px rgba(181, 152, 51, 0.14);
+}
+
+.hl-about-expertise-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #8a7222;
+}
+
+.hl-about-expertise-title {
+  margin: 0;
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
+  font-size: 1.42rem;
+  font-weight: 600;
+  line-height: 1.22;
+  color: #141414;
+}
+
+.hl-about-expertise-desc {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: #454038;
+}
+
+/* 3-Slot Vision, Mission & Core Values */
+.hl-about-vmv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.hl-about-vmv-card {
+  background: #ffffff;
+  border: 1px solid rgba(181, 152, 51, 0.28);
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 12px 28px rgba(20, 20, 20, 0.05);
+}
+
+.hl-about-vmv-card.is-dark {
+  background: linear-gradient(135deg, #1b1a17 0%, #2b271d 100%);
+  border-color: rgba(181, 152, 51, 0.45);
+  color: #f6f2e8;
+}
+
+.hl-about-vmv-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a7222;
+}
+
+.hl-about-vmv-card.is-dark .hl-about-vmv-kicker {
+  color: #d8bf68;
+}
+
+.hl-about-vmv-title {
+  margin: 0;
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: #141414;
+}
+
+.hl-about-vmv-card.is-dark .hl-about-vmv-title {
+  color: #d8bf68 !important;
+}
+
+.hl-about-vmv-text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #454038;
+}
+
+.hl-about-vmv-card.is-dark .hl-about-vmv-text {
+  color: #dcd5c6;
+}
+
+.hl-about-vmv-list {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hl-about-vmv-list li {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #454038;
+  padding-left: 14px;
+  border-left: 2px solid #b59833;
+}
+
+.hl-about-vmv-list li strong {
+  color: #141414;
+}
+
+/* Mid-Page CTA ("Have ideas in Mind?") */
+.hl-about-mid-cta {
+  background: linear-gradient(135deg, #171614 0%, #2a2518 100%);
+  border: 1px solid rgba(181, 152, 51, 0.36);
+  border-radius: 18px;
+  padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.hl-about-mid-cta-title {
+  margin: 0 0 8px;
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 500;
+  color: #d8bf68 !important;
+  line-height: 1.15;
+}
+
+.hl-about-mid-cta-copy {
+  margin: 0;
+  max-width: 600px;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #d6cfc0;
+}
+
+/* THE DETAILS DEFINE THE RESULT. (4 Cards) */
+.hl-about-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.hl-about-detail-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f3e4 100%);
+  border: 1px solid rgba(181, 152, 51, 0.28);
+  border-radius: 14px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 10px 26px rgba(20, 20, 20, 0.04);
+}
+
+.hl-about-detail-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a7222;
+}
+
+.hl-about-detail-title {
+  margin: 0;
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
+  font-size: 1.52rem;
+  font-weight: 600;
+  color: #141414;
+  line-height: 1.2;
+}
+
+.hl-about-detail-desc {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.64;
+  color: #454038;
+}
+
+.hl-about-google-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(181, 152, 51, 0.45);
+  background: rgba(181, 152, 51, 0.08);
+  color: #7c651c;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hl-about-google-link:hover {
+  background: rgba(181, 152, 51, 0.16);
+  border-color: #b59833;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1080px) {
+  .hl-about-expertise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hl-about-vmv-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .hl-about-expertise-grid,
+  .hl-about-details-grid {
+    grid-template-columns: 1fr;
   }
 }

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Quote, Star } from "lucide-react";
+import { useEffect } from "react";
+import { ArrowRight, ExternalLink, Quote, Star } from "lucide-react";
 import AboutAtelierHero from "../components/AboutAtelierHero";
 import MaterialsGallery from "../components/MaterialsGallery";
 import ProjectsReflectOurRange from "../components/ProjectsReflectOurRange/ProjectsReflectOurRange";
@@ -7,11 +7,84 @@ import ArchitecturalCtaBanner from "../components/ArchitecturalCtaBanner";
 import { useInquiry } from "../context/useInquiry";
 import heroSlide5 from "../assets/home/hero-slide-5.jpg";
 import heroSlide4 from "../assets/home/hero-slide-4.jpg";
-import roomLiving1280 from "../assets/home/room-living-1280.webp";
-import roomWardrobe1280 from "../assets/home/room-wardrobe-1280.webp";
-import spaceFoyer1280 from "../assets/home/space-foyer-1280.webp";
-import commercialHospitalityImg from "../assets/home/commercial-hospitality.jpg";
 import "../styles/HomeEditorial.css";
+
+interface ExpertiseItem {
+  num: string;
+  title: string;
+  desc: string;
+}
+
+const ABOUT_EXPERTISE: ExpertiseItem[] = [
+  {
+    num: "01",
+    title: "Advanced German Machinery",
+    desc: "Modern German machinery supports precise production and consistent detailing across interior components.",
+  },
+  {
+    num: "02",
+    title: "CNC Precision Detailing",
+    desc: "CNC technology enables accurate cutting and intricate detailing for custom interior elements.",
+  },
+  {
+    num: "03",
+    title: "Custom Furniture & Joinery",
+    desc: "Purpose-made furniture and joinery bring practical functionality and a cohesive look to interior spaces.",
+  },
+  {
+    num: "04",
+    title: "2D & 3D Design Visualisation",
+    desc: "Detailed design visualisations help communicate layouts, finishes and design concepts before execution.",
+  },
+];
+
+const CORE_VALUES = [
+  {
+    label: "Integrity",
+    desc: "Building professional relationships through honesty and transparency.",
+  },
+  {
+    label: "Quality",
+    desc: "Maintaining high standards in materials, workmanship and finishing.",
+  },
+  {
+    label: "Innovation",
+    desc: "Embracing new ideas, technologies and improved methods.",
+  },
+  {
+    label: "Client Commitment",
+    desc: "Respecting individual requirements and project expectations.",
+  },
+];
+
+interface DetailPillarItem {
+  tag: string;
+  title: string;
+  desc: string;
+}
+
+const DETAILS_DEFINE_RESULT: DetailPillarItem[] = [
+  {
+    tag: "01 · PLANNING",
+    title: "A Clear Sense of Order",
+    desc: "Well-considered layouts bring structure to each interior, ensuring that spaces are organised around their intended use.",
+  },
+  {
+    tag: "02 · CUSTOM WORK",
+    title: "Made Around the Project",
+    desc: "Custom furniture, storage and built-in elements are developed to suit the space, its dimensions and individual requirements.",
+  },
+  {
+    tag: "03 · FINISHES",
+    title: "The Character Is in the Details",
+    desc: "Textures, surfaces and material combinations bring depth, consistency and character to the overall interior.",
+  },
+  {
+    tag: "04 · PRECISION",
+    title: "Accuracy in Every Detail",
+    desc: "Careful measurements, accurate cutting and precise joinery contribute to clean lines and refined finishes.",
+  },
+];
 
 interface TestimonialCardItem {
   id: string;
@@ -48,151 +121,6 @@ const ABOUT_TESTIMONIALS: TestimonialCardItem[] = [
   },
 ];
 
-interface CheckerTile {
-  id: string;
-  orderClass: string;
-  kind: "photo" | "card";
-  tone?: "light" | "dark" | "slate";
-  title?: string;
-  desc?: string;
-  scope?: string;
-  image?: string;
-  alt?: string;
-}
-
-const CHECKERBOARD_TILES: CheckerTile[] = [
-  {
-    id: "photo-1",
-    orderClass: "is-t1",
-    kind: "photo",
-    image: roomLiving1280,
-    alt: "Contemporary living room with fluted timber wall and natural daylight",
-  },
-  {
-    id: "card-1",
-    orderClass: "is-t2",
-    kind: "card",
-    tone: "light",
-    title: "Spatial Planning & Flow",
-    desc: "Unlock effortless movement, natural light, and balanced furniture zoning tailored to how your family lives.",
-    scope: "Full Home",
-  },
-  {
-    id: "photo-2",
-    orderClass: "is-t3",
-    kind: "photo",
-    image: roomWardrobe1280,
-    alt: "Custom walk-in wardrobe joinery with warm lighting",
-  },
-  {
-    id: "card-2",
-    orderClass: "is-t4",
-    kind: "card",
-    tone: "dark",
-    title: "Precision Factory Joinery",
-    desc: "Engineered cabinetry, fluted timber walls, and stone counters fabricated to millimetre tolerances.",
-    scope: "Wardrobe",
-  },
-  {
-    id: "card-3",
-    orderClass: "is-t5",
-    kind: "card",
-    tone: "slate",
-    title: "Tactile Stone & Veneers",
-    desc: "Curated Italian PU, architectural veneers, and natural stone palettes selected for timeless warmth.",
-    scope: "Full Home",
-  },
-  {
-    id: "photo-3",
-    orderClass: "is-t6",
-    kind: "photo",
-    image: spaceFoyer1280,
-    alt: "Sculptural foyer console with travertine and fluted oak",
-  },
-  {
-    id: "card-4",
-    orderClass: "is-t7",
-    kind: "card",
-    tone: "light",
-    title: "45-Day Move-in Guarantee",
-    desc: "Explore milestone-tracked execution, transparent itemised BOQs, and a flat 10-year warranty.",
-    scope: "Full Home",
-  },
-  {
-    id: "photo-4",
-    orderClass: "is-t8",
-    kind: "photo",
-    image: commercialHospitalityImg,
-    alt: "Boutique hospitality lounge with marble counter and timber ceiling",
-  },
-];
-
-interface AboutMetricCounterProps {
-  value: number;
-  suffix: string;
-  label: string;
-}
-
-function AboutMetricCounter({ value, suffix, label }: AboutMetricCounterProps) {
-  const [count, setCount] = useState(0);
-  const valueRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const element = valueRef.current;
-    if (!element) return;
-
-    if (typeof IntersectionObserver === "undefined") {
-      setCount(value);
-      return;
-    }
-
-    let frame = 0;
-    let started = false;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || started) return;
-        started = true;
-        observer.disconnect();
-
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          setCount(value);
-          return;
-        }
-
-        const startTime = performance.now();
-        const duration = 1400;
-        const tick = (now: number) => {
-          const progress = Math.min((now - startTime) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setCount(Math.round(value * eased));
-          if (progress < 1) frame = requestAnimationFrame(tick);
-        };
-        frame = requestAnimationFrame(tick);
-      },
-      { threshold: 0.5 }
-    );
-
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [value]);
-
-  return (
-    <div className="hl-metric-card">
-      <span
-        ref={valueRef}
-        className="hl-metric-value"
-        aria-label={`${value}${suffix}`}
-      >
-        {count}{suffix}
-      </span>
-      <span className="hl-metric-label">{label}</span>
-    </div>
-  );
-}
-
 export default function About() {
   const { openInquiry } = useInquiry();
 
@@ -202,22 +130,26 @@ export default function About() {
 
   return (
     <main className="hl-page">
-      {/* 1. Architectural Atelier Hero */}
+      {/* 1. ABOUT MITJEN INTERIORS Hero */}
       <AboutAtelierHero
-        lightTheme
-        eyebrow="About Mitjen Studio"
-        title="Calm, enduring"
-        accentWord="spaces."
-        subtitle="Bespoke architecture, custom millwork, and turnkey execution—crafted for residences and flagship spaces."
+        eyebrow="ABOUT MITJEN INTERIORS"
+        title="Designed with Purpose."
+        accentWord="Built with Precision."
+        subtitle="Mitjen Interiors combines thoughtful design, technical expertise and skilled craftsmanship to create spaces with purpose, character and lasting appeal."
         image={heroSlide5}
         imageAlt="Grand contemporary villa foyer and lounge by Mitjen Interiors"
-        ctaLabel="Book Consultation"
-        secondaryLabel="Explore Portfolio"
-        secondaryTo="/projects"
+        ctaLabel="GET IN TOUCH"
+        secondaryLabel="OUR STORY"
+        secondaryTo="#our-story"
+        pillars={[
+          { value: "15+ Years", label: "Industry Experience" },
+          { value: "2,000+", label: "Projects Completed" },
+          { value: "Turnkey Execution", label: "End-to-End Project Management" },
+        ]}
       />
 
-      {/* 2. Studio Story & Metrics */}
-      <section className="hl-inner-section">
+      {/* 2. OUR STORY & Highlight Cards */}
+      <section id="our-story" className="hl-inner-section">
         <div className="hl-container hl-split-story">
           <div className="hl-story-media">
             <img
@@ -229,25 +161,31 @@ export default function About() {
           </div>
 
           <div>
-            <span className="hl-story-kicker">Architecture &amp; Craft</span>
+            <span className="hl-story-kicker">OUR STORY</span>
             <h2 className="hl-story-heading">
-              Bespoke interiors engineered from concept to handover.
+              Experience That Shapes Every Detail.
             </h2>
             <p className="hl-story-copy">
-              We believe great interiors should never feel rushed or uncertain. Our
-              architects, interior designers, and site engineers manage every phase
-              under one roof—from spatial layout and material curation to factory
-              joinery and final styling.
-            </p>
-            <p className="hl-story-copy">
-              With clear milestone schedules and itemised estimates, you always know
-              what is being built, what materials are arriving, and when you move in.
+              Mitjen Interiors brings over 15 years of industry experience to
+              interior design and execution. Led by V. Saravana Kumar, the
+              company combines creative thinking, technical expertise and
+              skilled craftsmanship to create interiors with purpose and
+              character.
             </p>
 
             <div className="hl-metrics-strip">
-              <AboutMetricCounter key="move-in" value={45} suffix=" Days" label="Move-in Guarantee" />
-              <AboutMetricCounter key="warranty" value={10} suffix=" Years" label="Flat Warranty" />
-              <AboutMetricCounter key="joinery" value={100} suffix="%" label="Custom Joinery" />
+              <div className="hl-metric-card">
+                <span className="hl-metric-value">15+ Years</span>
+                <span className="hl-metric-label">Industry Experience</span>
+              </div>
+              <div className="hl-metric-card">
+                <span className="hl-metric-value">2,000+</span>
+                <span className="hl-metric-label">Projects Completed</span>
+              </div>
+              <div className="hl-metric-card">
+                <span className="hl-metric-value">Turnkey Execution</span>
+                <span className="hl-metric-label">End-to-End Project Management</span>
+              </div>
             </div>
 
             <button
@@ -255,62 +193,144 @@ export default function About() {
               className="hl-btn-primary"
               onClick={() => openInquiry("Full Home")}
             >
-              <span>Talk to a Designer</span>
+              <span>DISCUSS NOW</span>
               <ArrowRight size={16} aria-hidden="true" />
             </button>
           </div>
         </div>
       </section>
 
-      {/* 3. 8-Tile Checkerboard Showcase (All Devices Optimised) */}
-      <section className="hl-inner-section is-tinted" aria-label="How we craft spaces">
+      {/* 3. OUR EXPERTISE — 4 Content Cards */}
+      <section className="hl-inner-section is-tinted" aria-labelledby="about-expertise-heading">
         <div className="hl-container">
-          <div className="hl-checker-shell">
-            <div className="hl-checker-grid">
-              {CHECKERBOARD_TILES.map((tile) =>
-                tile.kind === "photo" ? (
-                  <div
-                    key={tile.id}
-                    className={`hl-checker-tile hl-checker-photo ${tile.orderClass}`}
-                  >
-                    <img
-                      src={tile.image}
-                      alt={tile.alt}
-                      loading="eager"
-                      decoding="async"
-                    />
-                  </div>
-                ) : (
-                  <article
-                    key={tile.id}
-                    className={`hl-checker-tile hl-checker-card is-${tile.tone} ${tile.orderClass}`}
-                  >
-                    <h3 className="hl-checker-title">{tile.title}</h3>
-                    <div className="hl-checker-bottom">
-                      <p className="hl-checker-desc">{tile.desc}</p>
-                      <button
-                        type="button"
-                        className="hl-checker-link"
-                        onClick={() => openInquiry(tile.scope || "Full Home")}
-                      >
-                        More Information
-                      </button>
-                    </div>
-                  </article>
-                )
-              )}
-            </div>
+          <div className="hl-about-section-head">
+            <span className="hl-about-kicker">OUR EXPERTISE</span>
+            <h2 id="about-expertise-heading" className="hl-about-title">
+              Expertise That Goes Beyond Design.
+            </h2>
+            <p className="hl-about-section-sub">
+              At Mitjen Interiors, advanced technology and custom-built solutions
+              come together to turn complex interior requirements into precisely
+              crafted results.
+            </p>
+          </div>
+
+          <div className="hl-about-expertise-grid">
+            {ABOUT_EXPERTISE.map((item) => (
+              <article key={item.num} className="hl-about-expertise-card">
+                <span className="hl-about-expertise-num">{item.num}.</span>
+                <h3 className="hl-about-expertise-title">{item.title}</h3>
+                <p className="hl-about-expertise-desc">{item.desc}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 4. Material Craftsmanship Gallery */}
+      {/* 4. WHAT DRIVES MITJEN INTERIORS — 3-Slot Vision, Mission & Core Values */}
+      <section className="hl-inner-section" aria-labelledby="about-vmv-heading">
+        <div className="hl-container">
+          <div className="hl-about-section-head is-centered">
+            <span className="hl-about-kicker">WHAT DRIVES MITJEN INTERIORS</span>
+            <h2 id="about-vmv-heading" className="hl-about-title">
+              Our Vision, Mission &amp; Core Values
+            </h2>
+          </div>
+
+          <div className="hl-about-vmv-grid">
+            <article className="hl-about-vmv-card">
+              <span className="hl-about-vmv-kicker">01 · Purpose</span>
+              <h3 className="hl-about-vmv-title">Our Vision</h3>
+              <p className="hl-about-vmv-text">
+                To become a recognised name in the interior design industry
+                through distinctive spaces, progressive ideas and consistently
+                high standards of execution.
+              </p>
+            </article>
+
+            <article className="hl-about-vmv-card is-dark">
+              <span className="hl-about-vmv-kicker">02 · Direction</span>
+              <h3 className="hl-about-vmv-title">Our Mission</h3>
+              <p className="hl-about-vmv-text">
+                To transform client requirements into well-planned interiors by
+                combining creative design, technical capabilities and efficient
+                project execution.
+              </p>
+            </article>
+
+            <article className="hl-about-vmv-card">
+              <span className="hl-about-vmv-kicker">03 · Principles</span>
+              <h3 className="hl-about-vmv-title">Our Core Values</h3>
+              <ul className="hl-about-vmv-list">
+                {CORE_VALUES.map((val) => (
+                  <li key={val.label}>
+                    <strong>{val.label}:</strong> {val.desc}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Mid-Page Consultation Band */}
+      <section className="hl-inner-section is-tinted" aria-label="Discuss your interior ideas">
+        <div className="hl-container">
+          <div className="hl-about-mid-cta">
+            <div>
+              <h2 className="hl-about-mid-cta-title">Have ideas in Mind?</h2>
+              <p className="hl-about-mid-cta-copy">
+                Let&apos;s discuss your ideas, understand your requirements and
+                find the right way to bring your ideas to life.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="hl-btn-primary"
+              onClick={() => openInquiry("Full Home")}
+            >
+              <span>GET IN TOUCH</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. THE DETAILS DEFINE THE RESULT. */}
+      <section className="hl-inner-section" aria-labelledby="about-details-heading">
+        <div className="hl-container">
+          <div className="hl-about-section-head">
+            <span className="hl-about-kicker">Craftsmanship Standards</span>
+            <h2 id="about-details-heading" className="hl-about-title">
+              THE DETAILS DEFINE THE RESULT.
+            </h2>
+            <p className="hl-about-section-sub">
+              Every finished interior reflects a series of carefully considered
+              elements. From custom-built features to surface finishes, each
+              detail contributes to the overall look, function and character of
+              the space.
+            </p>
+          </div>
+
+          <div className="hl-about-details-grid">
+            {DETAILS_DEFINE_RESULT.map((item) => (
+              <article key={item.tag} className="hl-about-detail-card">
+                <span className="hl-about-detail-tag">{item.tag}</span>
+                <h3 className="hl-about-detail-title">{item.title}</h3>
+                <p className="hl-about-detail-desc">{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Material Craftsmanship Gallery */}
       <MaterialsGallery />
 
-      {/* 5. Featured Projects Showcase */}
+      {/* 8. Featured Projects Showcase */}
       <ProjectsReflectOurRange />
 
-      {/* 5.5 Client Testimonials */}
+      {/* 9. Client Testimonials */}
       <section className="hl-inner-section hl-about-testimonials-section" aria-labelledby="about-testimonials-heading">
         <div className="hl-container">
           <div className="hl-about-testimonials-head">
@@ -319,8 +339,18 @@ export default function About() {
               What Our Clients Say
             </h2>
             <p className="hl-about-testimonials-sub">
-              Homeowners, retail founders, and corporate teams share their experience working with Mitjen Interiors.
+              Homeowners, retail founders, and corporate teams share their
+              experience working with Mitjen Interiors.
             </p>
+            <a
+              href="https://share.google/SUvplv2D2t80IsGfI"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hl-about-google-link"
+            >
+              <span>View Google Profile &amp; Reviews</span>
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
           </div>
 
           <div className="hl-about-testimonials-grid">
@@ -346,8 +376,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* 6. Shared Architectural CTA Banner */}
-      <ArchitecturalCtaBanner />
+      {/* 10. Shared Architectural CTA Banner */}
+      <ArchitecturalCtaBanner title="Let's Bring Your Dream Space to Life with Mitjen" />
     </main>
   );
 }

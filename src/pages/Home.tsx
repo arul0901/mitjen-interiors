@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import {
   CATEGORY_GRIDS,
-  END_TO_END_SOLUTIONS,
   ESTIMATE_CARDS,
   HERO_MEDIA,
   HERO_SLIDES,
@@ -64,28 +63,28 @@ export default function Home() {
   const commercialSpaces = [
     {
       num: "01",
-      tag: "Retail & Showrooms",
-      title: "Flagship Retail Boutiques",
-      shortDesc: "Travertine plinths, fluted oak shelving & display lighting",
-      desc: "Honed stone display plinths, custom fluted oak fixtures, and architectural lighting designed to elevate customer dwell time.",
+      tag: "RESIDENTIAL INTERIORS",
+      title: "Homes That Reflect Your Lifestyle",
+      shortDesc: "Thoughtfully designed homes · Comfort, functionality & style",
+      desc: "Thoughtfully designed homes that bring comfort, functionality and personal style together.",
       image: commercialRetailImg,
-      to: "/services/commercial-interior-design",
+      to: "/services/residential-interior-design",
     },
     {
       num: "02",
-      tag: "Cafés & Lounges",
-      title: "Boutique Hospitality",
-      shortDesc: "Veined marble counters, timber ceilings & banquette seating",
-      desc: "Monolithic marble bars, acoustic timber ceilings, and inviting banquette seating engineered for memorable guest experiences.",
+      tag: "COMMERCIAL INTERIORS",
+      title: "Spaces That Strengthen Your Brand",
+      shortDesc: "Distinctive business spaces · Elevated customer experiences",
+      desc: "Distinctive business spaces that reflect your brand and enhance customer experiences.",
       image: commercialHospitalityImg,
       to: "/services/commercial-interior-design",
     },
     {
       num: "03",
-      tag: "Offices & Boardrooms",
-      title: "Corporate Workspaces",
-      shortDesc: "Acoustic walnut panelling & frameless glass suites",
-      desc: "Acoustic walnut panelling, ergonomic executive suites, and frameless glass meeting rooms delivered on tight timelines.",
+      tag: "CORPORATE INTERIORS",
+      title: "Workspaces Designed for Business",
+      shortDesc: "Professional workspaces · Functionality, collaboration & productivity",
+      desc: "Professional workspaces designed for functionality, collaboration and productivity.",
       image: commercialCorporateImg,
       to: "/services/corporate-interior-design",
     },
@@ -108,9 +107,6 @@ export default function Home() {
 
   const roomsSection = CATEGORY_GRIDS[0];
   const bentoRooms = roomsSection.items.slice(0, 5);
-  const spacesSection = CATEGORY_GRIDS[1];
-  const solutionsRow1 = END_TO_END_SOLUTIONS.slice(0, 5);
-  const solutionsRow2 = END_TO_END_SOLUTIONS.slice(5, 10);
 
   return (
     <main className="hl-page" ref={pageRef}>
@@ -168,49 +164,46 @@ export default function Home() {
           <div className="hl-about-grid">
             <div className="hl-about-copy">
               <span className="hl-about-kicker" data-arch-anim="left">
-                Coimbatore · Interior Design &amp; Execution
+                About Mitjen Interiors · Coimbatore
               </span>
               <h2
                 id="about-mitjen-heading"
                 className="hl-about-title"
                 data-arch-anim="up"
               >
-                About Mitjen Interiors
+                Interior Designers in Coimbatore
               </h2>
               <p className="hl-about-lead" data-arch-anim="up" data-arch-delay="0.06">
-                Led by V. Saravana Kumar, Mitjen Interiors is a Coimbatore-based interior design and turnkey execution studio creating thoughtful spaces for homes, retail showrooms, and corporate workplaces.
-              </p>
-              <p className="hl-about-body" data-arch-anim="up" data-arch-delay="0.12">
-                With over 15 years of brand experience and 2,000+ completed projects, we bring together practical space planning, 2D and 3D visualisation, custom furniture crafted with German machinery and CNC capabilities, and coordinated turnkey delivery.
+                Mitjen Interiors brings thoughtful design, creative ideas and skilled execution together to create spaces that look exceptional, work beautifully and feel uniquely yours. With over 15 years of experience, we focus on quality, precision and attention to detail in every project.
               </p>
 
               <div className="hl-about-stats" data-arch-anim="stagger">
                 <div className="hl-about-stat" data-arch-item>
                   <strong>15+ Years</strong>
-                  <span>Brand Experience</span>
+                  <span>Of Experience</span>
                 </div>
                 <div className="hl-about-stat" data-arch-item>
                   <strong>2,000+</strong>
-                  <span>Projects Handled</span>
+                  <span>Projects</span>
                 </div>
                 <div className="hl-about-stat" data-arch-item>
-                  <strong>2D / 3D &amp; CNC</strong>
-                  <span>German Machinery</span>
+                  <strong>German CNC</strong>
+                  <span>Precision Detailing</span>
                 </div>
               </div>
 
               <div className="hl-about-actions" data-arch-anim="up" data-arch-delay="0.18">
-                <Link to="/about" className="hl-about-btn-primary">
-                  <span>Explore Our Studio</span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
                 <button
                   type="button"
-                  onClick={() => openInquiry("Home — About Mitjen Consultation")}
-                  className="hl-about-btn-outline"
+                  onClick={() => openInquiry("Home — Get In Touch")}
+                  className="hl-about-btn-primary"
                 >
-                  Book a Consultation
+                  <span>GET IN TOUCH</span>
+                  <ArrowRight size={16} aria-hidden="true" />
                 </button>
+                <Link to="/about" className="hl-about-btn-outline">
+                  Explore Our Studio
+                </Link>
               </div>
             </div>
 
@@ -234,11 +227,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Why Choose Us */}
+      {/* 2. What Makes Our Craft Stand Out */}
       <section className="hl-why-section" aria-labelledby="why-choose-heading">
         <div className="hl-container">
           <h2 id="why-choose-heading" className="hl-section-title hl-center" data-arch-anim="up">
-            Why Choose Us
+            What Makes Our Craft Stand Out.
           </h2>
           <div className="hl-why-grid" data-arch-anim="stagger">
             {WHY_CHOOSE_ITEMS.map((item, idx) => {
@@ -276,7 +269,7 @@ export default function Home() {
         <div className="hl-container">
           <div className="arch-rooms-header">
             <p className="arch-rooms-kicker" data-arch-anim="left">
-              Crafted for Everyday Living
+              Every space has a purpose. We bring it to life through thoughtful design and practical solutions.
             </p>
             <h2
               id={`grid-${roomsSection.id}`}
@@ -284,8 +277,8 @@ export default function Home() {
               data-arch-anim="up"
               data-arch-delay="0.1"
             >
-              <span className="arch-rooms-heading-top">Interiors For</span>
-              <span className="arch-rooms-heading-bot">Every Room</span>
+              <span className="arch-rooms-heading-top">Spaces That Bring</span>
+              <span className="arch-rooms-heading-bot">Ideas to Life</span>
             </h2>
           </div>
 
@@ -330,11 +323,11 @@ export default function Home() {
 
      
 
-      {/* 4. Get an Estimate */}
+      {/* 4. Share Requirements & Plan Your Project */}
       <section className="hl-estimate-section" aria-labelledby="estimate-heading">
         <div className="hl-container">
           <h2 id="estimate-heading" className="hl-section-title hl-center" data-arch-anim="up">
-            Get an estimate for your Home.
+            Start Your Interior Project
           </h2>
           <div className="hl-estimate-grid">
             {ESTIMATE_CARDS.map((card, idx) => (
@@ -372,7 +365,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. From Design to Move-In — Cinematic 3D infinite gallery */}
+      {/* 5. Our Design Approach — Cinematic 3D infinite gallery */}
       <CinematicGallery
         items={MOVE_IN_STEPS.map((step) => ({
           id: `move-in-${step.step}`,
@@ -383,10 +376,10 @@ export default function Home() {
           alt: step.alt,
           href: "/contact",
         }))}
-        eyebrow="A considered journey"
-        title="From Design to"
-        highlight="Move-In"
-        description="Every decision, from first sketch to final handover, is shaped with clarity and intent."
+        eyebrow="Our Design Approach"
+        title="From First Idea to"
+        highlight="Final Detail"
+        description="Every stage from smart space planning to precision finishing is shaped with clarity and intent."
         headingId="movein-gallery-heading"
         hint="Drag through the process"
       />
@@ -428,7 +421,7 @@ export default function Home() {
           <div className="arch-rooms-header" style={{ marginBottom: 28 }}>
             <div>
               <p className="arch-rooms-kicker" data-arch-anim="left">
-                Built For Brand &amp; Experience
+                INTERIORS FOR LIVING, BUSINESS &amp; WORK
               </p>
               <h2
                 id="commercial-home-heading"
@@ -436,8 +429,8 @@ export default function Home() {
                 data-arch-anim="up"
                 data-arch-delay="0.1"
               >
-                <span className="arch-rooms-heading-top">Commercial</span>{" "}
-                <span className="arch-rooms-heading-bot">Spaces</span>
+                <span className="arch-rooms-heading-top">Every Space Has</span>{" "}
+                <span className="arch-rooms-heading-bot">Its Own Signature</span>
               </h2>
             </div>
             <button
@@ -445,9 +438,9 @@ export default function Home() {
               className="hl-btn-primary"
               data-arch-anim="right"
               data-arch-delay="0.16"
-              onClick={() => openInquiry("Commercial")}
+              onClick={() => openInquiry("Consultation")}
             >
-              <span>Plan a Commercial Space</span>
+              <span>Connect Now</span>
               <ArrowRight size={16} aria-hidden="true" />
             </button>
           </div>
@@ -540,11 +533,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. End-to-End Interior Solutions — 2-Line Opposite Smooth Marquee */}
+      {/* 7. Spaces That Bring Ideas to Life — 2-Line Opposite Smooth Marquee */}
       <section className="hl-solutions-section" aria-labelledby="solutions-heading">
         <div className="hl-container">
           <h2 id="solutions-heading" className="hl-section-title hl-center" data-arch-anim="up">
-            End-to-end interior solutions
+            Spaces That Bring Ideas to Life
           </h2>
         </div>
 
@@ -552,7 +545,18 @@ export default function Home() {
           {/* Line 1: Smoothly scrolling RIGHT */}
           <div className="hl-marquee-row">
             <div className="hl-marquee-track is-right">
-              {[...solutionsRow1, ...solutionsRow1].map((item, idx) => {
+              {[
+                { id: "sp-1", label: "Modular Kitchens" },
+                { id: "sp-2", label: "Bedroom Interiors" },
+                { id: "sp-3", label: "Showrooms" },
+                { id: "sp-4", label: "Cafeteria Interiors" },
+                { id: "sp-5", label: "Meeting & Conference Rooms" },
+                { id: "sp-6", label: "Corporate Reception Areas" },
+                { id: "sp-1b", label: "Modular Kitchens" },
+                { id: "sp-2b", label: "Bedroom Interiors" },
+                { id: "sp-3b", label: "Showrooms" },
+                { id: "sp-4b", label: "Cafeteria Interiors" },
+              ].map((item, idx) => {
                 const Icon = SOLUTION_ICONS[idx % 5];
                 return (
                   <Link
@@ -574,7 +578,18 @@ export default function Home() {
           {/* Line 2: Smoothly scrolling LEFT */}
           <div className="hl-marquee-row">
             <div className="hl-marquee-track is-left">
-              {[...solutionsRow2, ...solutionsRow2].map((item, idx) => {
+              {[
+                { id: "sp2-1", label: "Corporate Reception Areas" },
+                { id: "sp2-2", label: "Meeting & Conference Rooms" },
+                { id: "sp2-3", label: "Cafeteria Interiors" },
+                { id: "sp2-4", label: "Showrooms" },
+                { id: "sp2-5", label: "Bedroom Interiors" },
+                { id: "sp2-6", label: "Modular Kitchens" },
+                { id: "sp2-1b", label: "Corporate Reception Areas" },
+                { id: "sp2-2b", label: "Meeting & Conference Rooms" },
+                { id: "sp2-3b", label: "Cafeteria Interiors" },
+                { id: "sp2-4b", label: "Showrooms" },
+              ].map((item, idx) => {
                 const Icon = SOLUTION_ICONS[5 + (idx % 5)];
                 return (
                   <Link
@@ -596,15 +611,15 @@ export default function Home() {
       </section>
 
       {/* 8. Closing Consultation Banner */}
-      {/* <section className="hl-closing-section" aria-label="Meet a designer">
+      <section className="hl-closing-section" aria-label="Connect with Mitjen Interiors">
         <div className="hl-container hl-closing-inner">
           <div data-arch-anim="left">
-            <h2 className="hl-closing-title">
-              Confused Between Styles, Layouts, and Costs?
-            </h2>
-            <p className="hl-closing-sub">
-              Book a free 3D design session and itemised estimate.
+            <p className="hl-about-kicker" style={{ marginBottom: 6 }}>
+              Little Details. Lasting Impressions.
             </p>
+            <h2 className="hl-closing-title">
+              Let&apos;s Bring Your Dream Space to Life with Mitjen
+            </h2>
           </div>
           <button
             type="button"
@@ -613,14 +628,20 @@ export default function Home() {
             data-arch-delay="0.15"
             onClick={() => openInquiry("Full Home")}
           >
-            <span>Meet a Designer</span>
+            <span>Connect Now</span>
             <ArrowRight size={16} aria-hidden="true" />
           </button>
         </div>
-      </section> */}
+      </section>
 
       {/* 8. Architectural CTA Banner */}
-      <ArchitecturalCtaBanner />
+      <ArchitecturalCtaBanner
+        title="CRAFTING TIMELESS SPACES ACROSS COIMBATORE"
+        ctaLabel="Book a Consultation"
+        ctaTo="/contact"
+        secondaryLabel="Call now"
+        secondaryHref="tel:+919444328555"
+      />
     </main>
   );
 }
