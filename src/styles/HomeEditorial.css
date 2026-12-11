@@ -5564,7 +5564,9 @@
 }
 
 .hl-about-expertise-card {
-  background: linear-gradient(135deg, #fffdf8 0%, #f5eedb 100%);
+  background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 45%, #EFE8CE 85%, #FAF8F0 100%);
+  background-size: 240% 240%;
+  animation: hlServiceGoldWave 12s ease infinite;
   border: 1px solid rgba(181, 152, 51, 0.28);
   border-top: 3px solid #b59833;
   border-radius: 14px;
@@ -5614,7 +5616,9 @@
 }
 
 .hl-about-vmv-card {
-  background: #ffffff;
+  background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 45%, #EFE8CE 85%, #FAF8F0 100%);
+  background-size: 240% 240%;
+  animation: hlServiceGoldWave 12s ease infinite;
   border: 1px solid rgba(181, 152, 51, 0.28);
   border-radius: 16px;
   padding: 28px 24px;
@@ -5625,7 +5629,9 @@
 }
 
 .hl-about-vmv-card.is-dark {
-  background: linear-gradient(135deg, #1b1a17 0%, #2b271d 100%);
+  background: linear-gradient(45deg, #171614 0%, #2a2417 45%, #3a301a 75%, #171614 100%);
+  background-size: 240% 240%;
+  animation: hlServiceGoldWave 12s ease infinite;
   border-color: rgba(181, 152, 51, 0.45);
   color: #f6f2e8;
 }
@@ -5689,7 +5695,9 @@
 
 /* Mid-Page CTA ("Have ideas in Mind?") */
 .hl-about-mid-cta {
-  background: linear-gradient(135deg, #171614 0%, #2a2518 100%);
+  background: linear-gradient(45deg, #171614 0%, #2a2417 45%, #3a301a 75%, #171614 100%);
+  background-size: 240% 240%;
+  animation: hlServiceGoldWave 12s ease infinite;
   border: 1px solid rgba(181, 152, 51, 0.36);
   border-radius: 18px;
   padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px);
@@ -5717,30 +5725,115 @@
   color: #d6cfc0;
 }
 
-/* THE DETAILS DEFINE THE RESULT. (4 Cards) */
-.hl-about-details-grid {
+/* THE DETAILS DEFINE THE RESULT. (Sticky Editorial Split + 4 Architectural Rows) */
+.hl-details-split {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
 }
 
-.hl-about-detail-card {
-  background: linear-gradient(135deg, #ffffff 0%, #f8f3e4 100%);
-  border: 1px solid rgba(181, 152, 51, 0.28);
-  border-radius: 14px;
-  padding: 26px 24px;
+.hl-details-intro {
+  position: sticky;
+  top: 112px;
+}
+
+.hl-details-rule {
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, #b59833 0%, rgba(181, 152, 51, 0.15) 100%);
+  margin: 22px 0 24px;
+}
+
+.hl-details-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
+}
+
+.hl-detail-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 24px 24px;
+  border-radius: 16px;
+  background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 45%, #EFE8CE 85%, #FAF8F0 100%);
+  background-size: 240% 240%;
+  animation: hlServiceGoldWave 12s ease infinite;
+  border: 1px solid rgba(181, 152, 51, 0.28);
+  border-left: 4px solid #b59833;
   box-shadow: 0 10px 26px rgba(20, 20, 20, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hl-detail-row:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(181, 152, 51, 0.14);
+  border-color: #b59833;
+}
+
+.hl-detail-row.is-accent {
+  background: linear-gradient(45deg, #171614 0%, #2a2417 45%, #3a301a 75%, #171614 100%);
+  background-size: 240% 240%;
+  animation: hlServiceGoldWave 12s ease infinite;
+  border-color: rgba(181, 152, 51, 0.45);
+  border-left: 4px solid #d8bf68;
+}
+
+.hl-detail-row-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hl-detail-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(181, 152, 51, 0.14);
+  border: 1px solid rgba(181, 152, 51, 0.35);
+  color: #8a7222;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hl-detail-row.is-accent .hl-detail-icon-box {
+  background: rgba(216, 191, 104, 0.14);
+  border-color: rgba(216, 191, 104, 0.42);
+  color: #d8bf68;
+}
+
+.hl-detail-num {
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(138, 114, 34, 0.55);
+}
+
+.hl-detail-row.is-accent .hl-detail-num {
+  color: rgba(216, 191, 104, 0.72);
+}
+
+.hl-detail-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .hl-about-detail-tag {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #8a7222;
+}
+
+.hl-detail-row.is-accent .hl-about-detail-tag {
+  color: #d8bf68;
 }
 
 .hl-about-detail-title {
@@ -5752,11 +5845,19 @@
   line-height: 1.2;
 }
 
+.hl-detail-row.is-accent .hl-about-detail-title {
+  color: #d8bf68 !important;
+}
+
 .hl-about-detail-desc {
   margin: 0;
   font-size: 0.93rem;
   line-height: 1.64;
   color: #454038;
+}
+
+.hl-detail-row.is-accent .hl-about-detail-desc {
+  color: #dcd5c6;
 }
 
 .hl-about-google-link {
@@ -5788,11 +5889,302 @@
   .hl-about-vmv-grid {
     grid-template-columns: 1fr;
   }
+  .hl-details-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hl-details-intro {
+    position: static;
+  }
 }
 
 @media (max-width: 680px) {
-  .hl-about-expertise-grid,
-  .hl-about-details-grid {
+  .hl-about-expertise-grid {
     grid-template-columns: 1fr;
+  }
+  .hl-detail-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 20px 18px;
+  }
+  .hl-detail-row-rail {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   About Page — Reference-Style Speech-Bubble Review Carousel + 45deg Live Gold Gradient
+   -------------------------------------------------------------------------- */
+@keyframes hlReviewGoldWave {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.hl-about-testimonials-top-center {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.hl-review-split {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.hl-review-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.hl-review-big-quote {
+  color: rgba(181, 152, 51, 0.55);
+}
+
+.hl-review-intro-title {
+  margin: 0;
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: #141414;
+}
+
+.hl-review-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.hl-review-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(181, 152, 51, 0.35);
+  background: #ffffff;
+  color: #141414;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.hl-review-nav-btn:hover:not(:disabled) {
+  background: rgba(181, 152, 51, 0.14);
+  border-color: #b59833;
+}
+
+.hl-review-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.hl-review-progress-track {
+  flex: 1;
+  height: 2px;
+  background: rgba(181, 152, 51, 0.24);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hl-review-progress-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #8a7222 0%, #b59833 100%);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.hl-review-track {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 6px 4px 14px;
+  scrollbar-width: none;
+}
+
+.hl-review-track::-webkit-scrollbar {
+  display: none;
+}
+
+.hl-review-slide {
+  flex: 0 0 calc((100% - 28px) / 2.25);
+  min-width: 280px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+
+.hl-review-bubble {
+  position: relative;
+  flex: 1;
+  border-radius: 14px;
+  padding: 20px 22px 22px;
+  min-height: 196px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 14px;
+  background: linear-gradient(45deg, #fffdf8 0%, #f5ebd0 35%, #e8d5a0 65%, #fffcf3 100%);
+  background-size: 260% 260%;
+  animation: hlReviewGoldWave 10s ease-in-out infinite;
+  border: 1px solid rgba(181, 152, 51, 0.32);
+  box-shadow: 0 14px 32px rgba(20, 20, 20, 0.06);
+  margin-bottom: 18px;
+}
+
+.hl-review-bubble-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hl-review-bubble-quote-mark {
+  color: rgba(181, 152, 51, 0.45);
+  flex-shrink: 0;
+}
+
+.hl-review-bubble::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  bottom: -13px;
+  width: 0;
+  height: 0;
+  border-top: 14px solid #efe0b8;
+  border-right: 16px solid transparent;
+  filter: drop-shadow(0 3px 2px rgba(20, 20, 20, 0.06));
+}
+
+.hl-review-quote {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: #2b2822;
+}
+
+.hl-review-quote.is-short {
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.26;
+  color: #171614;
+  text-align: center;
+  margin: auto 0;
+}
+
+.hl-review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 10px;
+}
+
+.hl-review-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #9c822a 0%, #b59833 50%, #d4b95e 100%);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(181, 152, 51, 0.28);
+}
+
+.hl-review-author-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hl-review-author-meta strong {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #141414;
+}
+
+.hl-review-author-meta span {
+  font-size: 0.78rem;
+  color: #6b6456;
+}
+
+@media (max-width: 900px) {
+  .hl-review-split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hl-review-slide {
+    flex: 0 0 82%;
+    min-width: 260px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Home Page Cards — Service Page Live 45deg Gold Gradient
+   -------------------------------------------------------------------------- */
+@keyframes hlServiceGoldWave {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hl-about-stat,
+.hl-estimate-card,
+.hl-comm-tab,
+.hl-metric-card {
+  background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 45%, #EFE8CE 85%, #FAF8F0 100%);
+  background-size: 240% 240%;
+  animation: hlServiceGoldWave 12s ease infinite;
+}
+
+.hl-about-stat:hover,
+.hl-estimate-card:hover,
+.hl-comm-tab:hover {
+  background: linear-gradient(45deg, #FAF8F0 0%, #F3ECD6 48%, #E6DCBA 100%);
+  background-size: 200% 200%;
+  animation-duration: 4.5s;
+}
+
+.hl-comm-tab.is-active {
+  background: linear-gradient(45deg, #FBF7EB 0%, #F3E9C9 50%, #E8D59C 100%);
+  background-size: 220% 220%;
+  animation: hlServiceGoldWave 8s ease infinite;
+  border-color: #B59833;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-about-stat,
+  .hl-estimate-card,
+  .hl-comm-tab,
+  .hl-comm-tab.is-active {
+    animation: none;
   }
 }
