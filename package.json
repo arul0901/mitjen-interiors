@@ -20,12 +20,17 @@
     "framer-motion": "^14.14.0",
     "gsap": "^3.15.1",
     "lucide-react": "^1.72.0",
+    "mysql2": "^3.26.6",
+    "nodemailer": "^10.6.6",
+    "pg": "^8.23.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.0.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "~5.7.2",
     "vite": "^6.0.5"

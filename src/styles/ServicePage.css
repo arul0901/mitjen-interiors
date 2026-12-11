@@ -33,9 +33,10 @@
 }
 
 .arch-serv-hero-minimal {
-  min-height: clamp(210px, 26vh, 290px);
-  padding-top: calc(96px + env(safe-area-inset-top, 0px));
-  padding-bottom: clamp(28px, 3.8vh, 44px);
+  min-height: clamp(200px, 24vh, 260px);
+  padding-top: calc(92px + env(safe-area-inset-top, 0px));
+  padding-bottom: clamp(28px, 3.6vh, 40px);
+  border-bottom: 2px solid rgba(181, 152, 51, 0.5);
 }
 
 .arch-serv-hero-bg {
@@ -73,7 +74,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 20px;
+  gap: 12px;
 }
 
 .arch-serv-hero-top {
@@ -166,14 +167,24 @@
 
 .arch-serv-hero-title-clean {
   font-family: var(--font-heading, 'Playfair Display', serif);
-  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
   font-weight: 500;
   color: #f5f2ec;
   line-height: 1.18;
   letter-spacing: -0.015em;
   margin: 0;
   max-width: 960px;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.48);
+}
+
+.arch-serv-hero-title-clean::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin: 14px auto 0;
+  border-radius: 2px;
+  background: #B59833;
 }
 
 .arch-serv-hero-sub {

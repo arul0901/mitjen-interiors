@@ -246,58 +246,7 @@ export const CATEGORY_GRIDS: CategoryGridSection[] = [
       },
     ],
   },
-  {
-    id: "spaces",
-    title: "Spaces We Craft",
-    seeAllHref: "/projects",
-    items: [
-      {
-        id: "space-study",
-        title: "Home Office & Study",
-        tag: "Built-in timber shelving & desk",
-        src: roomStudy768,
-        srcSet: `${roomStudy480} 480w, ${roomStudy768} 768w, ${roomStudy1280} 1280w`,
-        alt: "Quiet home office study with floor-to-ceiling timber shelving",
-        href: "/projects",
-      },
-      {
-        id: "space-foyer",
-        title: "Sculptural Foyer",
-        tag: "Fluted teak console & travertine bench",
-        src: spaceFoyer768,
-        srcSet: `${spaceFoyer480} 480w, ${spaceFoyer768} 768w, ${spaceFoyer1280} 1280w`,
-        alt: "Contemporary residence foyer with fluted teak console and travertine bench",
-        href: "/projects",
-      },
-      {
-        id: "space-open-living",
-        title: "Open Living–Dining",
-        tag: "Teak screen & travertine lounge",
-        src: heroDesktop768,
-        srcSet: `${heroDesktop480} 480w, ${heroDesktop768} 768w, ${heroDesktop1280} 1280w`,
-        alt: "Open living-dining interior framed by fluted teak partition",
-        href: "/projects",
-      },
-      {
-        id: "space-media",
-        title: "Bespoke Media Lounge",
-        tag: "Vertical walnut slats & floating console",
-        src: spaceMedia768,
-        srcSet: `${spaceMedia480} 480w, ${spaceMedia768} 768w, ${spaceMedia1280} 1280w`,
-        alt: "Luxury living lounge with vertical walnut slat wall and recessed LED lighting",
-        href: "/projects",
-      },
-      {
-        id: "space-powder",
-        title: "Monolithic Stone Bath",
-        tag: "Carved travertine basin & backlit mirror",
-        src: spacePowder768,
-        srcSet: `${spacePowder480} 480w, ${spacePowder768} 768w, ${spacePowder1280} 1280w`,
-        alt: "Monolithic travertine vanity with fluted teak cabinetry and arched backlit mirror",
-        href: "/projects",
-      },
-    ],
-  },
+
 ];
 
 export const ESTIMATE_CARDS = [

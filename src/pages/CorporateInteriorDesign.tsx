@@ -1,11 +1,8 @@
 import React from 'react';
 import { SERVICES_DATA } from '../data/servicesData';
-import { EDITORIAL_PROJECTS } from '../data/editorialProjectsData';
 import { ServicePageTemplate } from '../components/ServicePageTemplate';
 
 export const CorporateInteriorDesign: React.FC = () => {
-  const featuredCorporate =
-    EDITORIAL_PROJECTS.find((p) => p.category === 'Corporate') ?? EDITORIAL_PROJECTS[0];
   const baseData = SERVICES_DATA['corporate-interior-design'];
   const data = {
     ...baseData,
@@ -488,14 +485,14 @@ export const CorporateInteriorDesign: React.FC = () => {
         'Explore selected corporate interior projects by Mitjen Interiors to understand the design approach, space planning and interior details used across different office environments.',
       ],
       featuredProject: {
-        title: featuredCorporate.title,
-        propertyType: `${featuredCorporate.projectType} · ${featuredCorporate.city}`,
+        title: 'Corporate Office & Executive Workspace',
+        propertyType: 'Corporate Office · Coimbatore',
         rooms:
-          featuredCorporate.gallery.map((g) => g.space).filter(Boolean).join(', ') ||
-          featuredCorporate.scope,
-        description: featuredCorporate.description,
-        image: featuredCorporate.coverImage,
-        link: '/projects?category=Corporate',
+          'Reception & Waiting Area, Employee Workstations, Management Cabins, Conference Room, Collaboration Area & Pantry',
+        description:
+          'Designed in Coimbatore to unite a welcoming reception area, organised employee workstations, acoustically balanced meeting and conference rooms, management cabins, and custom office joinery with coordinated lighting and finishes.',
+        image: '/images/Corporate/Corporate1.jpeg',
+        link: '/projects',
         ctaText: 'Explore Our Corporate Interior Work',
       },
       outro: [],

@@ -392,11 +392,6 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({
 
         <div className="arch-serv-hero-inner">
           <div className="arch-serv-hero-top">
-            <span className="arch-serv-pill">
-              <span className="arch-serv-pill-dot" />
-              <span>MITJEN INTERIORS · {data.category.toUpperCase()} PRACTICE</span>
-            </span>
-
             <Breadcrumbs
               items={[
                 { label: 'Home', path: '/' },

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Quote, Star } from "lucide-react";
 import AboutAtelierHero from "../components/AboutAtelierHero";
 import MaterialsGallery from "../components/MaterialsGallery";
 import ProjectsReflectOurRange from "../components/ProjectsReflectOurRange/ProjectsReflectOurRange";
@@ -12,6 +12,41 @@ import roomWardrobe1280 from "../assets/home/room-wardrobe-1280.webp";
 import spaceFoyer1280 from "../assets/home/space-foyer-1280.webp";
 import commercialHospitalityImg from "../assets/home/commercial-hospitality.jpg";
 import "../styles/HomeEditorial.css";
+
+interface TestimonialCardItem {
+  id: string;
+  quote: string;
+  name: string;
+  project: string;
+  category: string;
+}
+
+const ABOUT_TESTIMONIALS: TestimonialCardItem[] = [
+  {
+    id: "t-1",
+    quote:
+      "The 2D layouts and 3D visualisations helped us see every wardrobe, ceiling detail, and lighting angle before site work started. Execution was well coordinated and delivered with clean finishing.",
+    name: "Prithvi R.",
+    project: "Royal Nesto, Neelambur · Coimbatore",
+    category: "Residential Villa",
+  },
+  {
+    id: "t-2",
+    quote:
+      "Mitjen Interiors planned our showroom display zones and billing counter around actual customer movement. The custom joinery and lighting made our products stand out immediately.",
+    name: "Karthik S.",
+    project: "RS Puram · Coimbatore",
+    category: "Commercial Showroom",
+  },
+  {
+    id: "t-3",
+    quote:
+      "From reception and executive cabins to acoustically balanced conference rooms, the team handled both design and turnkey execution with clear communication at every milestone.",
+    name: "Aravind M.",
+    project: "Avinashi Road · Coimbatore",
+    category: "Corporate Office",
+  },
+];
 
 interface CheckerTile {
   id: string;
@@ -274,6 +309,42 @@ export default function About() {
 
       {/* 5. Featured Projects Showcase */}
       <ProjectsReflectOurRange />
+
+      {/* 5.5 Client Testimonials */}
+      <section className="hl-inner-section hl-about-testimonials-section" aria-labelledby="about-testimonials-heading">
+        <div className="hl-container">
+          <div className="hl-about-testimonials-head">
+            <span className="hl-about-kicker">Client Voices · Coimbatore</span>
+            <h2 id="about-testimonials-heading" className="hl-about-title">
+              What Our Clients Say
+            </h2>
+            <p className="hl-about-testimonials-sub">
+              Homeowners, retail founders, and corporate teams share their experience working with Mitjen Interiors.
+            </p>
+          </div>
+
+          <div className="hl-about-testimonials-grid">
+            {ABOUT_TESTIMONIALS.map((item) => (
+              <article key={item.id} className="hl-about-testimonial-card">
+                <div className="hl-about-testimonial-top">
+                  <span className="hl-about-testimonial-tag">{item.category}</span>
+                  <div className="hl-about-testimonial-stars" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, sIdx) => (
+                      <Star key={sIdx} size={14} fill="#b59833" stroke="#b59833" aria-hidden="true" />
+                    ))}
+                  </div>
+                </div>
+                <Quote size={22} className="hl-about-testimonial-quote-icon" aria-hidden="true" />
+                <p className="hl-about-testimonial-text">{item.quote}</p>
+                <div className="hl-about-testimonial-author">
+                  <strong>{item.name}</strong>
+                  <span>{item.project}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 6. Shared Architectural CTA Banner */}
       <ArchitecturalCtaBanner />

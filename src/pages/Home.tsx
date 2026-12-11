@@ -32,6 +32,7 @@ import ArchitecturalCtaBanner from "../components/ArchitecturalCtaBanner";
 import commercialRetailImg from "../assets/home/commercial-retail.jpg";
 import commercialHospitalityImg from "../assets/home/commercial-hospitality.jpg";
 import commercialCorporateImg from "../assets/home/commercial-corporate.jpg";
+import roomLiving1280 from "../assets/home/room-living-1280.webp";
 import CinematicGallery from "../components/CinematicGallery";
 import PhilosophyQuote from "../components/PhilosophyQuote";
 import { useInquiry } from "../context/useInquiry";
@@ -161,6 +162,78 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 1.5 About Mitjen Interiors */}
+      <section className="hl-about-section" aria-labelledby="about-mitjen-heading">
+        <div className="hl-container">
+          <div className="hl-about-grid">
+            <div className="hl-about-copy">
+              <span className="hl-about-kicker" data-arch-anim="left">
+                Coimbatore · Interior Design &amp; Execution
+              </span>
+              <h2
+                id="about-mitjen-heading"
+                className="hl-about-title"
+                data-arch-anim="up"
+              >
+                About Mitjen Interiors
+              </h2>
+              <p className="hl-about-lead" data-arch-anim="up" data-arch-delay="0.06">
+                Led by V. Saravana Kumar, Mitjen Interiors is a Coimbatore-based interior design and turnkey execution studio creating thoughtful spaces for homes, retail showrooms, and corporate workplaces.
+              </p>
+              <p className="hl-about-body" data-arch-anim="up" data-arch-delay="0.12">
+                With over 15 years of brand experience and 2,000+ completed projects, we bring together practical space planning, 2D and 3D visualisation, custom furniture crafted with German machinery and CNC capabilities, and coordinated turnkey delivery.
+              </p>
+
+              <div className="hl-about-stats" data-arch-anim="stagger">
+                <div className="hl-about-stat" data-arch-item>
+                  <strong>15+ Years</strong>
+                  <span>Brand Experience</span>
+                </div>
+                <div className="hl-about-stat" data-arch-item>
+                  <strong>2,000+</strong>
+                  <span>Projects Handled</span>
+                </div>
+                <div className="hl-about-stat" data-arch-item>
+                  <strong>2D / 3D &amp; CNC</strong>
+                  <span>German Machinery</span>
+                </div>
+              </div>
+
+              <div className="hl-about-actions" data-arch-anim="up" data-arch-delay="0.18">
+                <Link to="/about" className="hl-about-btn-primary">
+                  <span>Explore Our Studio</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => openInquiry("Home — About Mitjen Consultation")}
+                  className="hl-about-btn-outline"
+                >
+                  Book a Consultation
+                </button>
+              </div>
+            </div>
+
+            <div className="hl-about-media" data-arch-anim="up" data-arch-delay="0.1">
+              <div className="hl-about-img-frame">
+                <img
+                  src={roomLiving1280}
+                  width={1280}
+                  height={960}
+                  alt="Contemporary interior living space crafted by Mitjen Interiors in Coimbatore"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="hl-about-badge">
+                <span className="hl-about-badge-dot" aria-hidden="true" />
+                <span>Turnkey Residential, Commercial &amp; Corporate Interiors</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 2. Why Choose Us */}
       <section className="hl-why-section" aria-labelledby="why-choose-heading">
         <div className="hl-container">
@@ -255,69 +328,7 @@ export default function Home() {
       {/* 3b. Spaces We Craft — Matching 3-Column 5-Photo Bento Grid */}
       <PhilosophyQuote />
 
-      <section
-        className="arch-rooms-section arch-spaces-section"
-        aria-labelledby={`grid-${spacesSection.id}`}
-      >
-        <div className="hl-container">
-          <div className="arch-rooms-header">
-            <p className="arch-rooms-kicker" data-arch-anim="left">
-              Materiality &amp; Precision
-            </p>
-            <h2
-              id={`grid-${spacesSection.id}`}
-              className="arch-rooms-heading"
-              data-arch-anim="up"
-              data-arch-delay="0.1"
-            >
-              <span className="arch-rooms-heading-top">Spaces We</span>
-              <span className="arch-rooms-heading-bot">Craft</span>
-            </h2>
-            <Link
-              to={spacesSection.seeAllHref}
-              className="hl-see-all arch-rooms-see-all"
-              data-arch-anim="right"
-              data-arch-delay="0.16"
-            >
-              See All
-            </Link>
-          </div>
-
-          <div className="bento5-grid bento5-alt-grid" data-arch-anim="stagger">
-            {spacesSection.items.map((item, idx) => (
-              <Link
-                key={item.id}
-                to={item.href}
-                className={`bento5-tile is-slot-${idx + 1}`}
-                data-arch-item
-              >
-                <img
-                  src={item.src}
-                  srcSet={item.srcSet}
-                  sizes={
-                    idx === 0
-                      ? "(max-width: 767px) 94vw, 32vw"
-                      : "(max-width: 767px) 46vw, 32vw"
-                  }
-                  width={768}
-                  height={576}
-                  alt={item.alt}
-                  className="bento5-img"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="bento5-overlay">
-                  <span className="bento5-num">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="bento5-title">{item.title}</h3>
-                  <p className="bento5-sub">{item.tag}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+     
 
       {/* 4. Get an Estimate */}
       <section className="hl-estimate-section" aria-labelledby="estimate-heading">

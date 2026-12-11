@@ -1,11 +1,8 @@
 import React from 'react';
 import { SERVICES_DATA } from '../data/servicesData';
-import { EDITORIAL_PROJECTS } from '../data/editorialProjectsData';
 import { ServicePageTemplate } from '../components/ServicePageTemplate';
 
 export const CommercialInteriorDesign: React.FC = () => {
-  const featuredCommercial =
-    EDITORIAL_PROJECTS.find((p) => p.category === 'Commercial') ?? EDITORIAL_PROJECTS[0];
   const baseData = SERVICES_DATA['commercial-interior-design'];
   const data = {
     ...baseData,
@@ -449,14 +446,14 @@ export const CommercialInteriorDesign: React.FC = () => {
         'Explore selected commercial interior projects by Mitjen Interiors to see the design approach, spatial arrangements and interior details across different properties.',
       ],
       featuredProject: {
-        title: featuredCommercial.title,
-        propertyType: `${featuredCommercial.projectType} · ${featuredCommercial.city}`,
+        title: 'Commercial Showroom & Retail Interior',
+        propertyType: 'Commercial Showroom & Retail · Coimbatore',
         rooms:
-          featuredCommercial.gallery.map((g) => g.space).filter(Boolean).join(', ') ||
-          featuredCommercial.scope,
-        description: featuredCommercial.description,
-        image: featuredCommercial.coverImage,
-        link: '/projects?category=Commercial',
+          'Storefront & Reception, Product Display Galleries, Consultation Lounge, Billing Counter & Stock Storage',
+        description:
+          'Planned in Coimbatore with clear customer circulation, custom display plinths and shelving, high-CRI product presentation lighting, and commercial-grade laminates and joinery tailored for daily retail and showroom operations.',
+        image: '/images/Commercial/Commercial1.jpeg',
+        link: '/projects',
         ctaText: 'Explore Our Commercial Interior Work',
       },
       outro: [],

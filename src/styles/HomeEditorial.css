@@ -5221,3 +5221,308 @@
     align-items: flex-start;
   }
 }
+
+/* ============================================================================
+   ABOUT MITJEN INTERIORS SECTION (Home Page)
+   ============================================================================ */
+
+.hl-about-section {
+  padding: clamp(52px, 6.5vw, 88px) 0;
+  background: linear-gradient(180deg, #faf8f0 0%, #ffffff 100%);
+  border-bottom: 1px solid rgba(181, 152, 51, 0.16);
+}
+
+.hl-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.hl-about-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a7222;
+  margin-bottom: 10px;
+}
+
+.hl-about-title {
+  margin: 0 0 16px;
+  font-family: var(--font-heading, 'Playfair Display', Georgia, serif);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.16;
+  color: #141414;
+  letter-spacing: -0.015em;
+}
+
+.hl-about-lead {
+  margin: 0 0 12px;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+  color: #1f2328;
+  font-weight: 500;
+}
+
+.hl-about-body {
+  margin: 0 0 24px;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: #4b4840;
+}
+
+.hl-about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.hl-about-stat {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(181, 152, 51, 0.28);
+  border-top: 3px solid #b59833;
+  box-shadow: 0 6px 18px rgba(20, 20, 20, 0.04);
+}
+
+.hl-about-stat strong {
+  display: block;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #141414;
+  margin-bottom: 3px;
+}
+
+.hl-about-stat span {
+  display: block;
+  font-size: 0.78rem;
+  color: #6c6658;
+  letter-spacing: 0.02em;
+}
+
+.hl-about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hl-about-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #b59833;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hl-about-btn-primary:hover {
+  background: #9c822a;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(181, 152, 51, 0.26);
+}
+
+.hl-about-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(181, 152, 51, 0.5);
+  color: #141414;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.hl-about-btn-outline:hover {
+  border-color: #b59833;
+  background: #faf6e8;
+  transform: translateY(-2px);
+}
+
+.hl-about-media {
+  position: relative;
+}
+
+.hl-about-img-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(181, 152, 51, 0.32);
+  box-shadow: 0 22px 48px rgba(20, 20, 20, 0.12);
+  aspect-ratio: 4 / 3;
+}
+
+.hl-about-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hl-about-badge {
+  position: relative;
+  margin: -22px 18px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(181, 152, 51, 0.34);
+  box-shadow: 0 12px 28px rgba(20, 20, 20, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #141414;
+}
+
+.hl-about-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b59833;
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .hl-about-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 575px) {
+  .hl-about-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .hl-about-badge {
+    margin: -18px 10px 0;
+    font-size: 0.78rem;
+  }
+}
+
+/* ============================================================================
+   ABOUT PAGE TESTIMONIALS SECTION
+   ============================================================================ */
+
+.hl-about-testimonials-section {
+  background: linear-gradient(180deg, #ffffff 0%, #faf8f0 100%);
+  padding: clamp(54px, 6.5vw, 88px) 0;
+  border-top: 1px solid rgba(181, 152, 51, 0.16);
+}
+
+.hl-about-testimonials-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto clamp(28px, 4vw, 44px);
+}
+
+.hl-about-testimonials-sub {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #555046;
+}
+
+.hl-about-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hl-about-testimonial-card {
+  background: #ffffff;
+  border: 1px solid rgba(181, 152, 51, 0.28);
+  border-top: 3px solid #b59833;
+  border-radius: 14px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 28px rgba(20, 20, 20, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hl-about-testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: #b59833;
+  box-shadow: 0 18px 36px rgba(181, 152, 51, 0.14);
+}
+
+.hl-about-testimonial-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.hl-about-testimonial-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a7222;
+  background: rgba(181, 152, 51, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.hl-about-testimonial-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.hl-about-testimonial-quote-icon {
+  color: rgba(181, 152, 51, 0.45);
+  margin-bottom: 10px;
+}
+
+.hl-about-testimonial-text {
+  margin: 0 0 20px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #36332c;
+  flex: 1;
+}
+
+.hl-about-testimonial-author {
+  padding-top: 14px;
+  border-top: 1px solid rgba(181, 152, 51, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hl-about-testimonial-author strong {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #141414;
+}
+
+.hl-about-testimonial-author span {
+  font-size: 0.8rem;
+  color: #6b6456;
+}
+
+@media (max-width: 960px) {
+  .hl-about-testimonials-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
