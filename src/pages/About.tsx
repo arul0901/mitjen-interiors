@@ -194,8 +194,8 @@ export default function About() {
         image={heroSlide5}
         imageAlt="Grand contemporary villa foyer and lounge by Mitjen Interiors"
         ctaLabel="GET IN TOUCH"
-        secondaryLabel="OUR STORY"
-        secondaryTo="#our-story"
+        secondaryLabel="Connect Now"
+        secondaryTo="/contact"
         pillars={[]}
       />
 
@@ -217,11 +217,7 @@ export default function About() {
               Experience That Shapes Every Detail.
             </h2>
             <p className="hl-story-copy">
-              Mitjen Interiors brings over 15 years of industry experience to
-              interior design and execution. Led by V. Saravana Kumar, the
-              company combines creative thinking, technical expertise and
-              skilled craftsmanship to create interiors with purpose and
-              character.
+             Led by V. Saravana Kumar, Mitjen Interiors has built its presence in the interior industry over 15+ years. With more than 2,000 projects completed, the company continues to expand its capabilities and deliver interior solutions shaped by diverse project requirements.
             </p>
 
             <div className="hl-metrics-strip">
