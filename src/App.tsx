@@ -1,5 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { Component, type ErrorInfo, type ReactNode, useEffect } from "react";
+import { Component, type ErrorInfo, type ReactNode, useEffect, useLayoutEffect } from "react";
 import { InquiryProvider } from "./context/InquiryContext";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -26,6 +26,20 @@ import NotFound from "./pages/NotFound";
 
 function LegacyPageEffects() {
   const location = useLocation();
+
+  // Reset scroll synchronously before child route effects initialize ScrollTriggers.
+  useLayoutEffect(() => {
+    if (!location.hash) {
+      const legacyWindow = window as Window & {
+        lenisInstance?: { scrollTo: (target: number, options?: { immediate?: boolean }) => void };
+      };
+      if (legacyWindow.lenisInstance) {
+        legacyWindow.lenisInstance.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    }
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {

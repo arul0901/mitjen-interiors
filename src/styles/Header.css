@@ -18,18 +18,18 @@ header#hd {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(10, 10, 10, 0.94);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(26, 26, 26, 0.08);
-  color: #1a1a1a;
+  border-bottom: 1px solid rgba(181, 152, 51, 0.24);
+  color: #ffffff;
   transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 header#hd.solid {
-  background: #ffffff;
-  border-bottom-color: rgba(26, 26, 26, 0.12);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  background: #0a0a0a;
+  border-bottom-color: rgba(181, 152, 51, 0.32);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
 /* Brand Vector Logo */
@@ -68,7 +68,7 @@ header#hd.solid {
 .header-search-btn {
   background: transparent;
   border: none;
-  color: #1a1a1a;
+  color: #ffffff;
   width: 40px;
   height: 40px;
   display: inline-flex;
@@ -81,8 +81,8 @@ header#hd.solid {
 }
 
 .header-search-btn:hover {
-  background: rgba(26, 26, 26, 0.06);
-  color: #8c6d4a;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e6c687;
   transform: scale(1.05);
 }
 
@@ -144,7 +144,7 @@ nav#nav {
 
 nav#nav .nav-desktop-link {
   text-decoration: none;
-  color: #1a1a1a;
+  color: #ffffff;
   font-size: 0.88rem;
   font-family: var(--font-subheading, 'Manrope', sans-serif);
   font-weight: 500;
@@ -206,11 +206,11 @@ nav#nav .nav-desktop-link.on::after {
   left: 50%;
   transform: translateX(-50%) translateY(8px);
   width: 330px;
-  background: #ffffff;
-  border: 1px solid #e6e6e6;
+  background: #121212;
+  border: 1px solid rgba(181, 152, 51, 0.28);
   border-radius: 12px;
   padding: 14px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -237,7 +237,7 @@ nav#nav .nav-desktop-link.on::after {
   font-weight: 700;
   margin-bottom: 8px;
   padding-bottom: 6px;
-  border-bottom: 1px solid #eeeeee;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .header-dropdown-item {
@@ -250,7 +250,7 @@ nav#nav .nav-desktop-link.on::after {
 
 .header-dropdown-item:hover,
 .header-dropdown-item.is-active {
-  background-color: #f7f7f7;
+  background-color: rgba(255, 255, 255, 0.07);
 }
 
 .dropdown-item-header {
@@ -270,30 +270,30 @@ nav#nav .nav-desktop-link.on::after {
   font-family: var(--font-subheading, 'Manrope', sans-serif);
   font-size: 0.85rem;
   font-weight: 600;
-  color: #222222;
+  color: #ffffff;
   transition: color 0.2s ease;
 }
 
 .header-dropdown-item:hover .dropdown-item-title {
-  color: #e71c24;
+  color: #e6c687;
 }
 
 .dropdown-item-desc {
   font-family: var(--font-body, 'DM Sans', sans-serif);
   font-size: 0.72rem;
-  color: #666666;
+  color: rgba(255, 255, 255, 0.72);
   margin: 3px 0 0;
   line-height: 1.35;
 }
 
 .header-dropdown-divider {
   height: 1px;
-  background: #eeeeee;
+  background: rgba(255, 255, 255, 0.1);
   margin: 6px 0;
 }
 
 .header-dropdown-footer {
-  border-top: 1px dashed #e0e0e0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.16);
   margin-top: 4px;
   padding-top: 8px;
 }
@@ -312,14 +312,14 @@ nav#nav .nav-desktop-link.on::after {
 /* Hamburger Menu Button */
 .burger {
   display: none;
-  background: rgba(26, 26, 26, 0.05);
-  border: 1px solid rgba(26, 26, 26, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   width: 44px;
   height: 44px;
   padding: 0;
   cursor: pointer;
-  color: #1a1a1a;
+  color: #ffffff;
   position: relative;
   justify-content: center;
   align-items: center;
@@ -383,8 +383,8 @@ nav#nav .nav-desktop-link.on::after {
   header#hd {
     height: 64px;
     padding: 0 18px;
-    background: rgba(255, 255, 255, 0.96);
-    border-bottom: 1px solid rgba(26, 26, 26, 0.08);
+    background: rgba(10, 10, 10, 0.96);
+    border-bottom: 1px solid rgba(181, 152, 51, 0.24);
   }
 
   /* When menu is open, the header bar stays pinned at top — NEVER 100dvh! */

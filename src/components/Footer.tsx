@@ -237,14 +237,10 @@ export default function Footer() {
             <span className="mitjen-footer-wordmark">MITJEN INTERIORS</span>
           </div>
 
-          {/* 4. Bottom Legal & Coordinates Bar */}
+          {/* 4. Bottom Legal Bar */}
           <div className="mitjen-footer-bottom">
             <div className="mitjen-footer-copyright">
               &copy; {new Date().getFullYear()} <strong>Mitjen Interiors</strong>. All rights reserved.
-            </div>
-
-            <div className="mitjen-footer-coords">
-              11.0221° N, 77.0220° E &bull; CBE / BLR
             </div>
 
             <div className="mitjen-footer-bottom-links">

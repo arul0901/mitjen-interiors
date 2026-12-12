@@ -59,75 +59,126 @@ export function useArchitecturalReveal(containerRef: RefObject<HTMLElement | nul
           const getDelay = (el: HTMLElement) =>
             Number(el.getAttribute("data-arch-delay") || 0);
 
+          const cleanups: Array<() => void> = [];
+          const pendingReveals = new Map<Element, () => void>();
+
+          const triggerReveal = (el: Element) => {
+            const reveal = pendingReveals.get(el);
+            if (!reveal) return;
+            pendingReveals.delete(el);
+            observer?.unobserve(el);
+            reveal();
+          };
+
+          const observer =
+            typeof IntersectionObserver !== "undefined"
+              ? new IntersectionObserver(
+                  (entries) => {
+                    entries.forEach((entry) => {
+                      if (
+                        entry.isIntersecting ||
+                        entry.boundingClientRect.top < window.innerHeight * 0.96
+                      ) {
+                        triggerReveal(entry.target);
+                      }
+                    });
+                  },
+                  {
+                    rootMargin: "0px 0px -4% 0px",
+                    threshold: 0.01,
+                  }
+                )
+              : null;
+
+          const registerReveal = (el: Element, revealFn: () => void) => {
+            if (!observer) {
+              revealFn();
+              return;
+            }
+            pendingReveals.set(el, revealFn);
+            observer.observe(el);
+          };
+
           root.querySelectorAll<HTMLElement>("[data-arch-anim='left']").forEach((el) => {
-            gsap.from(el, {
-              x: -distX,
-              opacity: 0.08,
-              duration: 1.1,
-              delay: getDelay(el),
-              ease: "power3.out",
-              clearProps: "transform,opacity",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 92%",
-                once: true,
-              },
+            gsap.set(el, { x: -distX, opacity: 0.08 });
+            registerReveal(el, () => {
+              gsap.to(el, {
+                x: 0,
+                opacity: 1,
+                duration: 1.1,
+                delay: getDelay(el),
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+              });
             });
           });
 
           root.querySelectorAll<HTMLElement>("[data-arch-anim='right']").forEach((el) => {
-            gsap.from(el, {
-              x: distX,
-              opacity: 0.08,
-              duration: 1.1,
-              delay: getDelay(el),
-              ease: "power3.out",
-              clearProps: "transform,opacity",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 92%",
-                once: true,
-              },
+            gsap.set(el, { x: distX, opacity: 0.08 });
+            registerReveal(el, () => {
+              gsap.to(el, {
+                x: 0,
+                opacity: 1,
+                duration: 1.1,
+                delay: getDelay(el),
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+              });
             });
           });
 
           root.querySelectorAll<HTMLElement>("[data-arch-anim='up']").forEach((el) => {
-            gsap.from(el, {
-              y: distY,
-              opacity: 0.08,
-              duration: 1.05,
-              delay: getDelay(el),
-              ease: "power3.out",
-              clearProps: "transform,opacity",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 92%",
-                once: true,
-              },
+            gsap.set(el, { y: distY, opacity: 0.08 });
+            registerReveal(el, () => {
+              gsap.to(el, {
+                y: 0,
+                opacity: 1,
+                duration: 1.05,
+                delay: getDelay(el),
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+              });
             });
           });
 
           root.querySelectorAll<HTMLElement>("[data-arch-anim='stagger']").forEach((group) => {
             const items = group.querySelectorAll<HTMLElement>("[data-arch-item]");
             if (!items.length) return;
-            gsap.from(items, {
-              y: isMobile ? 16 : 32,
-              opacity: 0.08,
-              duration: 0.95,
-              stagger: 0.12,
-              delay: getDelay(group),
-              ease: "power3.out",
-              clearProps: "transform,opacity",
-              scrollTrigger: {
-                trigger: group,
-                start: "top 92%",
-                once: true,
-              },
+            gsap.set(items, { y: isMobile ? 16 : 32, opacity: 0.08 });
+            registerReveal(group, () => {
+              gsap.to(items, {
+                y: 0,
+                opacity: 1,
+                duration: 0.95,
+                stagger: 0.12,
+                delay: getDelay(group),
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+              });
             });
           });
+
+          const checkVisibleReveals = () => {
+            const thresholdY = window.innerHeight * 0.96;
+            Array.from(pendingReveals.keys()).forEach((el) => {
+              if (el.getBoundingClientRect().top < thresholdY) {
+                triggerReveal(el);
+              }
+            });
+          };
+
+          const rafId = window.requestAnimationFrame(checkVisibleReveals);
+          const fallbackTimer = window.setTimeout(checkVisibleReveals, 300);
+
+          cleanups.push(() => {
+            window.cancelAnimationFrame(rafId);
+            window.clearTimeout(fallbackTimer);
+            observer?.disconnect();
+            pendingReveals.clear();
+          });
+
           // 5. GSAP "Uno Reverse" Hover Choreography on Why Choose Us boxes
           // Default: photo + scrim + white typography visible; Hover: fades to clean light architectural card
-          const cleanups: Array<() => void> = [];
           root.querySelectorAll<HTMLElement>("[data-why-card]").forEach((card) => {
             const img = card.querySelector<HTMLElement>(".hl-why-bg-img");
             const scrim = card.querySelector<HTMLElement>(".hl-why-scrim");
