@@ -75,7 +75,7 @@
 }
 
 .corporate-desk-heading {
-  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: clamp(2.2rem, 3.4vw, 3.2rem);
   font-weight: 400;
   line-height: 1.1;
@@ -93,7 +93,7 @@
 
 .corporate-desk-lead {
   margin: 0;
-  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-size: clamp(0.92rem, 1.1vw, 1.02rem);
   line-height: 1.68;
   color: rgba(36, 37, 34, 0.78);
@@ -258,7 +258,7 @@
 }
 
 .corporate-desk-card-title {
-  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: clamp(1.35rem, 1.7vw, 1.75rem);
   font-weight: 400;
   line-height: 1.15;
@@ -269,7 +269,7 @@
 
 .corporate-desk-card-desc {
   margin: 0 0 0.95rem 0;
-  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-size: 0.88rem;
   line-height: 1.62;
   color: rgba(36, 37, 34, 0.82);
@@ -277,7 +277,7 @@
 }
 
 .corporate-desk-materials {
-  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-size: 0.76rem;
   line-height: 1.6;
   color: rgba(36, 37, 34, 0.72);
@@ -317,7 +317,7 @@
 }
 
 .corporate-desk-cta-heading {
-  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: clamp(1.4rem, 1.8vw, 1.85rem);
   font-weight: 400;
   line-height: 1.15;
@@ -328,7 +328,7 @@
 
 .corporate-desk-cta-desc {
   margin: 0.35rem 0 0 0;
-  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-size: 0.88rem;
   color: rgba(36, 37, 34, 0.85);
   line-height: 1.55;
@@ -444,7 +444,7 @@
   }
 
   .corporate-mobile-heading {
-    font-family: var(--font-heading, 'Cormorant Garamond', serif);
+    font-family: var(--font-heading, "Cormorant Garamond", serif);
     font-size: clamp(2.1rem, 7.8vw, 2.75rem);
     font-weight: 400;
     line-height: 1.1;
@@ -455,7 +455,7 @@
   }
 
   .corporate-mobile-intro-desc {
-    font-family: var(--font-body, 'DM Sans', sans-serif);
+    font-family: var(--font-body, "Manrope", sans-serif);
     font-size: 0.90rem;
     line-height: 1.6;
     color: #4A4D46;
@@ -588,7 +588,7 @@
   }
 
   .corporate-mobile-card-title {
-    font-family: var(--font-heading, 'Cormorant Garamond', serif);
+    font-family: var(--font-heading, "Cormorant Garamond", serif);
     font-size: clamp(1.35rem, 5.2vw, 1.65rem);
     font-weight: 400;
     line-height: 1.2;
@@ -626,7 +626,7 @@
   }
 
   .corporate-mobile-card-desc {
-    font-family: var(--font-body, 'DM Sans', sans-serif);
+    font-family: var(--font-body, "Manrope", sans-serif);
     font-size: 0.84rem;
     line-height: 1.52;
     color: rgba(255, 255, 255, 0.88);
@@ -705,7 +705,7 @@
   }
 
   .corporate-mobile-complete-text {
-    font-family: var(--font-body, 'DM Sans', sans-serif);
+    font-family: var(--font-body, "Manrope", sans-serif);
     font-size: 0.86rem;
     line-height: 1.55;
     color: #3E423A;
@@ -755,7 +755,7 @@
   }
 
   .corporate-mobile-consult-text h4 {
-    font-family: var(--font-heading, 'Cormorant Garamond', serif);
+    font-family: var(--font-heading, "Cormorant Garamond", serif);
     font-size: clamp(1.25rem, 4.6vw, 1.45rem);
     font-weight: 400;
     color: #FAF8F5 !important;
@@ -765,7 +765,7 @@
   }
 
   .corporate-mobile-consult-text p {
-    font-family: var(--font-body, 'DM Sans', sans-serif);
+    font-family: var(--font-body, "Manrope", sans-serif);
     font-size: 0.84rem;
     line-height: 1.52;
     color: rgba(250, 248, 245, 0.76);

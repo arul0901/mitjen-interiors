@@ -102,7 +102,7 @@
 }
 
 .lt-thumb-btn:focus-visible {
-  outline: 2px solid #B59833;
+  outline: 2px solid var(--color-primary, #5B4632);
   outline-offset: 4px;
 }
 
@@ -177,7 +177,7 @@
 }
 
 .lt-close-btn:focus-visible {
-  outline: 2px solid #B59833;
+  outline: 2px solid var(--color-primary, #5B4632);
   outline-offset: 2px;
 }
 
@@ -215,7 +215,7 @@
 }
 
 .lt-nav-btn:focus-visible {
-  outline: 2px solid #B59833;
+  outline: 2px solid var(--color-primary, #5B4632);
   outline-offset: 2px;
 }
 
@@ -327,7 +327,7 @@
   }
 
   .lt-thumb-btn[aria-pressed='true'] {
-    outline: 2px solid #B59833;
+    outline: 2px solid var(--color-primary, #5B4632);
     outline-offset: 2px;
   }
 

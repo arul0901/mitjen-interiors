@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import App from "./App";
+import "./styles/tokens.css";
 import "./styles/migration.css";
 import "./styles/content-sections.css";
 import "./styles/SiteTheme.css";

@@ -37,13 +37,25 @@ export function useArchitecturalReveal(containerRef: RefObject<HTMLElement | nul
           const heroLeft = root.querySelector<HTMLElement>("[data-arch-hero='left']");
           const heroRight = root.querySelector<HTMLElement>("[data-arch-hero='right']");
           if (heroLeft) {
-            gsap.from(heroLeft, {
-              x: -distX,
-              opacity: 0.1,
-              duration: 1.15,
-              ease: "power3.out",
-              clearProps: "transform,opacity",
-            });
+            const heroLines = heroLeft.querySelectorAll<HTMLElement>(".hl-hero-h1 > span");
+            if (heroLines.length) {
+              gsap.from(heroLines, {
+                y: isMobile ? 22 : 42,
+                opacity: 0.08,
+                duration: 1.2,
+                stagger: 0.14,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+              });
+            } else {
+              gsap.from(heroLeft, {
+                x: -distX,
+                opacity: 0.1,
+                duration: 1.15,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+              });
+            }
           }
           if (heroRight) {
             gsap.from(heroRight, {
@@ -194,14 +206,14 @@ export function useArchitecturalReveal(containerRef: RefObject<HTMLElement | nul
                 icon,
                 {
                   backgroundColor: "transparent",
-                  color: "#B59833",
+                  color: "#C8792C",
                   scale: 1.08,
                   duration: 0.4,
                   ease: "power3.out",
                 },
                 0
               )
-              .to(title, { color: "#222222", duration: 0.4, ease: "power2.out" }, 0);
+              .to(title, { color: "#241810", duration: 0.4, ease: "power2.out" }, 0);
 
             const onEnter = () => tl.play();
             const onLeave = () => tl.reverse();
@@ -248,8 +260,8 @@ export function useArchitecturalReveal(containerRef: RefObject<HTMLElement | nul
               .to(
                 iconWrap,
                 {
-                  backgroundColor: "#B59833",
-                  color: "#ffffff",
+                  backgroundColor: "#C8792C",
+                  color: "#F8F3EA",
                   scale: 1.12,
                   duration: 0.35,
                   ease: "power3.out",

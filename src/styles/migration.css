@@ -121,7 +121,7 @@ h1, h2, h3, h4, h5, h6, p, a, span, li, button, input, textarea {
     height: 100% !important;
     height: 100dvh !important;
     background: #171717 !important;
-    background-color: #171717 !important;
+    background-color: var(--color-text-dark, #241810) !important;
     color: #ffffff !important;
     z-index: 1060 !important;
     padding: 24px 20px 30px !important;
@@ -928,7 +928,7 @@ a, button, [role="button"] {
 .cs_philosophy_desc {
   font-size: 15px;
   line-height: 1.65;
-  color: #555555;
+  color: var(--color-text-muted, #5B4632);
   margin-bottom: 20px;
   flex: 1;
 }
@@ -1178,7 +1178,7 @@ a, button, [role="button"] {
   top: 0;
   bottom: 0;
   width: 2px;
-  background-color: #ffffff;
+  background-color: var(--color-bg-light, #F8F3EA);
   z-index: 4;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
   transform: translateX(-50%);
@@ -1202,7 +1202,7 @@ a, button, [role="button"] {
   height: 46px;
   border-radius: 50%;
   background: var(--accent-color, #c89d66);
-  color: #171717;
+  color: var(--color-text-dark, #241810);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1240,7 +1240,7 @@ a, button, [role="button"] {
 .cs_ba_badge_after {
   right: 20px;
   background: rgba(200, 157, 102, 0.9);
-  color: #171717;
+  color: var(--color-text-dark, #241810);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1309,7 +1309,7 @@ a, button, [role="button"] {
 
 .cs_ba_nav_btn:hover {
   background: var(--accent-color, #c89d66);
-  color: #171717;
+  color: var(--color-text-dark, #241810);
 }
 
 .cs_ba_nav_btn svg {
@@ -1474,7 +1474,7 @@ a, button, [role="button"] {
 .cs_pano_tour_btn:hover,
 .cs_pano_tour_btn.is-active {
   background: var(--accent-color, #c89d66);
-  color: #171717;
+  color: var(--color-text-dark, #241810);
   border-color: var(--accent-color, #c89d66);
 }
 
@@ -1562,7 +1562,7 @@ a, button, [role="button"] {
 
 .cs_pano_ctrl_btn:hover {
   background: var(--accent-color, #c89d66);
-  color: #171717;
+  color: var(--color-text-dark, #241810);
 }
 
 .cs_pano_summary_bar {
@@ -1676,7 +1676,7 @@ a, button, [role="button"] {
    Reference Feature 3: Disciplines of Form & Space
 ====================================================== */
 .cs_disciplines_section {
-  background-color: #ffffff;
+  background-color: var(--color-bg-light, #F8F3EA);
   padding: 110px 0;
   position: relative;
 }
@@ -1796,7 +1796,7 @@ a, button, [role="button"] {
   bottom: 16px;
   right: 16px;
   background: rgba(255, 255, 255, 0.9);
-  color: #171717;
+  color: var(--color-text-dark, #241810);
   font-size: 11px;
   font-weight: 700;
   padding: 4px 10px;
@@ -1827,7 +1827,7 @@ a, button, [role="button"] {
 .cs_discipline_desc {
   font-size: 14px;
   line-height: 1.65;
-  color: #555555;
+  color: var(--color-text-muted, #5B4632);
   margin-bottom: 20px;
   flex: 1;
 }
@@ -1967,24 +1967,10 @@ a, button, [role="button"] {
 
 
 /* ==========================================================================
-   Global 4-Font Architectural Typography System
-   1. Primary Headings (H1-H6): Cormorant Garamond (400, 500, 600)
-   2. Subheadings & Navigation: Manrope (400, 500, 600, 700)
-   3. Body Content, Buttons, Forms: DM Sans (400, 500, 600, 700)
-   4. Special Typography, Stats, Identifiers: Bebas Neue (400)
+   Global 2-Font Architectural Typography System
+   1. Primary Headings (H1-H6): Bodoni Moda (400, 500, 600)
+   2. Subheadings, Navigation, Body, Buttons, Forms: Manrope (400, 500, 600, 700)
    ========================================================================== */
-
-:root {
-  --font-heading: 'Cormorant Garamond', Georgia, serif;
-  --font-subheading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-special: 'Bebas Neue', 'Impact', sans-serif;
-
-  --primary-font: var(--font-heading);
-  --secondary-font: var(--font-body);
-  --font-architectural: var(--font-subheading);
-  --font-content: var(--font-body);
-}
 
 /* 1. Base Headings (H1 - H6) & Editorial Headings */
 h1, h2, h3, h4, h5, h6,
@@ -2000,44 +1986,51 @@ h1, h2, h3, h4, h5, h6,
 .cs_banner_title,
 .cs_about_title {
   font-family: var(--font-heading) !important;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-weight: var(--heading-weight, 400);
+  letter-spacing: var(--heading-tracking, -0.035em);
+  line-height: var(--heading-leading, 1.02);
   text-wrap: balance;
-  color: var(--primary-color, #171717);
+  color: var(--color-text-dark, #241810);
 }
 
 h1, .cs_hero_title {
-  font-size: clamp(34px, 4.8vw, 56px) !important;
-  line-height: 1.1 !important;
+  font-size: clamp(32px, 4.2vw, 52px) !important;
+  line-height: 1.08 !important;
   font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
 }
 
-/* Page Header Banners — Pristine High-Contrast White Text */
+/* Page Header Banners — Champagne Gold Editorial Serif on Dark Espresso */
 .cs_page_header_title,
 .cs_page_header_style_1 .cs_page_header_title,
 .cs_page_header_style_1 h1 {
-  font-family: var(--font-heading, 'Cormorant Garamond', serif) !important;
-  font-size: clamp(38px, 5.5vw, 68px) !important;
-  line-height: 1.1 !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.04em !important;
-  color: #ffffff !important;
-  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.9), 0 4px 48px rgba(0, 0, 0, 0.75) !important;
+  font-family: var(--font-editorial-display, "Bodoni Moda", serif) !important;
+  font-size: var(--text-page-title) !important;
+  line-height: 1.04 !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: uppercase;
+  color: var(--color-secondary, #F4D9A0) !important;
+  text-shadow: 0 2px 28px rgba(36, 24, 16, 0.9), 0 4px 48px rgba(36, 24, 16, 0.75) !important;
 }
 
 .cs_page_header_style_1 {
   position: relative;
-  background-color: #0b0e11 !important;
+  background-color: var(--color-bg-dark, #241810) !important;
 }
 
 .cs_page_header_style_1 .cs_overlay {
-  background: linear-gradient(180deg, rgba(11, 14, 17, 0.78) 0%, rgba(11, 14, 17, 0.55) 50%, rgba(11, 14, 17, 0.88) 100%) !important;
-  opacity: 0.75 !important;
+  background: linear-gradient(180deg, rgba(36, 24, 16, 0.82) 0%, rgba(36, 24, 16, 0.56) 50%, rgba(36, 24, 16, 0.9) 100%) !important;
+  opacity: 0.82 !important;
 }
 
 .cs_page_header_style_1 .breadcrumb-item,
 .cs_page_header_style_1 .breadcrumb-item a {
-  color: rgba(255, 255, 255, 0.85) !important;
+  font-family: var(--font-body) !important;
+  font-size: var(--text-label) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(248, 243, 234, 0.86) !important;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
 }
 
@@ -2222,7 +2215,7 @@ select,
 .cs_some_spaces_section .cs_section_title,
 .cs_skills_layout_1 .cs_section_title {
   color: #1C1A17 !important;
-  font-family: var(--font-heading, 'Cormorant Garamond', serif) !important;
+  font-family: var(--font-heading, "Cormorant Garamond", serif) !important;
 }
 
 .cs_exceptional_living_section .cs_section_title .word_inner,
@@ -2264,7 +2257,7 @@ select,
 
 /* Card titles and text in OUR PROJECTS */
 .cs_some_spaces_section .cs_card_style_6 {
-  background-color: #FFFFFF !important;
+  background-color: var(--color-bg-light, #F8F3EA) !important;
   border: 1px solid rgba(139, 115, 85, 0.2) !important;
 }
 
@@ -2294,7 +2287,7 @@ select,
 }
 
 .cs_some_spaces_section .cs_card_style_6 .cs_btn_style_1 .cs_btn_icon {
-  background-color: #FFFFFF !important;
+  background-color: var(--color-bg-light, #F8F3EA) !important;
   color: #8B7355 !important;
 }
 

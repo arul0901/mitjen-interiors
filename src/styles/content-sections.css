@@ -12,7 +12,7 @@
   --ink: #1A1A1A;
   --muted: #6B635B;
   --line: #E3DCD3;
-  --font-display: var(--font-heading, 'Cormorant Garamond', serif);
+  --font-display: var(--font-heading, "Cormorant Garamond", serif);
   --section-shadow: 0 12px 40px -12px rgba(60, 40, 20, 0.08);
   --card-shadow: 0 6px 24px -8px rgba(60, 40, 20, 0.06);
   --card-hover-shadow: 0 16px 40px -12px rgba(60, 40, 20, 0.12);
@@ -22,7 +22,7 @@
 .bespoke-section-wrapper {
   background-color: var(--page);
   color: var(--ink);
-  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   padding: clamp(32px, 4vw, 52px) 0;
   width: 100%;
   box-sizing: border-box;
@@ -91,7 +91,7 @@
 }
 
 .bespoke-desc {
-  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-size: 0.85rem;
   line-height: 1.5;
   color: var(--muted);
@@ -125,10 +125,10 @@
   gap: 8px;
   height: 44px;
   padding: 0 24px;
-  background-color: #1A1A1A;
+  background-color: var(--color-bg-dark, #241810);
   color: #FFFFFF !important;
   border-radius: 9999px;
-  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -343,7 +343,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background-color: #FFFFFF;
+  background-color: var(--color-bg-light, #F8F3EA);
   box-shadow: 0 4px 14px rgba(60, 40, 20, 0.08);
   display: flex;
   align-items: center;
@@ -410,7 +410,7 @@
 }
 
 .bespoke-card-copy {
-  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-size: 0.835rem;
   line-height: 1.48;
   color: var(--muted);
@@ -446,7 +446,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-size: 0.795rem;
   line-height: 1.3;
   color: var(--ink);
@@ -747,7 +747,7 @@
 }
 
 .bespoke-service-card-copy {
-  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-size: 0.825rem;
   color: rgba(255, 255, 255, 0.90);
   line-height: 1.38;
@@ -944,7 +944,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background-color: #FFFFFF;
+  background-color: var(--color-bg-light, #F8F3EA);
   box-shadow: 0 3px 14px rgba(30, 20, 10, 0.16);
   display: flex;
   align-items: center;
@@ -1107,7 +1107,7 @@
 }
 
 .bespoke-why-choose-title {
-  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-family: var(--font-display, "Cormorant Garamond", serif);
   font-size: clamp(1.85rem, 3.4vw, 2.6rem);
   font-weight: 400;
   line-height: 1.15;
@@ -1121,7 +1121,7 @@
 }
 
 .bespoke-why-choose-subtitle {
-  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-size: clamp(0.85rem, 1.2vw, 0.95rem);
   line-height: 1.55;
   color: var(--muted);
@@ -1224,7 +1224,7 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background-color: #FAF8F5;
+  background-color: var(--color-bg-surface, #FBF8F2);
   border: 1px solid rgba(139, 115, 85, 0.22);
   display: flex;
   align-items: center;
@@ -1247,7 +1247,7 @@
 
 .bespoke-why-choose-card:hover .bespoke-why-choose-icon-badge {
   transform: scale(1.08);
-  background-color: #FFFFFF;
+  background-color: var(--color-bg-light, #F8F3EA);
 }
 
 .bespoke-why-choose-card-meta {
@@ -1286,7 +1286,7 @@
 }
 
 .bespoke-why-choose-card-title {
-  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-family: var(--font-display, "Cormorant Garamond", serif);
   font-size: clamp(1.22rem, 1.5vw, 1.38rem);
   font-weight: 600;
   color: var(--ink);
@@ -1302,7 +1302,7 @@
 }
 
 .bespoke-why-choose-card-text {
-  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-size: 0.835rem;
   line-height: 1.55;
   color: var(--muted);
@@ -1370,7 +1370,7 @@
 }
 
 .bespoke-why-choose-footer-quote-mark {
-  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-family: var(--font-display, "Cormorant Garamond", serif);
   font-size: 2.2rem;
   line-height: 0.8;
   color: var(--accent);
@@ -1384,7 +1384,7 @@
 }
 
 .bespoke-why-choose-footer-quote {
-  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-family: var(--font-display, "Cormorant Garamond", serif);
   font-size: clamp(0.95rem, 1.25vw, 1.1rem);
   font-style: italic;
   line-height: 1.4;

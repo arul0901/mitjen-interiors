@@ -89,8 +89,8 @@
 
 .portfolio-filter button:hover { color: var(--portfolio-ink); }
 .portfolio-filter button[aria-pressed='true'] {
-  border-color: #B59833;
-  background: linear-gradient(45deg, #A3882D 0%, #B59833 45%, #C4AC5C 72%, #B59833 100%);
+  border-color: var(--color-primary, #5B4632);
+  background: linear-gradient(45deg, #A3882D 0%, var(--color-primary, #5B4632) 45%, #C4AC5C 72%, var(--color-primary, #5B4632) 100%);
   background-size: 220% 220%;
   animation: portfolioGoldWave 8s ease infinite;
   color: #ffffff;

@@ -37,8 +37,8 @@ export default function NotFound() {
           >
             <defs>
               <linearGradient id="fallLampBeam" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#b59833" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#b59833" stopOpacity="0" />
+                <stop offset="0%" stopColor="#C8792C" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="#C8792C" stopOpacity="0" />
               </linearGradient>
             </defs>
 
@@ -49,7 +49,7 @@ export default function NotFound() {
                 y1="0"
                 x2="210"
                 y2="46"
-                stroke="#181715"
+                stroke="#241810"
                 strokeWidth="2"
               />
               <polygon
@@ -59,8 +59,8 @@ export default function NotFound() {
               />
               <path
                 d="M190 62 C190 48, 230 48, 230 62 Z"
-                fill="#b59833"
-                stroke="#181715"
+                fill="#C8792C"
+                stroke="#241810"
                 strokeWidth="2"
               />
               <circle
@@ -78,7 +78,7 @@ export default function NotFound() {
               y="148"
               textAnchor="middle"
               className="hl-fall-num"
-              fill="#b59833"
+              fill="#C8792C"
             >
               4
             </text>
@@ -89,14 +89,14 @@ export default function NotFound() {
                 cx="210"
                 cy="38"
                 r="3"
-                fill="#181715"
+                fill="#241810"
               />
               <line
                 x1="210"
                 y1="41"
                 x2="210"
                 y2="68"
-                stroke="#181715"
+                stroke="#241810"
                 strokeWidth="1.5"
                 strokeDasharray="3 3"
               />
@@ -105,7 +105,7 @@ export default function NotFound() {
                 y="148"
                 textAnchor="middle"
                 className="hl-fall-num"
-                fill="#181715"
+                fill="#241810"
               >
                 0
               </text>
@@ -122,7 +122,7 @@ export default function NotFound() {
                 y="148"
                 textAnchor="middle"
                 className="hl-fall-num"
-                fill="#b59833"
+                fill="#C8792C"
               >
                 4
               </text>
@@ -133,7 +133,7 @@ export default function NotFound() {
               {/* Pot */}
               <polygon
                 points="356,192 380,192 376,214 360,214"
-                fill="#181715"
+                fill="#241810"
               />
               <rect
                 x="354"
@@ -146,7 +146,7 @@ export default function NotFound() {
               {/* Leaves */}
               <path
                 d="M368 189 C366 174, 355 168, 352 158 C362 162, 368 172, 368 189 Z"
-                fill="#b59833"
+                fill="#C8792C"
               />
               <path
                 d="M368 189 C370 171, 380 163, 386 155 C382 169, 374 176, 368 189 Z"
@@ -155,7 +155,7 @@ export default function NotFound() {
             </g>
 
             {/* Impact Dust Puffs when "4" hits the floor */}
-            <g className="hl-fall-dust" fill="#b59833">
+            <g className="hl-fall-dust" fill="#C8792C">
               <circle cx="292" cy="210" r="4" />
               <circle cx="302" cy="204" r="3" />
               <circle cx="348" cy="210" r="4" />
@@ -168,7 +168,7 @@ export default function NotFound() {
               y1="215"
               x2="394"
               y2="215"
-              stroke="#181715"
+              stroke="#241810"
               strokeWidth="2"
               strokeLinecap="round"
             />

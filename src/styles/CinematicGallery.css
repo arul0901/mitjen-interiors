@@ -3,7 +3,7 @@
   width: 100%;
   padding: clamp(42px, 5vw, 68px) 0 clamp(38px, 5vw, 58px);
   overflow: hidden;
-  color: #222222;
+  color: var(--color-text-dark, #241810);
   background: #ffffff;
 }
 
@@ -29,7 +29,7 @@
 
 .cinematic-gallery-heading h2 {
   margin: 0;
-  color: #1f1f1f;
+  color: var(--color-text-dark, #241810);
   font-family: var(--font-heading, "Cormorant Garamond", Georgia, serif);
   font-size: clamp(2.15rem, 4vw, 3.8rem);
   font-weight: 400;
@@ -45,7 +45,7 @@
   max-width: 390px;
   margin: 22px auto 0;
   color: #666666;
-  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-size: 0.78rem;
   line-height: 1.6;
 }

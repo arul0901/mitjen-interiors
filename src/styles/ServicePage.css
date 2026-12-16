@@ -36,7 +36,7 @@
   min-height: clamp(200px, 24vh, 260px);
   padding-top: calc(92px + env(safe-area-inset-top, 0px));
   padding-bottom: clamp(28px, 3.6vh, 40px);
-  border-bottom: 2px solid rgba(181, 152, 51, 0.5);
+  border-bottom: 2px solid rgba(91, 70, 50, 0.5);
 }
 
 .arch-serv-hero-bg {
@@ -154,7 +154,7 @@
 }
 
 .arch-serv-hero-title {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: clamp(2.3rem, 5vw, 3.8rem);
   font-weight: 500;
   color: #f5f2ec;
@@ -166,7 +166,7 @@
 }
 
 .arch-serv-hero-title-clean {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: clamp(2rem, 4.2vw, 3.1rem);
   font-weight: 500;
   color: #f5f2ec;
@@ -184,7 +184,7 @@
   height: 2px;
   margin: 14px auto 0;
   border-radius: 2px;
-  background: #B59833;
+  background: var(--color-primary, #5B4632);
 }
 
 .arch-serv-hero-sub {
@@ -423,7 +423,7 @@
 }
 
 .arch-block-headline {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: clamp(1.9rem, 3.2vw, 2.6rem);
   font-weight: 500;
   color: #14171a;
@@ -471,7 +471,7 @@
 }
 
 .arch-manifesto-quote {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.15rem;
   font-style: italic;
   line-height: 1.6;
@@ -537,7 +537,7 @@
 }
 
 .arch-challenge-situation {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.15rem;
   font-weight: 600;
   color: #1a1e24;
@@ -651,7 +651,7 @@
 }
 
 .arch-scope-title {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.35rem;
   font-weight: 500;
   color: #14171a;
@@ -746,7 +746,7 @@
 }
 
 .arch-timeline-title {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.28rem;
   font-weight: 500;
   color: #14171a;
@@ -830,7 +830,7 @@
 }
 
 .arch-mat-name {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.15rem;
   color: #14171a;
   margin: 0 0 8px 0;
@@ -881,7 +881,7 @@
 }
 
 .arch-faq-q {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.08rem;
   font-weight: 500;
   color: #14171a;
@@ -949,7 +949,7 @@
 }
 
 .arch-inquiry-title {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.32rem;
   font-weight: 500;
   color: #f5f2ec;
@@ -1112,7 +1112,7 @@
 }
 
 .arch-grand-cta-title {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: clamp(2.1rem, 4.5vw, 3.2rem);
   font-weight: 500;
   color: #f5f2ec;
@@ -1456,7 +1456,7 @@
 }
 
 .clinic-inquiry-title {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.35rem;
   font-weight: 600;
   color: #f7f5f0;
@@ -1556,7 +1556,7 @@
 }
 
 .clinic-section-title {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: clamp(1.65rem, 3.2vw, 2.3rem);
   font-weight: 600;
   color: #181c20;
@@ -1615,7 +1615,7 @@
 }
 
 .clinic-callout-title {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.22rem;
   font-weight: 600;
   color: #1a1e24;
@@ -1642,7 +1642,7 @@
   align-items: center;
   justify-content: center;
   padding: 11px 26px;
-  background: #B59833;
+  background: var(--color-primary, #5B4632);
   color: #ffffff;
   border: 1px solid #92754e;
   border-radius: 9999px;
@@ -1691,7 +1691,7 @@
 }
 
 .clinic-guidance-heading {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.12rem;
   font-weight: 600;
   color: #1e2329;
@@ -1768,7 +1768,7 @@
 }
 
 .clinic-scope-heading {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.25rem;
   font-weight: 600;
   color: #1a1e24;
@@ -1838,7 +1838,7 @@
 }
 
 .clinic-process-title {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.15rem;
   font-weight: 600;
   color: #1a1e24;
@@ -1891,7 +1891,7 @@
   border: none;
   cursor: pointer;
   text-align: left;
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.08rem;
   font-weight: 600;
   color: #1a1e24;
@@ -1929,7 +1929,7 @@
 }
 
 .clinic-bottom-title {
-  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: clamp(1.4rem, 2.8vw, 1.9rem);
   font-weight: 600;
   color: #1a1e24;
@@ -1956,7 +1956,7 @@
 .clinic-space-card {
   background: #FAF6EA;
   border: 1px solid #DCD0A6;
-  border-top: 2px solid #B59833;
+  border-top: 2px solid var(--color-primary, #5B4632);
   padding: 24px;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
@@ -1964,7 +1964,7 @@
 .clinic-space-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 28px rgba(20, 20, 20, 0.06);
-  border-color: #B59833;
+  border-color: var(--color-primary, #5B4632);
 }
 
 .clinic-space-card-title {
@@ -2003,7 +2003,7 @@
   margin-top: 20px;
   padding: 16px 20px;
   background: #FAF6EA;
-  border-left: 3px solid #B59833;
+  border-left: 3px solid var(--color-primary, #5B4632);
   font-size: 15px;
   line-height: 1.65;
   color: #3E3B34;
@@ -2074,7 +2074,7 @@
   padding-bottom: 12px;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #B59833 #FAF6EA;
+  scrollbar-color: var(--color-primary, #5B4632) #FAF6EA;
 }
 
 .clinic-swipe-track::-webkit-scrollbar {
@@ -2086,7 +2086,7 @@
 }
 
 .clinic-swipe-track::-webkit-scrollbar-thumb {
-  background: #B59833;
+  background: var(--color-primary, #5B4632);
 }
 
 .clinic-swipe-track .clinic-space-card {
@@ -2162,7 +2162,7 @@
 .clinic-main-content .clinic-space-card {
   background: linear-gradient(180deg, #FDFBF5 0%, #FAF6EA 100%);
   border: 1px solid #E3D9BE;
-  border-top: 3px solid #B59833;
+  border-top: 3px solid var(--color-primary, #5B4632);
   border-radius: 10px;
   padding: 26px 24px;
   box-shadow: 0 4px 14px rgba(20, 20, 20, 0.035);
@@ -2176,7 +2176,7 @@
 .clinic-main-content .clinic-space-card:hover {
   transform: translateY(-5px);
   background: #ffffff;
-  border-color: #B59833;
+  border-color: var(--color-primary, #5B4632);
   box-shadow: 0 16px 36px rgba(138, 114, 34, 0.12);
 }
 
@@ -2197,7 +2197,7 @@
 
 .clinic-main-content .clinic-note-box {
   border-radius: 0 10px 10px 0;
-  border-left: 4px solid #B59833;
+  border-left: 4px solid var(--color-primary, #5B4632);
   background: linear-gradient(90deg, #FAF6EA 0%, #FDFBF5 100%);
   box-shadow: 0 4px 14px rgba(20, 20, 20, 0.03);
 }
@@ -2212,7 +2212,7 @@
 
 .clinic-main-content .clinic-project-feature:hover {
   transform: translateY(-4px);
-  border-color: #B59833;
+  border-color: var(--color-primary, #5B4632);
   box-shadow: 0 18px 38px rgba(138, 114, 34, 0.12);
 }
 
@@ -2483,7 +2483,7 @@
 @property --clinic-gold-b {
   syntax: '<color>';
   inherits: false;
-  initial-value: #B59833;
+  initial-value: var(--color-primary, #5B4632);
 }
 
 @property --clinic-gold-c {
@@ -2502,8 +2502,8 @@
     --clinic-cream-b: #F5EBD0;
     --clinic-cream-c: #FCFBF7;
     --clinic-gold-a: #6E5918;
-    --clinic-gold-b: #B59833;
-    --clinic-gold-c: #EAD792;
+    --clinic-gold-b: #5B4632;
+    --clinic-gold-c: #C4AC5C;
   }
 
   50% {
@@ -2514,8 +2514,8 @@
     --clinic-cream-a: #FCFBF7;
     --clinic-cream-b: #EDE0B8;
     --clinic-cream-c: #E2CE92;
-    --clinic-gold-a: #EAD792;
-    --clinic-gold-b: #9A7F26;
+    --clinic-gold-a: #C4AC5C;
+    --clinic-gold-b: #8A7028;
     --clinic-gold-c: #6E5918;
   }
 
@@ -2528,8 +2528,8 @@
     --clinic-cream-b: #F5EBD0;
     --clinic-cream-c: #FCFBF7;
     --clinic-gold-a: #6E5918;
-    --clinic-gold-b: #B59833;
-    --clinic-gold-c: #EAD792;
+    --clinic-gold-b: #5B4632;
+    --clinic-gold-c: #C4AC5C;
   }
 }
 
@@ -2537,13 +2537,13 @@
   background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 40%, #EFE8CE 75%, #FAF8F0 100%);
   background-size: 240% 240%;
   animation: clinic-gradient-shift 10s ease infinite;
-  border: 1px solid rgba(181, 152, 51, 0.35);
-  border-top: 3px solid #B59833;
-  box-shadow: 0 10px 28px rgba(181, 152, 51, 0.12);
+  border: 1px solid rgba(91, 70, 50, 0.35);
+  border-top: 3px solid var(--color-primary, #5B4632);
+  box-shadow: 0 10px 28px rgba(91, 70, 50, 0.12);
 }
 
 .clinic-main-content .clinic-table thead tr {
-  background: linear-gradient(45deg, #A3882D 0%, #B59833 45%, #C4AC5C 72%, #B59833 100%);
+  background: linear-gradient(45deg, #A3882D 0%, var(--color-primary, #5B4632) 45%, #C4AC5C 72%, var(--color-primary, #5B4632) 100%);
   background-size: 220% 220%;
   animation: clinic-gradient-shift 8s ease infinite;
 }
@@ -2555,7 +2555,7 @@
 }
 
 .clinic-main-content .clinic-table tbody tr:nth-child(even) {
-  background: rgba(181, 152, 51, 0.04);
+  background: rgba(91, 70, 50, 0.04);
 }
 
 .clinic-main-content .clinic-table tbody tr {
@@ -2563,8 +2563,8 @@
 }
 
 .clinic-main-content .clinic-table tbody tr:hover {
-  background: rgba(181, 152, 51, 0.14);
-  box-shadow: inset 3px 0 0 #B59833;
+  background: rgba(91, 70, 50, 0.14);
+  box-shadow: inset 3px 0 0 var(--color-primary, #5B4632);
 }
 
 .clinic-main-content .clinic-space-card {
@@ -2588,7 +2588,7 @@
   }
 }
 
-/* Left Sidebar #B59833 Background & Guaranteed Sticky Lock */
+/* Left Sidebar var(--color-primary, #5B4632) Background & Guaranteed Sticky Lock */
 @media (min-width: 1025px) {
 
   .clinic-page-shell,
@@ -2611,15 +2611,15 @@
 }
 
 .clinic-nav-card.is-active {
-  background: linear-gradient(45deg, #A3882D 0%, #B59833 50%, #C4AC5C 100%) !important;
+  background: linear-gradient(45deg, #A3882D 0%, var(--color-primary, #5B4632) 50%, #C4AC5C 100%) !important;
   background-size: 200% 200% !important;
   animation: clinic-gradient-shift 9s ease infinite;
-  border-color: #B59833 !important;
+  border-color: var(--color-primary, #5B4632) !important;
   color: #ffffff !important;
 }
 
 .clinic-inquiry-box {
-  background: linear-gradient(45deg, #A3882D 0%, #B59833 48%, #C4AC5C 80%, #B59833 100%) !important;
+  background: linear-gradient(45deg, #A3882D 0%, var(--color-primary, #5B4632) 48%, #C4AC5C 80%, var(--color-primary, #5B4632) 100%) !important;
   background-size: 220% 220% !important;
   animation: clinic-gradient-shift 10s ease infinite;
   border-color: #A3882D !important;
@@ -2641,7 +2641,7 @@
   color: #ffffff !important;
 }
 
-/* Left Sidebar #B59833 Background & Guaranteed Sticky Lock */
+/* Left Sidebar var(--color-primary, #5B4632) Background & Guaranteed Sticky Lock */
 @media (min-width: 1025px) {
 
   .clinic-page-shell,
@@ -2664,15 +2664,15 @@
 }
 
 .clinic-nav-card.is-active {
-  background: linear-gradient(45deg, #A3882D 0%, #B59833 50%, #C4AC5C 100%) !important;
+  background: linear-gradient(45deg, #A3882D 0%, var(--color-primary, #5B4632) 50%, #C4AC5C 100%) !important;
   background-size: 200% 200% !important;
   animation: clinic-gradient-shift 9s ease infinite;
-  border-color: #B59833 !important;
+  border-color: var(--color-primary, #5B4632) !important;
   color: #ffffff !important;
 }
 
 .clinic-inquiry-box {
-  background: linear-gradient(45deg, #A3882D 0%, #B59833 48%, #C4AC5C 80%, #B59833 100%) !important;
+  background: linear-gradient(45deg, #A3882D 0%, var(--color-primary, #5B4632) 48%, #C4AC5C 80%, var(--color-primary, #5B4632) 100%) !important;
   background-size: 220% 220% !important;
   animation: clinic-gradient-shift 10s ease infinite;
   border-color: #A3882D !important;
@@ -2722,7 +2722,7 @@
   text-align: left;
   padding: 11px 14px;
   border-radius: 8px;
-  border: 1px solid rgba(181, 152, 51, 0.28);
+  border: 1px solid rgba(91, 70, 50, 0.28);
   background: #FAF8F0;
   color: #141414;
   font-size: 14px;
@@ -2732,13 +2732,13 @@
 }
 
 .clinic-mistake-tab:hover {
-  border-color: #B59833;
+  border-color: var(--color-primary, #5B4632);
   transform: translateX(3px);
 }
 
 .clinic-mistake-tab.is-active {
-  background: linear-gradient(45deg, #A3882D 0%, #B59833 50%, #C4AC5C 100%);
-  border-color: #B59833;
+  background: linear-gradient(45deg, #A3882D 0%, var(--color-primary, #5B4632) 50%, #C4AC5C 100%);
+  border-color: var(--color-primary, #5B4632);
   color: #ffffff;
 }
 
@@ -2762,10 +2762,10 @@
   justify-content: space-between;
   padding: 26px;
   border-radius: 12px;
-  border: 1px solid rgba(181, 152, 51, 0.35);
-  border-top: 3px solid #B59833;
+  border: 1px solid rgba(91, 70, 50, 0.35);
+  border-top: 3px solid var(--color-primary, #5B4632);
   background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 45%, #EFE8CE 100%);
-  box-shadow: 0 10px 26px rgba(181, 152, 51, 0.1);
+  box-shadow: 0 10px 26px rgba(91, 70, 50, 0.1);
 }
 
 .clinic-mistake-badge {
@@ -2800,7 +2800,7 @@
   justify-content: space-between;
   margin-top: 20px;
   padding-top: 14px;
-  border-top: 1px solid rgba(181, 152, 51, 0.25);
+  border-top: 1px solid rgba(91, 70, 50, 0.25);
 }
 
 .clinic-mistake-nav-btn {
@@ -2811,7 +2811,7 @@
   height: 40px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid #B59833;
+  border: 1px solid var(--color-primary, #5B4632);
   background: transparent;
   color: #141414;
   cursor: pointer;
@@ -2819,7 +2819,7 @@
 }
 
 .clinic-mistake-nav-btn:hover:not(:disabled) {
-  background: #B59833;
+  background: var(--color-primary, #5B4632);
   color: #ffffff;
 }
 
@@ -2857,19 +2857,19 @@
   align-items: start;
   padding: 18px 22px;
   border-radius: 10px;
-  border: 1px solid rgba(181, 152, 51, 0.32);
-  border-left: 3px solid #B59833;
+  border: 1px solid rgba(91, 70, 50, 0.32);
+  border-left: 3px solid var(--color-primary, #5B4632);
   background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 45%, #EFE8CE 85%, #FAF8F0 100%);
   background-size: 240% 240%;
   animation: clinic-gradient-shift 12s ease infinite;
-  box-shadow: 0 4px 14px rgba(181, 152, 51, 0.06);
+  box-shadow: 0 4px 14px rgba(91, 70, 50, 0.06);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .clinic-main-content .clinic-process-card:hover {
   transform: translateX(4px);
-  border-color: #B59833;
-  box-shadow: 0 12px 28px rgba(181, 152, 51, 0.14);
+  border-color: var(--color-primary, #5B4632);
+  box-shadow: 0 12px 28px rgba(91, 70, 50, 0.14);
 }
 
 .clinic-main-content .clinic-process-badge {
@@ -2880,7 +2880,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(45deg, #A3882D 0%, #B59833 50%, #C4AC5C 100%);
+  background: linear-gradient(45deg, #A3882D 0%, var(--color-primary, #5B4632) 50%, #C4AC5C 100%);
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
@@ -2925,8 +2925,8 @@
   margin-left: 0;
   border-radius: 14px;
   padding: 20px 18px;
-  border: 1px solid rgba(181, 152, 51, 0.35);
-  border-top: 3px solid #B59833;
+  border: 1px solid rgba(91, 70, 50, 0.35);
+  border-top: 3px solid var(--color-primary, #5B4632);
   box-shadow: 0 10px 24px rgba(20, 20, 20, 0.08);
   transition:
     transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2970,11 +2970,11 @@
   box-shadow: 0 20px 40px rgba(138, 114, 34, 0.22);
 }
 
-/* Diagonal [1 0 0 / 0 1 0 / 0 0 1] darker #B59833 cards */
+/* Diagonal [1 0 0 / 0 1 0 / 0 0 1] darker var(--color-primary, #5B4632) cards */
 .clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(1),
 .clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(5),
 .clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(9) {
-  background: linear-gradient(45deg, #8A7222 0%, #B59833 55%, #C4AC5C 100%);
+  background: linear-gradient(45deg, #8A7222 0%, var(--color-primary, #5B4632) 55%, #C4AC5C 100%);
   border-color: #8A7222;
   color: #ffffff;
 }
@@ -3012,11 +3012,11 @@
   }
 }
 
-/* Synchronized 45deg #B59833 Living Wave Gradient Across Entire Page */
+/* Synchronized 45deg var(--color-primary, #5B4632) Living Wave Gradient Across Entire Page */
 .clinic-page-shell {
   background: linear-gradient(45deg, var(--clinic-shell-a) 0%, var(--clinic-shell-b) 50%, var(--clinic-shell-c) 100%) !important;
-  background-size: 200% 200% !important;
-  animation: clinic-gradient-shift 7s ease-in-out infinite !important;
+  background-size: 260% 260% !important;
+  animation: clinic-gradient-shift 12s cubic-bezier(0.45, 0, 0.55, 1) infinite !important;
 }
 
 .clinic-nav-card,
@@ -3032,8 +3032,8 @@
 .clinic-main-content .clinic-bottom-cta,
 .clinic-main-content .clinic-faq-row {
   background: linear-gradient(45deg, var(--clinic-cream-a) 0%, var(--clinic-cream-b) 50%, var(--clinic-cream-c) 100%) !important;
-  background-size: 200% 200% !important;
-  animation: clinic-gradient-shift 5.5s ease-in-out infinite !important;
+  background-size: 260% 260% !important;
+  animation: clinic-gradient-shift 10s cubic-bezier(0.45, 0, 0.55, 1) infinite !important;
 }
 
 .clinic-nav-card.is-active,
@@ -3048,8 +3048,8 @@
 .clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(5),
 .clinic-main-content .clinic-spaces-grid--stacked .clinic-space-card:nth-child(9) {
   background: linear-gradient(45deg, var(--clinic-gold-a) 0%, var(--clinic-gold-b) 50%, var(--clinic-gold-c) 100%) !important;
-  background-size: 200% 200% !important;
-  animation: clinic-gradient-shift 5.5s ease-in-out infinite !important;
+  background-size: 260% 260% !important;
+  animation: clinic-gradient-shift 10s cubic-bezier(0.45, 0, 0.55, 1) infinite !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3079,7 +3079,7 @@
   }
 }
 
-/* Upgraded FAQ Accordion UI (Synced 45deg #B59833 Aesthetic) */
+/* Upgraded FAQ Accordion UI (Synced 45deg var(--color-primary, #5B4632) Aesthetic) */
 .clinic-main-content .clinic-faq-accordion {
   display: flex;
   flex-direction: column;
@@ -3089,7 +3089,7 @@
 
 .clinic-main-content .clinic-faq-row {
   border-radius: 10px;
-  border: 1px solid rgba(181, 152, 51, 0.3);
+  border: 1px solid rgba(91, 70, 50, 0.3);
   background: linear-gradient(45deg, #FAF8F0 0%, #F7F3E6 45%, #EFE8CE 85%, #FAF8F0 100%);
   background-size: 240% 240%;
   animation: clinic-gradient-shift 10s ease-in-out infinite;
@@ -3097,14 +3097,14 @@
 }
 
 .clinic-main-content .clinic-faq-row:hover {
-  border-color: #B59833;
+  border-color: var(--color-primary, #5B4632);
   transform: translateX(3px);
 }
 
 .clinic-main-content .clinic-faq-row.is-open {
-  border-color: #B59833;
-  border-left: 3px solid #B59833;
-  box-shadow: 0 10px 24px rgba(181, 152, 51, 0.12);
+  border-color: var(--color-primary, #5B4632);
+  border-left: 3px solid var(--color-primary, #5B4632);
+  box-shadow: 0 10px 24px rgba(91, 70, 50, 0.12);
 }
 
 .clinic-main-content .clinic-faq-btn {
@@ -3140,7 +3140,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(181, 152, 51, 0.14);
+  background: rgba(91, 70, 50, 0.14);
   color: #8A7222;
   font-size: 16px;
   font-weight: 700;
@@ -3149,13 +3149,13 @@
 
 .clinic-main-content .clinic-faq-row.is-open .clinic-faq-icon,
 .clinic-main-content .clinic-faq-row:hover .clinic-faq-icon {
-  background: linear-gradient(45deg, #7D671F 0%, #B59833 50%, #D6BF73 100%);
+  background: linear-gradient(45deg, #7D671F 0%, var(--color-primary, #5B4632) 50%, #D6BF73 100%);
   color: #ffffff;
 }
 
 .clinic-main-content .clinic-faq-answer {
   padding: 0 18px 16px;
-  border-top: 1px solid rgba(181, 152, 51, 0.18);
+  border-top: 1px solid rgba(91, 70, 50, 0.18);
   padding-top: 12px;
 }
 
@@ -3197,7 +3197,7 @@
 }
 
 .clinic-main-content .clinic-space-card-list li::marker {
-  color: #B59833;
+  color: var(--color-primary, #5B4632);
 }
 
 /* Centered Table Alignment */

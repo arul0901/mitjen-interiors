@@ -5,7 +5,7 @@
 
 .editorial-details-page {
   background-color: #f9f7f4;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
   min-height: 100vh;
   padding-top: clamp(80px, 8vw, 110px);
   box-sizing: border-box;
@@ -37,7 +37,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
   font-family: 'Manrope', sans-serif;
   font-size: 13px;
   font-weight: 600;
@@ -50,7 +50,7 @@
 .editorial-back-link:hover {
   opacity: 0.7;
   transform: translateX(-3px);
-  color: #171717;
+  color: var(--color-text-dark, #241810);
 }
 
 .editorial-top-category-indicator {
@@ -91,24 +91,24 @@
 }
 
 .editorial-project-number {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 18px;
   font-weight: 700;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
 }
 
 .editorial-meta-separator {
   opacity: 0.4;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
 }
 
 .editorial-hero-title {
-  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-family: "Cormorant Garamond", "Cormorant Garamond", Georgia, serif;
   font-size: clamp(36px, 5.5vw, 76px);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.01em;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
   margin: 0 0 clamp(32px, 4vw, 56px) 0;
   max-width: 1200px;
 }
@@ -140,7 +140,7 @@
   font-family: 'Manrope', sans-serif;
   font-size: clamp(14px, 1.2vw, 16px);
   font-weight: 600;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
 }
 
 /* --------------------------------------------------------------------------
@@ -185,19 +185,19 @@
 }
 
 .editorial-lead-quote {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(22px, 2.4vw, 34px);
   font-style: italic;
   font-weight: 400;
   line-height: 1.35;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
   margin: 0 0 32px 0;
   padding-left: 20px;
   border-left: 2px solid #b88e4b;
 }
 
 .editorial-body-prose {
-  font-family: 'DM Sans', 'Manrope', sans-serif;
+  font-family: "Manrope", 'Manrope', sans-serif;
   font-size: clamp(15px, 1.15vw, 17px);
   line-height: 1.8;
   color: rgba(23, 23, 23, 0.78);
@@ -216,7 +216,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
   margin: 0 0 20px 0;
 }
 
@@ -233,7 +233,7 @@
   display: flex;
   align-items: baseline;
   gap: 12px;
-  font-family: 'DM Sans', 'Manrope', sans-serif;
+  font-family: "Manrope", 'Manrope', sans-serif;
   font-size: 14px;
   line-height: 1.6;
   color: rgba(23, 23, 23, 0.85);
@@ -249,7 +249,7 @@
 
 /* Specifications Table */
 .editorial-specs-card {
-  background-color: #ffffff;
+  background-color: var(--color-bg-light, #F8F3EA);
   padding: clamp(28px, 3.5vw, 44px);
   border: 1px solid rgba(23, 23, 23, 0.08);
   position: sticky;
@@ -262,7 +262,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
   margin: 0 0 24px 0;
   padding-bottom: 16px;
   border-bottom: 1px solid rgba(23, 23, 23, 0.08);
@@ -295,7 +295,7 @@
   font-family: 'Manrope', sans-serif;
   font-size: 14px;
   font-weight: 600;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
   line-height: 1.45;
 }
 
@@ -324,11 +324,11 @@
 }
 
 .editorial-gallery-heading {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: clamp(28px, 3.5vw, 44px);
   font-weight: 500;
   margin: 0;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
 }
 
 .editorial-gallery-grid {
@@ -416,11 +416,11 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
 }
 
 .editorial-gallery-note {
-  font-family: 'DM Sans', sans-serif;
+  font-family: "Manrope", sans-serif;
   font-size: 13px;
   line-height: 1.5;
   color: rgba(23, 23, 23, 0.65);
@@ -430,7 +430,7 @@
    6. PAGINATION FOOTER
    -------------------------------------------------------------------------- */
 .editorial-pagination-footer {
-  background-color: #ffffff;
+  background-color: var(--color-bg-light, #F8F3EA);
   border-top: 1px solid rgba(23, 23, 23, 0.1);
   padding: clamp(60px, 7vw, 100px) 0;
 }
@@ -449,7 +449,7 @@
   padding: 24px;
   border: 1px solid rgba(23, 23, 23, 0.08);
   text-decoration: none;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
   transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   background-color: #f9f7f4;
 }
@@ -458,7 +458,7 @@
   border-color: rgba(23, 23, 23, 0.3);
   transform: translateY(-2px);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
-  color: #171717;
+  color: var(--color-text-dark, #241810);
 }
 
 .editorial-pagination-meta {
@@ -481,7 +481,7 @@
 }
 
 .editorial-pagination-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: clamp(20px, 2vw, 28px);
   font-weight: 600;
   line-height: 1.2;
@@ -520,7 +520,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px 36px;
-  background-color: #171717;
+  background-color: var(--color-text-dark, #241810);
   color: #ffffff;
   font-family: 'Manrope', sans-serif;
   font-size: 13px;
@@ -636,7 +636,7 @@
 }
 
 .editorial-lightbox-caption {
-  font-family: 'DM Sans', sans-serif;
+  font-family: "Manrope", sans-serif;
   font-size: 14px;
   margin: 0 0 6px 0;
   opacity: 0.85;
@@ -734,7 +734,7 @@
 .editorial-details-page {
   --detail-ink: #171717;
   --detail-muted: #77736b;
-  --detail-gold: #b59833;
+  --detail-gold: var(--color-primary, #5B4632);
   width: min(calc(100% - 64px), 1760px);
   margin: 28px auto 56px;
   padding-top: 0;
@@ -910,7 +910,7 @@
   max-width: 370px;
   margin: 0 0 3px auto;
   color: var(--detail-muted);
-  font-family: 'DM Sans', 'Manrope', sans-serif;
+  font-family: "Manrope", 'Manrope', sans-serif;
   font-size: 0.82rem;
   line-height: 1.65;
 }
@@ -1293,7 +1293,7 @@
 }
 
 .editorial-project-photo-tile:focus-visible {
-  outline: 2px solid #b59833;
+  outline: 2px solid var(--color-primary, #5B4632);
   outline-offset: 3px;
 }
 
@@ -1340,7 +1340,7 @@
   height: 36px;
   place-items: center;
   border-radius: 50%;
-  color: #171717;
+  color: var(--color-text-dark, #241810);
   background: #fff;
 }
 
@@ -1350,7 +1350,7 @@
 
 .editorial-project-photo-tile:hover .editorial-project-photo-zoom {
   color: #fff;
-  background: #b59833;
+  background: var(--color-primary, #5B4632);
 }
 
 @media (max-width: 768px) {

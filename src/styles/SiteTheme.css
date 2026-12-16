@@ -1,48 +1,51 @@
 /* ==========================================================================
-   Mitjen INTERIORS — UNIFIED SITE-WIDE LIGHT THEME
-   Matches the HomeLane-inspired Homepage:
-   Surfaces: #ffffff | #fafafa | #f7f7f7
-   Text:     #222222 | #555555
-   Accent:   #e71c24 (hover #c9141b)
+   MITJEN INTERIORS — UNIFIED ARCHITECTURAL LUXURY THEME
+   Palette:
+     Primary (Mocha Brown):    #5B4632
+     Secondary (Champagne):    #F4D9A0
+     Accent (Burnt Amber):     #C8792C
+     Light Bg (Warm Ivory):    #F8F3EA
+     Dark Bg (Dark Espresso):  #241810
+   Typography:
+     Display / Headings:       Bodoni Moda (400, -0.035em, 1.02)
+     Body / UI / Nav / Forms:  Manrope
    ========================================================================== */
-
-:root {
-  --accent: #B59833;
-  --accent-hover: #9c822a;
-  --secondary: #B59833;
-  --secondary-hover: #9c822a;
-  --secondary-soft: rgba(181, 152, 51, 0.12);
-  --ivory: #ffffff;
-  --ink: #222222;
-}
 
 html,
 body,
 #root {
-  background-color: #ffffff;
-  color: #222222;
+  background-color: var(--color-bg-light);
+  color: var(--color-text-dark);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
 }
 
 /* --------------------------------------------------------------------------
    Global Scroll-to-Top Button
    -------------------------------------------------------------------------- */
 .cs_scrollup {
-  background-color: #B59833 !important;
-  color: #ffffff !important;
-  box-shadow: 0 6px 18px rgba(181, 152, 51, 0.3) !important;
+  background-color: var(--color-primary) !important;
+  color: var(--color-secondary) !important;
+  border: 1px solid var(--color-border-gold) !important;
+  box-shadow: 0 6px 20px rgba(36, 24, 16, 0.24) !important;
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial) !important;
 }
 
 .cs_scrollup:hover {
-  background-color: #9c822a !important;
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
 }
 
 /* --------------------------------------------------------------------------
-   Site-Wide Light Footer (.mitjen-footer)
+   Site-Wide Dark Espresso Footer (.mitjen-footer)
    -------------------------------------------------------------------------- */
 .mitjen-footer {
-  background-color: #f7f7f7 !important;
-  color: #222222 !important;
-  border-top: 1px solid #e6e6e6 !important;
+  background-color: var(--color-bg-dark) !important;
+  color: var(--color-text-light) !important;
+  border-top: 1px solid var(--color-border-gold) !important;
+  font-family: var(--font-body) !important;
 }
 
 .mitjen-footer-glow {
@@ -50,54 +53,67 @@ body,
 }
 
 .mitjen-footer-cta-band {
-  border-bottom: 1px solid #e6e6e6 !important;
+  border-bottom: 1px solid var(--color-border-gold) !important;
 }
 
 .mitjen-footer-eyebrow {
-  color: #B59833 !important;
+  font-family: var(--font-body) !important;
+  font-size: var(--text-label) !important;
+  letter-spacing: 0.16em !important;
+  color: var(--color-secondary) !important;
 }
 
 .mitjen-footer-eyebrow-line {
-  background: linear-gradient(90deg, #B59833, transparent) !important;
+  background: linear-gradient(90deg, var(--color-secondary), transparent) !important;
 }
 
 .mitjen-footer-cta-heading {
-  color: #1f1f1f !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.04 !important;
+  color: var(--color-secondary) !important;
 }
 
 .mitjen-footer-cta-heading em {
-  color: #B59833 !important;
+  color: var(--color-text-light) !important;
 }
 
 .mitjen-footer-btn-primary {
-  background: #B59833 !important;
-  color: #ffffff !important;
-  border-radius: 6px !important;
-  box-shadow: 0 6px 18px rgba(181, 152, 51, 0.24) !important;
+  background: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+  border: 1px solid var(--color-accent) !important;
+  border-radius: var(--radius-sm) !important;
+  font-family: var(--font-body) !important;
+  box-shadow: none !important;
 }
 
 .mitjen-footer-btn-primary:hover {
-  background: #9c822a !important;
+  background: var(--color-secondary) !important;
+  border-color: var(--color-secondary) !important;
+  color: var(--color-bg-dark) !important;
 }
 
 .mitjen-footer-btn-secondary {
-  background: #ffffff !important;
-  color: #222222 !important;
-  border: 1px solid #dcdcdc !important;
-  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--color-text-light) !important;
+  border: 1px solid var(--color-border-gold) !important;
+  border-radius: var(--radius-sm) !important;
+  font-family: var(--font-body) !important;
 }
 
 .mitjen-footer-btn-secondary:hover {
-  border-color: #B59833 !important;
-  color: #B59833 !important;
+  border-color: var(--color-accent) !important;
+  background: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
 }
 
 .mitjen-footer-grid {
-  border-bottom: 1px solid #e6e6e6 !important;
+  border-bottom: 1px solid var(--color-border-gold) !important;
 }
 
 .mitjen-footer-logo-img {
-  filter: contrast(1.06);
+  filter: brightness(1.1) contrast(1.04);
 }
 
 .mitjen-footer-brand-desc,
@@ -108,121 +124,133 @@ body,
 .mitjen-footer-contact-link,
 .mitjen-footer-copyright,
 .mitjen-footer-legal a {
-  color: #4a453f !important;
+  color: rgba(248, 243, 234, 0.82) !important;
+  font-family: var(--font-body) !important;
 }
 
 .mitjen-footer-col-title,
 .mitjen-footer-city-label {
-  color: #1f1f1f !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--color-secondary) !important;
 }
 
 .mitjen-footer-nav a:hover,
 .mitjen-footer-link:hover,
 .mitjen-footer-contact-link:hover,
 .mitjen-footer-legal a:hover {
-  color: #9c822a !important;
+  color: var(--color-secondary) !important;
 }
 
 .mitjen-studio-status {
-  background: #ffffff !important;
-  border: 1px solid #e2ded6 !important;
+  background: var(--color-bg-dark-elevated) !important;
+  border: 1px solid var(--color-border-gold) !important;
 }
 
 .mitjen-status-text {
-  color: #3f3b36 !important;
+  color: var(--color-text-light) !important;
 }
 
 .mitjen-social-btn,
 .mitjen-footer-social-btn {
-  background: #ffffff !important;
-  border: 1px solid #dcd7ce !important;
-  color: #2b2824 !important;
+  background: transparent !important;
+  border: 1px solid var(--color-border-gold) !important;
+  color: var(--color-secondary) !important;
 }
 
 .mitjen-social-btn:hover,
 .mitjen-footer-social-btn:hover {
-  border-color: #B59833 !important;
-  background: rgba(181, 152, 51, 0.1) !important;
-  color: #9c822a !important;
+  border-color: var(--color-accent) !important;
+  background: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
 }
 
 .mitjen-studio-card {
-  background: #ffffff !important;
-  border: 1px solid #e2ded6 !important;
-  box-shadow: 0 8px 24px rgba(18, 16, 14, 0.04);
+  background: var(--color-bg-dark-elevated) !important;
+  border: 1px solid var(--color-border-gold) !important;
+  box-shadow: none !important;
 }
 
 .mitjen-studio-card-label {
-  color: #9c822a !important;
+  color: var(--color-secondary) !important;
 }
 
 .mitjen-studio-address {
-  color: #2b2824 !important;
+  color: rgba(248, 243, 234, 0.86) !important;
 }
 
 .mitjen-studio-address:hover {
-  color: #9c822a !important;
+  color: var(--color-secondary) !important;
 }
 
 .mitjen-studio-contact-row {
-  border-top: 1px solid #ece8e0 !important;
+  border-top: 1px solid var(--color-border-gold) !important;
 }
 
 .mitjen-studio-phone {
-  color: #1f1f1f !important;
+  color: var(--color-text-light) !important;
 }
 
 .mitjen-studio-phone:hover {
-  color: #9c822a !important;
+  color: var(--color-secondary) !important;
 }
 
 .mitjen-studio-map-link {
-  color: #9c822a !important;
+  color: var(--color-secondary) !important;
 }
 
 .mitjen-newsletter-label {
-  color: #4a453f !important;
+  color: rgba(248, 243, 234, 0.8) !important;
 }
 
 .mitjen-newsletter-form {
-  background: #ffffff !important;
-  border: 1px solid #dcd7ce !important;
+  background: var(--color-bg-dark-elevated) !important;
+  border: 1px solid var(--color-border-gold) !important;
 }
 
 .mitjen-newsletter-form:focus-within {
-  border-color: #B59833 !important;
-  background: #ffffff !important;
+  border-color: var(--color-accent) !important;
+  background: var(--color-bg-dark-elevated) !important;
 }
 
 .mitjen-newsletter-input {
-  color: #1f1f1f !important;
+  color: var(--color-text-light) !important;
 }
 
 .mitjen-newsletter-input::placeholder {
-  color: #77716a !important;
+  color: rgba(248, 243, 234, 0.56) !important;
 }
 
 .mitjen-newsletter-submit {
-  background: #B59833 !important;
-  color: #ffffff !important;
+  background: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+}
+
+.mitjen-newsletter-submit:hover {
+  background: var(--color-secondary) !important;
+  color: var(--color-bg-dark) !important;
 }
 
 .mitjen-newsletter-success {
-  background: rgba(22, 163, 74, 0.08) !important;
-  border-color: rgba(22, 163, 74, 0.25) !important;
-  color: #166534 !important;
+  background: rgba(244, 217, 160, 0.12) !important;
+  border-color: rgba(244, 217, 160, 0.35) !important;
+  color: var(--color-secondary) !important;
 }
 
 .mitjen-footer-wordmark-wrap {
-  border-bottom: 1px solid #e6e6e6 !important;
+  border-bottom: 1px solid var(--color-border-gold) !important;
 }
 
 .mitjen-footer-wordmark {
+  font-family: var(--font-heading) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.04em !important;
   background: linear-gradient(
     180deg,
-    rgba(31, 31, 31, 0.1) 0%,
-    rgba(181, 152, 51, 0.22) 55%,
-    rgba(31, 31, 31, 0.03) 100%
+    rgba(244, 217, 160, 0.24) 0%,
+    rgba(244, 217, 160, 0.1) 55%,
+    rgba(244, 217, 160, 0.02) 100%
   ) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
@@ -230,123 +258,120 @@ body,
 }
 
 .mitjen-footer-bottom {
-  color: #555555 !important;
-}
-
-.mitjen-footer-coords {
-  color: #6b655e !important;
+  color: rgba(248, 243, 234, 0.72) !important;
 }
 
 .mitjen-footer-bottom-link {
-  color: #4a453f !important;
+  color: rgba(248, 243, 234, 0.78) !important;
 }
 
 .mitjen-footer-bottom-link:hover {
-  color: #9c822a !important;
+  color: var(--color-secondary) !important;
 }
 
 /* --------------------------------------------------------------------------
    Contact Page (.mitjen-contact-*)
    -------------------------------------------------------------------------- */
 .mitjen-contact-page {
-  background-color: #ffffff !important;
-  color: #222222 !important;
+  background-color: var(--color-bg-light) !important;
+  color: var(--color-text-dark) !important;
 }
 
 .mitjen-contact-pill {
-  background: rgba(181, 152, 51, 0.1) !important;
-  border-color: rgba(181, 152, 51, 0.3) !important;
-  color: #222222 !important;
+  background: var(--color-primary-soft) !important;
+  border-color: var(--color-border-light) !important;
+  color: var(--color-primary) !important;
 }
 
 .mitjen-contact-pill-dot {
-  background-color: #B59833 !important;
+  background-color: var(--color-accent) !important;
 }
 
 .mitjen-contact-card,
 .mitjen-contact-info-card,
 .mitjen-contact-map-wrap {
-  background-color: #fafafa !important;
-  border-color: #e6e6e6 !important;
+  background-color: var(--color-bg-surface) !important;
+  border-color: var(--color-border-light) !important;
 }
 
 .mitjen-contact-submit {
-  background-color: #B59833 !important;
-  color: #ffffff !important;
-  border-color: #B59833 !important;
-  border-radius: 6px !important;
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-light) !important;
+  border-color: var(--color-primary) !important;
+  border-radius: var(--radius-sm) !important;
 }
 
 .mitjen-contact-submit:hover {
-  background-color: #9c822a !important;
+  background-color: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
 }
 
 /* --------------------------------------------------------------------------
    Services & Service Details (.arch-service-page)
    -------------------------------------------------------------------------- */
 .arch-service-page {
-  background-color: #ffffff !important;
-  color: #222222 !important;
+  background-color: var(--color-bg-light) !important;
+  color: var(--color-text-dark) !important;
 }
 
 .arch-serv-btn-primary,
 .arch-serv-cta-btn {
-  background-color: #B59833 !important;
-  color: #ffffff !important;
-  border-color: #B59833 !important;
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-light) !important;
+  border-color: var(--color-primary) !important;
 }
 
 .arch-serv-btn-primary:hover,
 .arch-serv-cta-btn:hover {
-  background-color: #9c822a !important;
+  background-color: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
 }
 
 /* --------------------------------------------------------------------------
-   Projects & Portfolio (.photo-deck-root, .lp-root, .ed-work-page)
+   Projects & Portfolio (.photo-deck-root, .ed-work-page, .project-details-page)
    -------------------------------------------------------------------------- */
 .photo-deck-root,
-.lp-root,
 .ed-work-page,
 .project-details-page {
-  background-color: #ffffff !important;
-  color: #222222 !important;
+  background-color: var(--color-bg-light) !important;
+  color: var(--color-text-dark) !important;
 }
 
 .photo-deck-badge,
-.lp-filter-btn.is-active,
 .ed-filter-btn.is-active {
-  background-color: #B59833 !important;
-  color: #ffffff !important;
-  border-color: #B59833 !important;
+  background-color: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
+  border-color: var(--color-accent) !important;
 }
 
 /* --------------------------------------------------------------------------
    Legacy & Inner Pages (About, Team, Blog, Pricing, FAQ)
    -------------------------------------------------------------------------- */
 .cs_gray_bg {
-  background-color: #f7f7f7 !important;
+  background-color: var(--color-bg-light-alt) !important;
 }
 
 .cs_accent_color {
-  color: #B59833 !important;
+  color: var(--color-accent) !important;
 }
 
 .cs_accent_bg {
-  background-color: #B59833 !important;
+  background-color: var(--color-primary) !important;
 }
 
 .cs_btn_style_1 {
-  background-color: #B59833 !important;
-  color: #ffffff !important;
-  border-color: #B59833 !important;
+  background-color: var(--color-primary) !important;
+  color: var(--color-text-light) !important;
+  border-color: var(--color-primary) !important;
 }
 
 .cs_btn_style_1:hover {
-  background-color: #9c822a !important;
+  background-color: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
 }
 
 /* --------------------------------------------------------------------------
-   Unified Warm Espresso & Champagne-Gold Font Color System
+   Unified Bodoni Moda + Espresso/Mocha/Champagne Editorial Hierarchy
    -------------------------------------------------------------------------- */
 .hl-page h1,
 .hl-page h2,
@@ -365,19 +390,44 @@ body,
 .arch-service-page h1,
 .arch-service-page h2,
 .arch-service-page h3 {
-  color: #181715;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  color: var(--color-text-dark);
 }
 
 .hl-page .hl-why-title {
-  color: #ffffff;
+  color: var(--color-text-light);
+}
+
+.hl-hero-h1,
+.hl-hero-h1-light {
+  color: var(--color-secondary) !important;
+  font-family: var(--font-editorial-display, "Bodoni Moda", serif) !important;
+  font-weight: 400 !important;
+  font-size: clamp(2rem, 3.5vw, 3.4rem) !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.06 !important;
+  overflow-wrap: normal !important;
+  word-wrap: normal !important;
+}
+
+.hl-hero-h1-light {
+  color: var(--color-text-light) !important;
+  font-style: italic;
+}
+
+.hl-review-quote,
+blockquote,
+.cs_blockquote {
+  font-family: var(--font-editorial-display, "Bodoni Moda", serif) !important;
 }
 
 .hl-subhero-title,
-.hl-hero-h1,
-.hl-hero-h1-light,
 .bento5-title,
 .cs_cta_title {
-  color: #ffffff !important;
+  color: var(--color-secondary) !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 400 !important;
 }
 
 .hl-section-title em,
@@ -392,7 +442,7 @@ body,
 .hl-lead-legal a,
 .arch-rooms-kicker,
 .arch-rooms-heading-bot {
-  color: #9c822a;
+  color: var(--color-accent);
 }
 
 .hl-section-sub,
@@ -404,41 +454,43 @@ body,
 .hl-step-desc,
 .hl-luxe-sub,
 .hl-solution-label {
-  color: #4a453f;
+  color: var(--color-text-muted);
 }
 
 .hl-lead-sub,
 .hl-metric-label {
-  color: #666057;
+  color: rgba(36, 24, 16, 0.72);
 }
 
-/* Light Home-style overrides for ProjectsReflectOurRange inside .hl-page */
+/* ProjectsReflectOurRange — Warm Ivory Editorial Section */
 .renova-transformations {
-  background-color: #faf8f5 !important;
-  color: #181715 !important;
-  border-top: 1px solid rgba(18, 16, 14, 0.08) !important;
-  border-bottom: 1px solid rgba(18, 16, 14, 0.08) !important;
+  background-color: var(--color-bg-light-alt) !important;
+  color: var(--color-text-dark) !important;
+  border-top: 1px solid var(--color-border-light) !important;
+  border-bottom: 1px solid var(--color-border-light) !important;
 }
 
 .renova-trans-header {
-  border-bottom-color: rgba(18, 16, 14, 0.1) !important;
+  border-bottom-color: var(--color-border-light) !important;
 }
 
 .renova-eyebrow-text {
-  color: #9c822a !important;
+  color: var(--color-accent) !important;
 }
 
 .renova-eyebrow-bullet {
-  background-color: #9c822a !important;
+  background-color: var(--color-accent) !important;
   box-shadow: none !important;
 }
 
 .renova-trans-title {
-  color: #181715 !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 400 !important;
+  color: var(--color-text-dark) !important;
 }
 
 .renova-trans-subtitle {
-  color: #4a453f !important;
+  color: var(--color-text-muted) !important;
 }
 
 .hl-page .renova-acc-title,
@@ -446,16 +498,17 @@ body,
 .renova-acc-desc,
 .renova-acc-collapsed-num,
 .renova-acc-collapsed-title {
-  color: #ffffff !important;
+  color: var(--color-text-light) !important;
 }
 
 .renova-all-projects-btn {
-  background: #ffffff !important;
-  color: #181715 !important;
-  border: 1px solid rgba(18, 16, 14, 0.18) !important;
+  background: var(--color-bg-surface) !important;
+  color: var(--color-text-dark) !important;
+  border: 1px solid var(--color-border-light) !important;
 }
 
 .renova-all-projects-btn:hover {
-  border-color: #B59833 !important;
-  color: #9c822a !important;
+  border-color: var(--color-accent) !important;
+  background: var(--color-accent) !important;
+  color: var(--color-text-light) !important;
 }

@@ -471,7 +471,7 @@ export default function About() {
                       <div className="hl-review-bubble-top">
                         <div className="hl-about-testimonial-stars" aria-label="5 out of 5 stars">
                           {Array.from({ length: 5 }).map((_, sIdx) => (
-                            <Star key={sIdx} size={14} fill="#b59833" stroke="#b59833" aria-hidden="true" />
+                            <Star key={sIdx} size={14} fill="#C8792C" stroke="#C8792C" aria-hidden="true" />
                           ))}
                         </div>
                         <Quote size={18} className="hl-review-bubble-quote-mark" aria-hidden="true" />

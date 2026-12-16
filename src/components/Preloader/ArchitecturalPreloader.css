@@ -10,7 +10,7 @@
   z-index: 99999;
   display: grid;
   place-items: center;
-  background-color: #ffffff;
+  background-color: var(--color-bg-light, #F8F3EA);
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;

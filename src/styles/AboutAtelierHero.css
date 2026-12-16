@@ -421,7 +421,7 @@
     align-items: center;
     gap: 15px;
     padding: 18px 20px;
-    border: 1px solid rgba(181, 152, 51, 0.24);
+    border: 1px solid rgba(91, 70, 50, 0.24);
     border-radius: 16px;
     background: linear-gradient(120deg, #ffffff 0%, #fbf9f3 100%);
     box-shadow: 0 8px 24px rgba(30, 26, 17, 0.06);
@@ -464,7 +464,7 @@
 
   .aah-hero-light .aah-pillar-dot.is-active {
     width: 22px;
-    background: #b59833;
+    background: var(--color-primary, #5B4632);
   }
 
 }

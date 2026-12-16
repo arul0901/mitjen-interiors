@@ -1,0 +1,82 @@
+/* ==========================================================================
+   MITJEN INTERIORS — CENTRALIZED ARCHITECTURAL LUXURY DESIGN SYSTEM
+   Typography: Bodoni Moda (Display / Serif) + Manrope (Body / UI)
+   Palette:    Mocha Brown (#5B4632) · Champagne Gold (#F4D9A0)
+               Burnt Amber (#C8792C) · Warm Ivory (#F8F3EA)
+               Dark Espresso (#241810)
+   ========================================================================== */
+
+:root {
+  /* 1. Brand & Surface Color Tokens */
+  --color-primary: #5B4632;
+  --color-primary-deep: #463525;
+  --color-primary-soft: rgba(91, 70, 50, 0.12);
+
+  --color-secondary: #F4D9A0;
+  --color-secondary-muted: #DEC082;
+  --color-secondary-soft: rgba(244, 217, 160, 0.16);
+
+  --color-accent: #C8792C;
+  --color-accent-hover: #AD6520;
+  --color-accent-soft: rgba(200, 121, 44, 0.14);
+
+  --color-bg-light: #F8F3EA;
+  --color-bg-light-alt: #EFE7D8;
+  --color-bg-surface: #FBF8F2;
+  --color-bg-dark: #241810;
+  --color-bg-dark-elevated: #2F2016;
+
+  --color-text-dark: #241810;
+  --color-text-muted: #5B4632;
+  --color-text-light: #F8F3EA;
+  --color-text-gold: #F4D9A0;
+
+  --color-border-light: rgba(91, 70, 50, 0.18);
+  --color-border-gold: rgba(244, 217, 160, 0.28);
+
+  /* Legacy Variable Aliases */
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --secondary: var(--color-secondary);
+  --secondary-hover: var(--color-secondary-muted);
+  --secondary-soft: var(--color-secondary-soft);
+  --ivory: var(--color-bg-light);
+  --ink: var(--color-text-dark);
+  --primary-color: var(--color-text-dark);
+
+  /* 2. Typography Tokens */
+  --font-editorial-display: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-subheading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-special: "Bebas Neue", "Impact", sans-serif;
+  --primary-font: var(--font-heading);
+  --secondary-font: var(--font-body);
+  --font-architectural: var(--font-subheading);
+  --font-content: var(--font-body);
+
+  /* 3. Responsive Type Scale (clamp) */
+  --text-hero: clamp(2rem, 3.5vw, 3.4rem);
+  --text-page-title: clamp(2.25rem, 4.5vw, 4rem);
+  --text-section: clamp(1.5rem, 2.4vw, 2.15rem);
+  --text-subheading: clamp(1.25rem, 2vw, 1.85rem);
+  --text-body: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  --text-nav: clamp(0.8125rem, 0.92vw, 0.9375rem);
+  --text-label: clamp(0.6875rem, 0.78vw, 0.8125rem);
+
+  /* 4. Editorial Heading Rhythm */
+  --heading-weight: 500;
+  --heading-tracking: -0.015em;
+  --heading-leading: 1.1;
+
+  /* 5. Layout, Borders & Motion Tokens */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+  --border-thin: 1px solid var(--color-border-light);
+  --border-gold: 1px solid var(--color-border-gold);
+  --duration-fast: 260ms;
+  --duration-base: 420ms;
+  --duration-slow: 720ms;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,13 +1,5 @@
-import heroDesktop480 from "../assets/home/hero-desktop-480.webp";
-import heroDesktop768 from "../assets/home/hero-desktop-768.webp";
-import heroDesktop1280 from "../assets/home/hero-desktop-1280.webp";
-import heroDesktop1920 from "../assets/home/hero-desktop-1920.webp";
-import heroMobile480 from "../assets/home/hero-mobile-480.webp";
-import heroMobile768 from "../assets/home/hero-mobile-768.webp";
-import heroSlide2 from "../assets/home/hero-slide-2.jpg";
-import heroSlide3 from "../assets/home/hero-slide-3.jpg";
-import heroSlide4 from "../assets/home/hero-slide-4.jpg";
-import heroSlide5 from "../assets/home/hero-slide-5.jpg";
+import heroBanner1 from "../assets/home/hero-banner-1.jpg";
+import heroBanner2 from "../assets/home/hero-banner-2.jpg";
 
 import roomLiving480 from "../assets/home/room-living-480.webp";
 import roomLiving768 from "../assets/home/room-living-768.webp";
@@ -84,10 +76,8 @@ export interface MoveInStep {
 }
 
 export const HERO_MEDIA = {
-  desktopSrc: heroDesktop1920,
-  desktopSrcSet: `${heroDesktop480} 480w, ${heroDesktop768} 768w, ${heroDesktop1280} 1280w, ${heroDesktop1920} 1920w`,
-  mobileSrcSet: `${heroMobile480} 480w, ${heroMobile768} 768w`,
-  alt: "Open living and dining interior with slatted teak partition and natural daylight",
+  desktopSrc: heroBanner1,
+  alt: "Luxury open-concept kitchen and dining interior with marble island and warm ambient lighting",
   headlineTop: "Your Vision. Our Craftsmanship.",
   headlineBottom: "Thoughtfully Created.",
 };
@@ -103,29 +93,13 @@ export interface HeroSlide {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "hero-1",
-    src: heroDesktop1920,
-    mobileSrcSet: `${heroMobile768} 768w, ${heroDesktop1920} 1920w`,
-    alt: "Open living and dining interior with slatted teak partition and natural daylight",
+    src: heroBanner1,
+    alt: "Luxury open-concept kitchen and dining interior with marble island and warm ambient lighting",
   },
   {
     id: "hero-2",
-    src: heroSlide2,
-    alt: "Contemporary living room with fluted timber wall, bouclé sofa, and golden-hour sunlight",
-  },
-  {
-    id: "hero-3",
-    src: heroSlide3,
-    alt: "Matte warm sand and walnut modular kitchen with Taj Mahal quartzite island",
-  },
-  {
-    id: "hero-4",
-    src: heroSlide4,
-    alt: "Serene master bedroom with vertical slatted teak headboard and warm sconce lighting",
-  },
-  {
-    id: "hero-5",
-    src: heroSlide5,
-    alt: "Grand villa foyer with double-height timber ceiling, walnut console, and travertine bench",
+    src: heroBanner2,
+    alt: "Double-height luxury living room with backlit marble wall, spiral chandelier, and custom walnut shelving",
   },
 ];
 
@@ -229,10 +203,10 @@ export const CATEGORY_GRIDS: CategoryGridSection[] = [
       {
         id: "grid-open-plan",
         title: "Open Living–Dining",
-        tag: "Teak screen & stone floor",
-        src: heroDesktop768,
-        srcSet: `${heroDesktop480} 480w, ${heroDesktop768} 768w, ${heroDesktop1280} 1280w`,
-        alt: "Open living-dining interior framed by teak partition",
+        tag: "Marble island & warm lighting",
+        src: heroBanner1,
+        srcSet: `${heroBanner1} 1280w`,
+        alt: "Open living-dining interior with marble island and warm ceiling lighting",
         href: "/projects",
       },
       {
@@ -320,7 +294,7 @@ export const LUXE_SHOWCASE = {
   cta: "View Our Projects",
   href: "/projects",
   images: [
-    { src: heroDesktop768, alt: "Mitjen Interiors living and dining project" },
+    { src: heroBanner2, alt: "Mitjen Interiors living and dining project" },
     { src: roomDining768, alt: "Mitjen Interiors custom dining space" },
     { src: roomWardrobe768, alt: "Mitjen Interiors precision wardrobe joinery" },
   ],

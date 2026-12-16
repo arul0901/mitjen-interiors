@@ -602,7 +602,7 @@
   color: #151614;
   font-family: var(--font-content, "Manrope", sans-serif);
   cursor: pointer;
-  background-color: #faf8f5;
+  background-color: var(--color-bg-surface, #FBF8F2);
   border: none;
   border-radius: 9999px;
   flex-shrink: 0;

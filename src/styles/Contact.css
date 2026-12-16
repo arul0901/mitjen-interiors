@@ -5,7 +5,7 @@
    ========================================================================== */
 
 .mitjen-contact-page {
-  background-color: #faf8f5;
+  background-color: var(--color-bg-surface, #FBF8F2);
   color: #121311;
   font-family: var(--font-subheading, 'Manrope', sans-serif);
   padding-top: clamp(104px, 11vw, 136px);
@@ -56,7 +56,7 @@
 
 .mitjen-contact-title {
   margin: 0;
-  font-family: var(--font-heading, 'Cormorant Garamond', serif) !important;
+  font-family: var(--font-heading, "Cormorant Garamond", serif) !important;
   font-size: clamp(2.5rem, 5.2vw, 4.25rem);
   font-weight: 500;
   line-height: 1.02;
@@ -68,7 +68,7 @@
   margin: 0;
   font-size: 0.96rem;
   line-height: 1.6;
-  color: #4a453f;
+  color: var(--color-text-muted, #5B4632);
   max-width: 380px;
   justify-self: end;
 }
@@ -215,7 +215,7 @@
   padding: 0 12px 0 14px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #4a453f;
+  color: var(--color-text-muted, #5B4632);
   border-right: 1px solid rgba(18, 19, 17, 0.12);
   user-select: none;
   flex-shrink: 0;
@@ -240,7 +240,7 @@
 }
 
 .mitjen-contact-privacy a {
-  color: #8a701e;
+  color: var(--color-primary-deep, #463525);
   text-decoration: underline;
   font-weight: 600;
 }
@@ -391,7 +391,7 @@
 
 .mitjen-contact-photo-caption strong {
   display: block;
-  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
   font-size: 1.4rem;
   font-weight: 500;
   line-height: 1.15;
@@ -439,7 +439,7 @@
 
 .mitjen-contact-info-heading {
   margin: 0 0 8px 0;
-  font-family: var(--font-heading, 'Cormorant Garamond', serif) !important;
+  font-family: var(--font-heading, "Cormorant Garamond", serif) !important;
   font-size: 1.35rem;
   font-weight: 600;
   color: #121311 !important;
@@ -449,7 +449,7 @@
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #4a453f;
+  color: var(--color-text-muted, #5B4632);
 }
 
 .mitjen-contact-info-link {
@@ -491,7 +491,7 @@
 
 .mitjen-contact-map-title {
   margin: 0;
-  font-family: var(--font-heading, 'Cormorant Garamond', serif) !important;
+  font-family: var(--font-heading, "Cormorant Garamond", serif) !important;
   font-size: 1.5rem;
   font-weight: 600;
   color: #121311 !important;
