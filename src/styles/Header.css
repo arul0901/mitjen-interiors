@@ -381,8 +381,8 @@ nav#nav .nav-desktop-link.on::after {
   header#hd {
     height: 64px;
     padding: 0 18px;
-    background: rgba(10, 10, 10, 0.96);
-    border-bottom: 1px solid rgba(91, 70, 50, 0.24);
+    background: rgba(36, 24, 16, 0.97);
+    border-bottom: 1px solid rgba(244, 217, 160, 0.24);
   }
 
   /* When menu is open, the header bar stays pinned at top — NEVER 100dvh! */
@@ -399,6 +399,9 @@ nav#nav .nav-desktop-link.on::after {
 
   .header-logo-img {
     height: 44px;
+    width: auto;
+    max-width: calc(100vw - 84px);
+    object-fit: contain;
   }
 
   .header-desktop-cta {
@@ -787,6 +790,7 @@ body.cs_menu_open .cs_scroll_to_top {
     opacity: 0;
     transform: translateY(-6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

@@ -27,7 +27,7 @@ export default function Footer() {
 
         <div className="mitjen-footer-inner">
           {/* 1. Pre-Footer Architectural CTA Band */}
-          
+
 
           {/* 2. Main 12-Column Architectural Grid */}
           <div className="mitjen-footer-grid">
@@ -35,10 +35,10 @@ export default function Footer() {
             <div className="mitjen-footer-col-brand">
               <Link to="/" className="mitjen-footer-brand-mark" aria-label="Mitjen Interiors Home">
                 <img
-                  src="/MITJEN_Enhanced_4K.webp"
+                  src="/mitjen-logo-upscaled.webp"
                   alt="Mitjen Interiors"
                   className="mitjen-footer-logo-img"
-                  style={{ height: "48px", width: "auto", display: "block", objectFit: "contain" }}
+                  style={{ height: "54px", width: "auto", display: "block", objectFit: "contain" }}
                 />
               </Link>
 
@@ -161,7 +161,7 @@ export default function Footer() {
                     <ArrowRight size={13} className="mitjen-footer-link-arrow" aria-hidden="true" />
                   </Link>
                 </li>
-                
+
               </ul>
             </div>
 
