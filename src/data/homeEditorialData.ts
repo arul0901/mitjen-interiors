@@ -36,6 +36,7 @@ import projectSampath1280 from "../assets/home/project-sampath-1280.webp";
 import projectMahesh480 from "../assets/home/project-mahesh-detail-480.webp";
 import projectMahesh768 from "../assets/home/project-mahesh-detail-768.webp";
 import projectMahesh1280 from "../assets/home/project-mahesh-detail-1280.webp";
+import precisionDetailVanity from "../assets/home/precision-detail-vanity.jpg";
 
 import spaceFoyer480 from "../assets/home/space-foyer-480.webp";
 import spaceFoyer768 from "../assets/home/space-foyer-768.webp";
@@ -273,9 +274,9 @@ export const MOVE_IN_STEPS: MoveInStep[] = [
     step: 4,
     title: "Precision in Every Detail",
     description: "Giving careful attention to proportions, finishes and finer elements.",
-    src: projectMahesh768,
-    srcSet: `${projectMahesh480} 480w, ${projectMahesh768} 768w, ${projectMahesh1280} 1280w`,
-    alt: "Precision joinery and architectural detailing",
+    src: precisionDetailVanity,
+    srcSet: `${precisionDetailVanity} 1200w`,
+    alt: "Fluted walnut double vanity with travertine wall and backlit mirrors",
   },
   {
     step: 5,
